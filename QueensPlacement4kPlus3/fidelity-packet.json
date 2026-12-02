@@ -1,0 +1,329 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "QueensPlacement4kPlus3.Dir.col",
+          "type": "QueensPlacement4kPlus3.Dir"
+        },
+        {
+          "arguments": [],
+          "name": "QueensPlacement4kPlus3.Dir.row",
+          "type": "QueensPlacement4kPlus3.Dir"
+        },
+        {
+          "arguments": [],
+          "name": "QueensPlacement4kPlus3.Dir.diag",
+          "type": "QueensPlacement4kPlus3.Dir"
+        },
+        {
+          "arguments": [],
+          "name": "QueensPlacement4kPlus3.Dir.anti",
+          "type": "QueensPlacement4kPlus3.Dir"
+        }
+      ],
+      "kind": "inductive",
+      "name": "QueensPlacement4kPlus3.Dir",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.Dir.ctorIdx",
+      "type": "QueensPlacement4kPlus3.Dir → Nat",
+      "value": "fun (x : QueensPlacement4kPlus3.Dir) => QueensPlacement4kPlus3.Dir.casesOn x 0 1 2 3"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.Dir.key",
+      "type": "QueensPlacement4kPlus3.Dir → QueensPlacement4kPlus3.Square → Int",
+      "value": "fun (x : QueensPlacement4kPlus3.Dir) (x_1 : QueensPlacement4kPlus3.Square) =>\n  match x, x_1 with\n  | QueensPlacement4kPlus3.Dir.col, p => p.fst\n  | QueensPlacement4kPlus3.Dir.row, p => p.snd\n  | QueensPlacement4kPlus3.Dir.diag, p => p.fst - p.snd\n  | QueensPlacement4kPlus3.Dir.anti, p => p.fst + p.snd"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.IsGood",
+      "type": "Nat → List QueensPlacement4kPlus3.Square → Prop",
+      "value": "fun (k : Nat) (Q : List QueensPlacement4kPlus3.Square) =>\n  Q.Nodup ∧\n    (∀ (p : QueensPlacement4kPlus3.Square), p ∈ Q → QueensPlacement4kPlus3.OnBoard k p) ∧\n      (∀ (d : QueensPlacement4kPlus3.Dir) (c : Int), QueensPlacement4kPlus3.lineCount Q d c ≤ 2) ∧\n        ∀ (p : QueensPlacement4kPlus3.Square),\n          QueensPlacement4kPlus3.OnBoard k p →\n            ¬p ∈ Q → ∃ (d : QueensPlacement4kPlus3.Dir), QueensPlacement4kPlus3.lineCount Q d (d.key p) = 2"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.IsLonely",
+      "type": "List QueensPlacement4kPlus3.Square → QueensPlacement4kPlus3.Square → Prop",
+      "value": "fun (Q : List QueensPlacement4kPlus3.Square) (q : QueensPlacement4kPlus3.Square) =>\n  q ∈ Q ∧ ∀ (d : QueensPlacement4kPlus3.Dir), QueensPlacement4kPlus3.lineCount Q d (d.key q) = 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.OnBoard",
+      "type": "Nat → QueensPlacement4kPlus3.Square → Prop",
+      "value": "fun (k : Nat) (p : QueensPlacement4kPlus3.Square) =>\n  -(2 * ↑k + 1) ≤ p.fst ∧ p.fst ≤ 2 * ↑k + 1 ∧ -(2 * ↑k + 1) ≤ p.snd ∧ p.snd ≤ 2 * ↑k + 1",
+      "value_typed": "fun (k : Nat) (p : QueensPlacement4kPlus3.Square) =>\n  -(2 * (↑k : Int) + 1) ≤ p.fst ∧\n    p.fst ≤ 2 * (↑k : Int) + 1 ∧ -(2 * (↑k : Int) + 1) ≤ p.snd ∧ p.snd ≤ 2 * (↑k : Int) + 1"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.Square",
+      "type": "Type",
+      "value": "Int × Int"
+    },
+    {
+      "equations": [
+        {
+          "name": "QueensPlacement4kPlus3.binom.eq_1",
+          "statement": "∀ (x : Nat), QueensPlacement4kPlus3.binom x 0 = 1"
+        },
+        {
+          "name": "QueensPlacement4kPlus3.binom.eq_2",
+          "statement": "∀ (n : Nat), QueensPlacement4kPlus3.binom 0 n.succ = 0"
+        },
+        {
+          "name": "QueensPlacement4kPlus3.binom.eq_3",
+          "statement": "∀ (n k : Nat), QueensPlacement4kPlus3.binom n.succ k.succ = QueensPlacement4kPlus3.binom n k + QueensPlacement4kPlus3.binom n (k + 1)"
+        }
+      ],
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.binom",
+      "type": "Nat → Nat → Nat",
+      "value": "fun (x x_1 : Nat) => Nat.brecOn (motive := fun (x : Nat) => Nat → Nat) x QueensPlacement4kPlus3.binom._f x_1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.boardRange",
+      "type": "Nat → List Int",
+      "value": "fun (k : Nat) => QueensPlacement4kPlus3.intRange (-(2 * ↑k + 1)) (4 * k + 3)",
+      "value_typed": "fun (k : Nat) => QueensPlacement4kPlus3.intRange (-(2 * (↑k : Int) + 1)) (4 * k + 3)"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.boxBoundary",
+      "type": "Int → Int → Int → Int → QueensPlacement4kPlus3.Square → Bool",
+      "value": "fun (a b a' b' : Int) (p : QueensPlacement4kPlus3.Square) => p.fst == a || p.fst == b || p.snd == a' || p.snd == b'"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.definedLines",
+      "type": "Nat → List QueensPlacement4kPlus3.Square → QueensPlacement4kPlus3.Dir → Nat",
+      "value": "fun (k : Nat) (Q : List QueensPlacement4kPlus3.Square) (d : QueensPlacement4kPlus3.Dir) =>\n  (List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q d c == 2)\n      (QueensPlacement4kPlus3.interceptRange k)).length"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.definedSum",
+      "type": "Nat → List QueensPlacement4kPlus3.Square → QueensPlacement4kPlus3.Dir → Int",
+      "value": "fun (k : Nat) (Q : List QueensPlacement4kPlus3.Square) (d : QueensPlacement4kPlus3.Dir) =>\n  (List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q d c == 2)\n      (QueensPlacement4kPlus3.interceptRange k)).sum"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.freeCols",
+      "type": "Nat → List QueensPlacement4kPlus3.Square → List Int",
+      "value": "fun (k : Nat) (Q : List QueensPlacement4kPlus3.Square) =>\n  List.filter (fun (x : Int) => QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.col x != 2)\n    (QueensPlacement4kPlus3.boardRange k)"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.freeRows",
+      "type": "Nat → List QueensPlacement4kPlus3.Square → List Int",
+      "value": "fun (k : Nat) (Q : List QueensPlacement4kPlus3.Square) =>\n  List.filter (fun (y : Int) => QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.row y != 2)\n    (QueensPlacement4kPlus3.boardRange k)"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.gridPoints",
+      "type": "List Int → List Int → List QueensPlacement4kPlus3.Square",
+      "value": "fun (Uc Ur : List Int) => List.flatMap (fun (x : Int) => List.map (fun (y : Int) => (x, y)) Ur) Uc"
+    },
+    {
+      "equations": [
+        {
+          "name": "QueensPlacement4kPlus3.instDecidableEqDir.eq_1",
+          "statement": "∀ (x y : QueensPlacement4kPlus3.Dir), QueensPlacement4kPlus3.instDecidableEqDir x y = if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "QueensPlacement4kPlus3.instDecidableEqDir",
+      "type": "DecidableEq QueensPlacement4kPlus3.Dir",
+      "value": "fun (x y : QueensPlacement4kPlus3.Dir) => if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "QueensPlacement4kPlus3.intRange.eq_1",
+          "statement": "∀ (lo : Int), QueensPlacement4kPlus3.intRange lo 0 = []"
+        },
+        {
+          "name": "QueensPlacement4kPlus3.intRange.eq_2",
+          "statement": "∀ (lo : Int) (n : Nat), QueensPlacement4kPlus3.intRange lo n.succ = lo :: QueensPlacement4kPlus3.intRange (lo + 1) n"
+        }
+      ],
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.intRange",
+      "type": "Int → Nat → List Int",
+      "value": "fun (lo : Int) (x : Nat) =>\n  Nat.brecOn (motive := fun (x : Nat) => Int → List Int) x QueensPlacement4kPlus3.intRange._f lo"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.interceptRange",
+      "type": "Nat → List Int",
+      "value": "fun (k : Nat) => QueensPlacement4kPlus3.intRange (-(4 * ↑k + 2)) (8 * k + 5)",
+      "value_typed": "fun (k : Nat) => QueensPlacement4kPlus3.intRange (-(4 * (↑k : Int) + 2)) (8 * k + 5)"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.lineCount",
+      "type": "List QueensPlacement4kPlus3.Square → QueensPlacement4kPlus3.Dir → Int → Nat",
+      "value": "fun (Q : List QueensPlacement4kPlus3.Square) (d : QueensPlacement4kPlus3.Dir) (c : Int) =>\n  List.countP (fun (p : QueensPlacement4kPlus3.Square) => d.key p == c) Q"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.mulForm",
+      "type": "Int → Int → (Nat → Nat → Int) → Nat → Nat → Int",
+      "value": "fun (α β : Int) (f : Nat → Nat → Int) (x x_1 : Nat) =>\n  match x, x_1 with\n  | 0, 0 => 0\n  | i.succ, 0 => α * f i 0\n  | 0, j.succ => β * f 0 j\n  | i.succ, j.succ => α * f i (j + 1) + β * f (i + 1) j"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.oneTable",
+      "type": "Nat → Nat → Int",
+      "value": "fun (x x_1 : Nat) =>\n  match x, x_1 with\n  | 0, 0 => 1\n  | x, x_2 => 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "QueensPlacement4kPlus3.powForm.eq_1",
+          "statement": "∀ (α β : Int) (x : Nat → Nat → Int), QueensPlacement4kPlus3.powForm α β 0 x = x"
+        },
+        {
+          "name": "QueensPlacement4kPlus3.powForm.eq_2",
+          "statement": "∀ (α β : Int) (x : Nat → Nat → Int) (e : Nat), QueensPlacement4kPlus3.powForm α β e.succ x = QueensPlacement4kPlus3.mulForm α β (QueensPlacement4kPlus3.powForm α β e x)"
+        }
+      ],
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.powForm",
+      "type": "Int → Int → Nat → (Nat → Nat → Int) → Nat → Nat → Int",
+      "value": "fun (α β : Int) (x : Nat) (x_1 : Nat → Nat → Int) =>\n  Nat.brecOn (motive := fun (x : Nat) => (Nat → Nat → Int) → Nat → Nat → Int) x (QueensPlacement4kPlus3.powForm._f α β)\n    x_1"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.singleLines",
+      "type": "Nat → List QueensPlacement4kPlus3.Square → QueensPlacement4kPlus3.Dir → Nat",
+      "value": "fun (k : Nat) (Q : List QueensPlacement4kPlus3.Square) (d : QueensPlacement4kPlus3.Dir) =>\n  (List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q d c == 1)\n      (QueensPlacement4kPlus3.interceptRange k)).length"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.slopeCoeff",
+      "type": "Nat → Nat → Nat → Nat → Nat → Nat → Int",
+      "value": "fun (bV bH bP bM i j : Nat) =>\n  QueensPlacement4kPlus3.powForm 1 0 bV\n    (QueensPlacement4kPlus3.powForm 0 1 bH\n      (QueensPlacement4kPlus3.powForm 1 (-1) bP\n        (QueensPlacement4kPlus3.powForm 1 1 bM QueensPlacement4kPlus3.oneTable)))\n    i j"
+    },
+    {
+      "kind": "def",
+      "name": "QueensPlacement4kPlus3.slot",
+      "type": "QueensPlacement4kPlus3.Dir → QueensPlacement4kPlus3.Dir → QueensPlacement4kPlus3.Dir → Nat",
+      "value": "fun (d2 d0 d : QueensPlacement4kPlus3.Dir) => if d = d2 then 2 else if d = d0 then 0 else 1"
+    }
+  ],
+  "footguns": [],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "QueensPlacement4kPlus3.alon_no_cover",
+      "statement": "∀ (k : Nat) (d2 d0 : QueensPlacement4kPlus3.Dir), d2 ≠ d0 → ∀ (ls : List (QueensPlacement4kPlus3.Dir × Int)), (∀ (d : QueensPlacement4kPlus3.Dir), List.countP (fun (l : QueensPlacement4kPlus3.Dir × Int) => l.fst == d) ls ≤ 2 * k + QueensPlacement4kPlus3.slot d2 d0 d) → ∃ (p : QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.OnBoard k p ∧ ∀ (l : QueensPlacement4kPlus3.Dir × Int), l ∈ ls → l.fst.key p ≠ l.snd",
+      "statement_sha256": "7415b7640d3efe7f1a5b5a18f407247987b12b5c6f09f837874829e421f992c4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "name": "QueensPlacement4kPlus3.cover_unica",
+      "statement": "∀ (k : Nat) (Uc Ur G D : List Int), Uc.Nodup → Ur.Nodup → Uc.length = 2 * k + 2 → Ur.length = 2 * k + 2 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → (∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D) → (↑k + 1) * (G.sum + D.sum) = (2 * ↑k + 1) * Uc.sum ∧ (↑k + 1) * (D.sum - G.sum) = (2 * ↑k + 1) * Ur.sum",
+      "statement_sha256": "45132e11249e1d7a05d43eb0c3fa857aabfbbf36697269abdf9269b2728af0c6",
+      "statement_typed": "∀ (k : Nat) (Uc Ur G D : List Int), Uc.Nodup → Ur.Nodup → Uc.length = 2 * k + 2 → Ur.length = 2 * k + 2 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → (∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D) → ((↑k : Int) + 1) * (G.sum + D.sum) = (2 * (↑k : Int) + 1) * Uc.sum ∧ ((↑k : Int) + 1) * (D.sum - G.sum) = (2 * (↑k : Int) + 1) * Ur.sum"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.diag_top_mid",
+      "statement": "∀ (k : Nat), QueensPlacement4kPlus3.slopeCoeff 0 0 (2 * k + 1) (2 * k + 1) (2 * k + 1) (2 * k + 1) = 0",
+      "statement_sha256": "f358b3427383a2be1974650d33bfea7ad79f423e3e444b1ad08c355acf666c3a"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.diag_top_odd",
+      "statement": "∀ (k i j : Nat), i + j = k → QueensPlacement4kPlus3.slopeCoeff 0 0 (2 * k + 1) (2 * k + 1) (2 * (k + 1 + i)) (2 * j) ≠ 0",
+      "statement_sha256": "bcb3982c64faacf608b0c7816285a2ce8f60d41a33e240ea4c27ad47378686b4"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.diagonal_cover_box",
+      "statement": "∀ (k : Nat) (Uc Ur G D : List Int) (a b a' b' : Int), Uc.Nodup → Ur.Nodup → Uc.length = 2 * k + 2 → Ur.length = 2 * k + 2 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → (∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D) → a ∈ Uc → b ∈ Uc → a' ∈ Ur → b' ∈ Ur → (∀ (x : Int), x ∈ Uc → a ≤ x ∧ x ≤ b) → (∀ (y : Int), y ∈ Ur → a' ≤ y ∧ y ≤ b') → b - a = b' - a' ∧ a - a' ∈ G ∧ a + b' ∈ D ∧ (∀ (g : Int), g ∈ G → (List.filter (fun (p : QueensPlacement4kPlus3.Square) => QueensPlacement4kPlus3.boxBoundary a b a' b' p && p.fst - p.snd == g) (QueensPlacement4kPlus3.gridPoints Uc Ur)).length = 2) ∧ (∀ (e : Int), e ∈ D → (List.filter (fun (p : QueensPlacement4kPlus3.Square) => QueensPlacement4kPlus3.boxBoundary a b a' b' p && p.fst + p.snd == e) (QueensPlacement4kPlus3.gridPoints Uc Ur)).length = 2) ∧ ∀ (p : QueensPlacement4kPlus3.Square), p ∈ QueensPlacement4kPlus3.gridPoints Uc Ur → QueensPlacement4kPlus3.boxBoundary a b a' b' p = true → List.count (p.fst - p.snd) G + List.count (p.fst + p.snd) D = 1",
+      "statement_sha256": "0ce08d1f0baa286e9bb1b16725fb7acb887a95948de15ab21dee8b28d1f09745"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "name": "QueensPlacement4kPlus3.diagonal_cover_centre_sums",
+      "statement": "∀ (k : Nat) (Uc Ur G D : List Int) (a b a' b' : Int), Uc.Nodup → Ur.Nodup → Uc.length = 2 * k + 2 → Ur.length = 2 * k + 2 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → (∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D) → a ∈ Uc → b ∈ Uc → a' ∈ Ur → b' ∈ Ur → (∀ (x : Int), x ∈ Uc → a ≤ x ∧ x ≤ b) → (∀ (y : Int), y ∈ Ur → a' ≤ y ∧ y ≤ b') → Uc.sum = (↑k + 1) * (a + b) ∧ Ur.sum = (↑k + 1) * (a' + b') ∧ (List.map (fun (x : Int) => x - a) ((Uc.erase a).erase b)).sum = ↑k * (b - a) ∧ (List.map (fun (y : Int) => y - a') ((Ur.erase a').erase b')).sum = ↑k * (b' - a')",
+      "statement_sha256": "b405fdf2f8a5a904f6e90eb6957de0029b28f36db20f0ebb4cf0de2a5ada1762",
+      "statement_typed": "∀ (k : Nat) (Uc Ur G D : List Int) (a b a' b' : Int), Uc.Nodup → Ur.Nodup → Uc.length = 2 * k + 2 → Ur.length = 2 * k + 2 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → (∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D) → a ∈ Uc → b ∈ Uc → a' ∈ Ur → b' ∈ Ur → (∀ (x : Int), x ∈ Uc → a ≤ x ∧ x ≤ b) → (∀ (y : Int), y ∈ Ur → a' ≤ y ∧ y ≤ b') → Uc.sum = ((↑k : Int) + 1) * (a + b) ∧ Ur.sum = ((↑k : Int) + 1) * (a' + b') ∧ (List.map (fun (x : Int) => x - a) ((Uc.erase a).erase b)).sum = (↑k : Int) * (b - a) ∧ (List.map (fun (y : Int) => y - a') ((Ur.erase a').erase b')).sum = (↑k : Int) * (b' - a')"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.good_placement_classification",
+      "statement": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → 4 * k + 4 ≤ Q.length ∨ (Q.length = 4 * k + 2 ∧ ∀ (d : QueensPlacement4kPlus3.Dir) (c : Int), QueensPlacement4kPlus3.lineCount Q d c = 0 ∨ QueensPlacement4kPlus3.lineCount Q d c = 2) ∨ Q.length = 4 * k + 3 ∧ ∀ (d : QueensPlacement4kPlus3.Dir), QueensPlacement4kPlus3.singleLines k Q d = 1",
+      "statement_sha256": "4fb0ea5b95073b77f11bbf1499a6d85fd2278cf6c39eca9b80a2f86dfcc192c0"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.good_placement_dichotomy",
+      "statement": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → 4 * k + 4 ≤ Q.length ∨ (∀ (q : QueensPlacement4kPlus3.Square), ¬QueensPlacement4kPlus3.IsLonely Q q) ∧ ∀ (d : QueensPlacement4kPlus3.Dir), QueensPlacement4kPlus3.definedLines k Q d = 2 * k + 1",
+      "statement_sha256": "43728be6a3410b0deca2cc78e7a59881cba0f48118343021f3e9380d0bdca6c4"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "name": "QueensPlacement4kPlus3.nica_relations",
+      "statement": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → 4 * k + 4 ≤ Q.length ∨ (2 * ↑k + 1) * QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.col = -((↑k + 1) * (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.diag + QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.anti)) ∧ (2 * ↑k + 1) * QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.row = (↑k + 1) * (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.diag - QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.anti)",
+      "statement_sha256": "5cb0a0c1db1b1b5f545c29e83bef9239a5e3aacddb68ff25b122ef00bd6351fb",
+      "statement_typed": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → 4 * k + 4 ≤ Q.length ∨ (2 * (↑k : Int) + 1) * QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.col = -(((↑k : Int) + 1) * (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.diag + QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.anti)) ∧ (2 * (↑k : Int) + 1) * QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.row = ((↑k : Int) + 1) * (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.diag - QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.anti)"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.odd_extension_no_cover",
+      "statement": "∀ (k i : Nat) (S1 S2 G D : List Int), S1.Nodup → S2.Nodup → S1.length = 2 * k + 3 + 2 * i → S2.length + 2 * i = 2 * k + 1 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → ∃ (x : Int), x ∈ S1 ∧ ∃ (y : Int), y ∈ S2 ∧ ¬x - y ∈ G ∧ ¬x + y ∈ D",
+      "statement_sha256": "3d9bfa0a1ac2f13669b17be2769419be651e1d039b426569d02aed2d13389585"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.punctured_grid_no_cover",
+      "statement": "∀ (k : Nat) (Uc Ur G D : List Int) (x0 y0 : Int), Uc.Nodup → Ur.Nodup → Uc.length = 2 * k + 2 → Ur.length = 2 * k + 2 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → x0 ∈ Uc → y0 ∈ Ur → (∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → (x, y) ≠ (x0, y0) → x - y ∈ G ∨ x + y ∈ D) → x0 - y0 ∈ G ∨ x0 + y0 ∈ D",
+      "statement_sha256": "39080929e8ccd7fc3303db6179eb3d61e58eed33bf9b7deaff3173b8763dafab"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.size_4k2_centred",
+      "statement": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → Q.length ≠ 4 * k + 2 ∨ (∀ (d : QueensPlacement4kPlus3.Dir), QueensPlacement4kPlus3.definedSum k Q d = 0) ∧ QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.diag 0 = 2 ∧ QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.anti 0 = 2 ∧ (QueensPlacement4kPlus3.freeCols k Q).sum = 0 ∧ (QueensPlacement4kPlus3.freeRows k Q).sum = 0 ∧ ∀ (a b a' b' : Int), a ∈ QueensPlacement4kPlus3.freeCols k Q → b ∈ QueensPlacement4kPlus3.freeCols k Q → a' ∈ QueensPlacement4kPlus3.freeRows k Q → b' ∈ QueensPlacement4kPlus3.freeRows k Q → (∀ (x : Int), x ∈ QueensPlacement4kPlus3.freeCols k Q → a ≤ x ∧ x ≤ b) → (∀ (y : Int), y ∈ QueensPlacement4kPlus3.freeRows k Q → a' ≤ y ∧ y ≤ b') → a + b = 0 ∧ a' + b' = 0 ∧ a = a'",
+      "statement_sha256": "f4f39648b5096b09716f63cb1689ece1eec2fa908c48c6edda2e1be2c19156f3"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero",
+      "statement": "∀ (k : Nat) (d2 d0 : QueensPlacement4kPlus3.Dir), d2 ≠ d0 → QueensPlacement4kPlus3.slopeCoeff (2 * k + QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.col) (2 * k + QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.row) (2 * k + QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.diag) (2 * k + QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.anti) (4 * k + 2) (4 * k + 2) ≠ 0",
+      "statement_sha256": "3005836d102d859c8ec9ab973951ecb2acf74b3dce5c834896e7f56ec07c0b42"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.slopeCoeff_balanced",
+      "statement": "∀ (k : Nat), QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 1) (2 * k + 1) (2 * k + 1) (4 * k + 2) (4 * k + 2) = 0",
+      "statement_sha256": "ae12105f791ba32e74ef8cf5796e94176e449be20306ab428477bf400c06a0de"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : Nat → Int"
+      ],
+      "name": "QueensPlacement4kPlus3.slopeCoeff_closed_forms",
+      "statement": "∀ (k : Nat), QueensPlacement4kPlus3.slopeCoeff (2 * k + 2) (2 * k + 1) (2 * k + 1) (2 * k) (4 * k + 2) (4 * k + 2) = -((-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 2) (2 * k + 1) (2 * k) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 2) (2 * k) (2 * k + 1) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ (k + 1) * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 2) (2 * k + 1) (2 * k) (4 * k + 2) (4 * k + 2) = (-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 2) (2 * k) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k) (2 * k + 2) (2 * k + 1) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) (k + 1)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 1) (2 * k + 2) (2 * k) (4 * k + 2) (4 * k + 2) = -2 * ((-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k) (2 * k + 2) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ (k + 1) * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k) (2 * k + 1) (2 * k + 2) (2 * k + 1) (4 * k + 2) (4 * k + 2) = -((-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) (k + 1))) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 1) (2 * k) (2 * k + 2) (4 * k + 2) (4 * k + 2) = 2 * ((-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k) (2 * k + 1) (2 * k + 2) (4 * k + 2) (4 * k + 2) = (-1) ^ (k + 1) * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k) (2 * k + 1) (2 * k + 1) (2 * k + 2) (4 * k + 2) (4 * k + 2) = (-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) (k + 1))",
+      "statement_sha256": "48d749c4a84740e569fb0dc4880a20c73a9d3073544c99b971c32cc9c610ff4e",
+      "statement_typed": "∀ (k : Nat), QueensPlacement4kPlus3.slopeCoeff (2 * k + 2) (2 * k + 1) (2 * k + 1) (2 * k) (4 * k + 2) (4 * k + 2) = -((-1) ^ k * (↑(QueensPlacement4kPlus3.binom (2 * k) k) : Int)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 2) (2 * k + 1) (2 * k) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ k * (↑(QueensPlacement4kPlus3.binom (2 * k) k) : Int) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 2) (2 * k) (2 * k + 1) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ (k + 1) * (↑(QueensPlacement4kPlus3.binom (2 * k + 1) k) : Int) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 2) (2 * k + 1) (2 * k) (4 * k + 2) (4 * k + 2) = (-1) ^ k * (↑(QueensPlacement4kPlus3.binom (2 * k) k) : Int) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 2) (2 * k) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ k * (↑(QueensPlacement4kPlus3.binom (2 * k) k) : Int) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k) (2 * k + 2) (2 * k + 1) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ k * (↑(QueensPlacement4kPlus3.binom (2 * k + 1) (k + 1)) : Int) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 1) (2 * k + 2) (2 * k) (4 * k + 2) (4 * k + 2) = -2 * ((-1) ^ k * (↑(QueensPlacement4kPlus3.binom (2 * k) k) : Int)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k) (2 * k + 2) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ (k + 1) * (↑(QueensPlacement4kPlus3.binom (2 * k + 1) k) : Int) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k) (2 * k + 1) (2 * k + 2) (2 * k + 1) (4 * k + 2) (4 * k + 2) = -((-1) ^ k * (↑(QueensPlacement4kPlus3.binom (2 * k + 1) (k + 1)) : Int)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 1) (2 * k) (2 * k + 2) (4 * k + 2) (4 * k + 2) = 2 * ((-1) ^ k * (↑(QueensPlacement4kPlus3.binom (2 * k) k) : Int)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k) (2 * k + 1) (2 * k + 2) (4 * k + 2) (4 * k + 2) = (-1) ^ (k + 1) * (↑(QueensPlacement4kPlus3.binom (2 * k + 1) k) : Int) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k) (2 * k + 1) (2 * k + 1) (2 * k + 2) (4 * k + 2) (4 * k + 2) = (-1) ^ k * (↑(QueensPlacement4kPlus3.binom (2 * k + 1) (k + 1)) : Int)"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.uncovered_grid",
+      "statement": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → 4 * k + 4 ≤ Q.length ∨ (QueensPlacement4kPlus3.freeCols k Q).length = 2 * k + 2 ∧ (QueensPlacement4kPlus3.freeRows k Q).length = 2 * k + 2 ∧ (List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.diag c == 2) (QueensPlacement4kPlus3.interceptRange k)).length = 2 * k + 1 ∧ (List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.anti c == 2) (QueensPlacement4kPlus3.interceptRange k)).length = 2 * k + 1 ∧ (∀ (p : QueensPlacement4kPlus3.Square), p ∈ Q → ∀ (q : QueensPlacement4kPlus3.Square), q ∈ Q → p.fst ∈ QueensPlacement4kPlus3.freeCols k Q → p.snd ∈ QueensPlacement4kPlus3.freeRows k Q → q.fst ∈ QueensPlacement4kPlus3.freeCols k Q → q.snd ∈ QueensPlacement4kPlus3.freeRows k Q → p = q) ∧ ∀ (x : Int), x ∈ QueensPlacement4kPlus3.freeCols k Q → ∀ (y : Int), y ∈ QueensPlacement4kPlus3.freeRows k Q → x - y ∈ List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.diag c == 2) (QueensPlacement4kPlus3.interceptRange k) ∨ x + y ∈ List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.anti c == 2) (QueensPlacement4kPlus3.interceptRange k)",
+      "statement_sha256": "a14edbb85b87ff84af2070e658a4ea8368b84d51a796a75953ee1e5648af29c1"
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "schema_version": 2,
+  "target": "QueensPlacement4kPlus3",
+  "spec_module": "Challenge",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "sources_sha256": "cf3a82770e7336ea40629b248d60633c719e9f5b808b7647e949b172234fd2ef",
+  "packet_sha256": "a67de72cc681dd0d757cb85ec3264f9f5ea6b2c22c74a1d6b9e3e528e931d928",
+  "first_reading_sha256": "f25b9ed32dd02b49e821a3ffb6f4b153d4fb24e2368e7afcb555bda6e7c6c8f2",
+  "spec_author": {
+    "model": "gemini (agy)",
+    "family": "google"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "claude-opus-5-5",
+      "family": "anthropic",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "f25b9ed32dd02b49e821a3ffb6f4b153d4fb24e2368e7afcb555bda6e7c6c8f2"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C01",
+      "informal_statement": "For every integer `k >= 0`, the coefficient of `x^(4k+2) y^(4k+2)` in `x^bV y^bH (x - y)^bP (x + y)^bM` for each of the twelve arrangements of `2k + (2, 1, 1, 0)` equals:\n   - `-((-1)^k C(2k, k))` at `(2k+2, 2k+1, 2k+1, 2k)`;\n   - `(-1)^k C(2k, k)` at `(2k+2, 2k+1, 2k, 2k+1)`, `(2k+1, 2k+2, 2k+1, 2k)`, and `(2k+1, 2k+2, 2k, 2k+1)`;\n   - `(-1)^(k+1) C(2k+1, k)` at `(2k+2, 2k, 2k+1, 2k+1)`, `(2k+1, 2k, 2k+2, 2k+1)`, and `(2k+1, 2k, 2k+1, 2k+2)`;\n   - `(-1)^k C(2k+1, k+1)` at `(2k, 2k+2, 2k+1, 2k+1)` and `(2k, 2k+1, 2k+1, 2k+2)`, and `-((-1)^k C(2k+1, k+1))` at `(2k, 2k+1, 2k+2, 2k+1)`;\n   - `-2 (-1)^k C(2k, k)` at `(2k+1, 2k+1, 2k+2, 2k)` and `2 (-1)^k C(2k, k)` at `(2k+1, 2k+1, 2k, 2k+2)`.",
+      "lean_theorem": "QueensPlacement4kPlus3.slopeCoeff_closed_forms",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "auxiliary",
+      "lean_statement_sha256": "48d749c4a84740e569fb0dc4880a20c73a9d3073544c99b971c32cc9c610ff4e",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.slopeCoeff_closed_forms_nonvacuous",
+      "notes": "All 12 conjuncts map one-to-one to the claims list (Lean order differs); they are exactly the 12 permutations of 2k+(2,1,1,0). On-degree, Int-valued, binom used only with r <= n. Values agree with a sympy expansion for k = 0..6."
+    },
+    {
+      "claim_id": "C02",
+      "informal_statement": "For every integer `k >= 0` and every pair of distinct directions `d2 != d0`, the coefficient of `x^(4k+2) y^(4k+2)` in the top form with direction counts `2k + slot d2 d0 d` is non-zero.",
+      "lean_theorem": "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "auxiliary",
+      "lean_statement_sha256": "3005836d102d859c8ec9ab973951ecb2acf74b3dce5c834896e7f56ec07c0b42",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero_nonvacuous",
+      "notes": "Argument order col, row, diag, anti matches x, y, x-y, x+y in slopeCoeff; d2 != d0 hypothesis as claimed; checked for all 12 ordered pairs, k = 0..6."
+    },
+    {
+      "claim_id": "C03",
+      "informal_statement": "For every integer `k >= 0`, the coefficient of `x^(4k+2) y^(4k+2)` in the balanced top form `x^(2k+1) y^(2k+1) (x - y)^(2k+1) (x + y)^(2k+1)` equals `0`.",
+      "lean_theorem": "QueensPlacement4kPlus3.slopeCoeff_balanced",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "auxiliary",
+      "lean_statement_sha256": "ae12105f791ba32e74ef8cf5796e94176e449be20306ab428477bf400c06a0de",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.slopeCoeff_balanced_nonvacuous",
+      "notes": "On-degree (8k+4 = (4k+2)+(4k+2)), so the zero is genuine, not an off-degree junk zero."
+    },
+    {
+      "claim_id": "C04",
+      "informal_statement": "For every integer `k >= 0`, the coefficient of `x^(2k+1) y^(2k+1)` in `(x - y)^(2k+1) (x + y)^(2k+1) = (x^2 - y^2)^(2k+1)` equals `0`.",
+      "lean_theorem": "QueensPlacement4kPlus3.diag_top_mid",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "auxiliary",
+      "lean_statement_sha256": "f358b3427383a2be1974650d33bfea7ad79f423e3e444b1ad08c355acf666c3a",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.diag_top_mid_nonvacuous",
+      "notes": "On-degree coefficient of (x-y)^(2k+1)(x+y)^(2k+1); genuine parity zero."
+    },
+    {
+      "claim_id": "C05",
+      "informal_statement": "For every integer `k >= 0` and integers `i, j >= 0` with `i + j = k`, the coefficient of `x^(2k + 2 + 2i) y^(2j)` in `(x - y)^(2k+1) (x + y)^(2k+1)` is non-zero.",
+      "lean_theorem": "QueensPlacement4kPlus3.diag_top_odd",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "auxiliary",
+      "lean_statement_sha256": "bcb3982c64faacf608b0c7816285a2ce8f60d41a33e240ea4c27ad47378686b4",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.diag_top_odd_nonvacuous",
+      "notes": "2(k+1+i) = 2k+2+2i and i+j = k exactly as claimed; on-degree; checked for k = 0..6 and every split."
+    },
+    {
+      "claim_id": "C06",
+      "informal_statement": "For every integer `k >= 0`, every pair of distinct directions `d2 != d0`, and every finite family `ls` of lines whose count in each direction `d` is at most `2k + slot d2 d0 d`, there exists a square `p` on the `(4k+3) x (4k+3)` board not lying on any line of `ls`.",
+      "lean_theorem": "QueensPlacement4kPlus3.alon_no_cover",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "7415b7640d3efe7f1a5b5a18f407247987b12b5c6f09f837874829e421f992c4",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.alon_no_cover_nonvacuous",
+      "notes": "Lines are (Dir, Int) pairs with unrestricted intercepts; the per-direction bound is an upper bound counted with multiplicity, which loses no generality. Exhaustive check at k = 0."
+    },
+    {
+      "claim_id": "C07",
+      "informal_statement": "For every integer `k >= 0`, every `(2k+2) x (2k+2)` integer grid `Uc x Ur` (`Uc, Ur` duplicate-free of length `2k+2`), every list `G` of `2k+1` diagonal intercepts and list `D` of `2k+1` antidiagonal intercepts, and every point `(x0, y0) in Uc x Ur`: if every point `(x, y) in Uc x Ur` with `(x, y) != (x0, y0)` satisfies `x - y in G` or `x + y in D`, then `x0 - y0 in G` or `x0 + y0 in D` as well.",
+      "lean_theorem": "QueensPlacement4kPlus3.punctured_grid_no_cover",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "39080929e8ccd7fc3303db6179eb3d61e58eed33bf9b7deaff3173b8763dafab",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.punctured_grid_no_cover_nonvacuous",
+      "notes": "Puncture is pair inequality (x, y) != (x0, y0); x0 in Uc, y0 in Ur; G, D lists of exactly 2k+1 Int intercepts as claimed. All subtractions are Int. Exhaustive check k = 0, 1 on [-3,3] grids."
+    },
+    {
+      "claim_id": "C08",
+      "informal_statement": "For every integer `k >= 0` and integer `i >= 0`, any duplicate-free lists `S1, S2` of lengths `|S1| = 2k + 3 + 2i` and `|S2| + 2i = 2k + 1`, and any lists `G, D` of length `2k + 1`, there exists `(x, y) in S1 x S2` with `x - y not in G` and `x + y not in D`.",
+      "lean_theorem": "QueensPlacement4kPlus3.odd_extension_no_cover",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "role": "auxiliary",
+      "lean_statement_sha256": "3d9bfa0a1ac2f13669b17be2769419be651e1d039b426569d02aed2d13389585",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.odd_extension_no_cover_nonvacuous",
+      "notes": "|S2| + 2i = 2k+1 written additively (no Nat truncation), forcing i <= k and S2 non-empty; the claim uses the same form. Exhaustive check k = 0, 1."
+    },
+    {
+      "claim_id": "C09",
+      "informal_statement": "For every integer `k >= 0`, every `(2k+2) x (2k+2)` integer grid `Uc x Ur` (`Uc, Ur` duplicate-free of length `2k+2`), and any lists `G, D` of length `2k+1` such that every `(x, y) in Uc x Ur` satisfies `x - y in G` or `x + y in D`, we have `(k + 1) * (Sum G + Sum D) = (2k + 1) * Sum Uc` and `(k + 1) * (Sum D - Sum G) = (2k + 1) * Sum Ur`.",
+      "lean_theorem": "QueensPlacement4kPlus3.cover_unica",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "45132e11249e1d7a05d43eb0c3fa857aabfbbf36697269abdf9269b2728af0c6",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.cover_unica_nonvacuous",
+      "notes": "Both relations in Int with list sums counted with multiplicity; checked on every cover found for k = 0, 1."
+    },
+    {
+      "claim_id": "C10",
+      "informal_statement": "For every integer `k >= 0` and any diagonal cover of a `(2k+2) x (2k+2)` grid `Uc x Ur` by `2k+1` diagonals `G` and `2k+1` antidiagonals `D`, with bounding box `[a, b] x [a', b']` (`a, b in Uc`, `a', b' in Ur`, `a <= x <= b` for all `x in Uc`, `a' <= y <= b'` for all `y in Ur`): the box is square (`b - a = b' - a'`), the corner lines `a - a' in G` and `a + b' in D` belong to the cover, each line of `G` and each line of `D` contains exactly two grid points on the box boundary, and every grid point on the box boundary lies on exactly one line of the cover (counted with multiplicity).",
+      "lean_theorem": "QueensPlacement4kPlus3.diagonal_cover_box",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "0ce08d1f0baa286e9bb1b16725fb7acb887a95948de15ab21dee8b28d1f09745",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.diagonal_cover_box_nonvacuous",
+      "notes": "Bounding-box hypotheses force a, b, a', b' to be the extrema; boundary filter on duplicate-free gridPoints; final clause counts G/D with multiplicity, as the claim states. Checked on every cover found."
+    },
+    {
+      "claim_id": "C11",
+      "informal_statement": "Under the same hypotheses as `diagonal_cover_box`, `Sum Uc = (k + 1) * (a + b)`, `Sum Ur = (k + 1) * (a' + b')`, the `2k` interior columns `(Uc.erase a).erase b` satisfy `Sum_{x} (x - a) = k * (b - a)`, and the `2k` interior rows `(Ur.erase a').erase b'` satisfy `Sum_{y} (y - a') = k * (b' - a')`.",
+      "lean_theorem": "QueensPlacement4kPlus3.diagonal_cover_centre_sums",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "b405fdf2f8a5a904f6e90eb6957de0029b28f36db20f0ebb4cf0de2a5ada1762",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.diagonal_cover_centre_sums_nonvacuous",
+      "notes": "List.erase is safe: Nodup, length 2k+2 >= 2 and the box bounds force a < b (a' < b'), so two distinct elements are removed, leaving the 2k interior columns (rows). Checked on every cover found."
+    },
+    {
+      "claim_id": "C12",
+      "informal_statement": "For every integer `k >= 0` and every good placement `Q` on the `(4k+3) x (4k+3)` board, either `|Q| >= 4k + 4`, or else (i) no queen of `Q` is lonely and (ii) in each of the four directions exactly `2k + 1` lines hold two queens of `Q`.",
+      "lean_theorem": "QueensPlacement4kPlus3.good_placement_dichotomy",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "43728be6a3410b0deca2cc78e7a59881cba0f48118343021f3e9380d0bdca6c4",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.good_placement_dichotomy_nonvacuous",
+      "notes": "4k+4 <= |Q| or (...) is the claim's either/or; forall q, not IsLonely Q q is \"no queen is lonely\" because IsLonely includes q in Q; definedLines over interceptRange loses no line for an on-board placement."
+    },
+    {
+      "claim_id": "C13",
+      "informal_statement": "For every integer `k >= 0` and every good placement `Q` on the `(4k+3) x (4k+3)` board, either `|Q| >= 4k + 4`, or `|Q| = 4k + 2` with every line holding `0` or `2` queens, or `|Q| = 4k + 3` with exactly one line holding a single queen in each of the four directions.",
+      "lean_theorem": "QueensPlacement4kPlus3.good_placement_classification",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "4fb0ea5b95073b77f11bbf1499a6d85fd2278cf6c39eca9b80a2f86dfcc192c0",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.good_placement_classification_nonvacuous",
+      "notes": "Three disjuncts exactly as claimed; \"every line\" is forall d c over all Int intercepts; singleLines = 1 per direction."
+    },
+    {
+      "claim_id": "C14",
+      "informal_statement": "For every integer `k >= 0` and every good placement `Q` on the `(4k+3) x (4k+3)` board, either `|Q| >= 4k + 4`, or the undefined columns `freeCols k Q` and undefined rows `freeRows k Q` each have length `2k + 2`, there are `2k + 1` defined diagonals and `2k + 1` defined antidiagonals, the uncovered grid `U = freeCols k Q x freeRows k Q` holds at most one queen of `Q`, and every point of `U` lies on a defined diagonal or a defined antidiagonal.",
+      "lean_theorem": "QueensPlacement4kPlus3.uncovered_grid",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "a14edbb85b87ff84af2070e658a4ea8368b84d51a796a75953ee1e5648af29c1",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.uncovered_grid_nonvacuous",
+      "notes": "Defined diagonal/antidiagonal lists written inline as the definedLines filters; at most one queen in U as pairwise equality; U covered by defined diagonals or antidiagonals."
+    },
+    {
+      "claim_id": "C15",
+      "informal_statement": "For every integer `k >= 0` and every good placement `Q` on the `(4k+3) x (4k+3)` board, either `|Q| >= 4k + 4`, or the defined-line intercept sums `A, B, G, D` satisfy `(2k + 1) A = -(k + 1)(G + D)` and `(2k + 1) B = (k + 1)(G - D)`.",
+      "lean_theorem": "QueensPlacement4kPlus3.nica_relations",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "5cb0a0c1db1b1b5f545c29e83bef9239a5e3aacddb68ff25b122ef00bd6351fb",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.nica_relations_nonvacuous",
+      "notes": "A, B, G, D = definedSum col/row/diag/anti in Int; both relations as claimed; consistent with cover_unica via sum(boardRange) = 0."
+    },
+    {
+      "claim_id": "C16",
+      "informal_statement": "For every integer `k >= 0` and every good placement `Q` on the `(4k+3) x (4k+3)` board, either `|Q| != 4k + 2`, or all four defined-line intercept sums vanish (`definedSum k Q d = 0` for all `d`), both main diagonals `x - y = 0` and `x + y = 0` hold two queens, `Sum (freeCols k Q) = 0`, `Sum (freeRows k Q) = 0`, and the bounding box `[a, b] x [a', b']` of the uncovered grid is centred and square (`a + b = 0`, `a' + b' = 0`, `a = a'`).",
+      "lean_theorem": "QueensPlacement4kPlus3.size_4k2_centred",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "role": "main",
+      "lean_statement_sha256": "f4f39648b5096b09716f63cb1689ece1eec2fa908c48c6edda2e1be2c19156f3",
+      "nonvacuous_witness": "QueensPlacement4kPlus3.size_4k2_centred_nonvacuous",
+      "notes": "|Q| != 4k+2 or (...) is the claimed implication; box clause quantifies over the extrema of freeCols/freeRows, which are non-empty when |Q| = 4k+2 (by uncovered_grid), so it is not vacuous."
+    }
+  ],
+  "definitions_audited": [
+    {
+      "name": "QueensPlacement4kPlus3.Dir",
+      "fidelity": "exact",
+      "notes": "four constructors col, row, diag, anti"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.Dir.ctorIdx",
+      "fidelity": "exact",
+      "notes": "auto-generated constructor index 0..3 (injective)"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.Dir.key",
+      "fidelity": "exact",
+      "notes": "col p.1, row p.2, diag p.1 - p.2 (Int), anti p.1 + p.2"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.IsGood",
+      "fidelity": "exact",
+      "notes": "Nodup, on board, <= 2 per line (all Int intercepts), every empty board square on a line with exactly 2 queens"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.IsLonely",
+      "fidelity": "exact",
+      "notes": "q in Q and alone on all four of its lines"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.OnBoard",
+      "fidelity": "exact",
+      "notes": "[-(2k+1), 2k+1]^2 inclusive, in Int"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.Square",
+      "fidelity": "exact",
+      "notes": "Int x Int, unrestricted"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.binom",
+      "fidelity": "exact",
+      "notes": "Pascal recursion; used only with r <= n"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.boardRange",
+      "fidelity": "exact",
+      "notes": "[-(2k+1), 2k+1]"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.boxBoundary",
+      "fidelity": "exact",
+      "notes": "p.1 in {a, b} or p.2 in {a', b'}; used only on grid points inside the box"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.definedLines",
+      "fidelity": "exact",
+      "notes": "count of c in interceptRange with lineCount = 2"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.definedSum",
+      "fidelity": "exact",
+      "notes": "Int sum of c in interceptRange with lineCount = 2"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.freeCols",
+      "fidelity": "exact",
+      "notes": "boardRange filtered by column lineCount != 2"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.freeRows",
+      "fidelity": "exact",
+      "notes": "boardRange filtered by row lineCount != 2"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.gridPoints",
+      "fidelity": "exact",
+      "notes": "Cartesian product as a list (Nodup when inputs are)"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.instDecidableEqDir",
+      "fidelity": "exact",
+      "notes": "derived DecidableEq via ctorIdx; supplies the BEq used by l.1 == d"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.intRange",
+      "fidelity": "exact",
+      "notes": "[lo, ..., lo + n - 1] by structural recursion"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.interceptRange",
+      "fidelity": "exact",
+      "notes": "[-(4k+2), 4k+2]; contains every key of an on-board square"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.lineCount",
+      "fidelity": "exact",
+      "notes": "countP with multiplicity; Nodup is forced by IsGood"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.mulForm",
+      "fidelity": "exact",
+      "notes": "coefficients of (alpha x + beta y) * f, no truncation"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.oneTable",
+      "fidelity": "exact",
+      "notes": "coefficients of the constant 1"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.powForm",
+      "fidelity": "exact",
+      "notes": "(alpha x + beta y)^e * f"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.singleLines",
+      "fidelity": "exact",
+      "notes": "count of c in interceptRange with lineCount = 1"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.slopeCoeff",
+      "fidelity": "exact",
+      "notes": "[x^i y^j] of x^bV y^bH (x - y)^bP (x + y)^bM; port matches sympy on 1,792 coefficients"
+    },
+    {
+      "name": "QueensPlacement4kPlus3.slot",
+      "fidelity": "exact",
+      "notes": "2 on d2, 0 on d0, 1 elsewhere (d2 != d0 assumed by every use)"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.punctured_grid_no_cover",
+      "line": 206,
+      "justification": "Every subtraction (x - y in hcov, x0 - y0 in the conclusion) has Int operands: the elaborated statement binds (x : Int) from Uc : List Int, (y : Int) from Ur : List Int, and x0 y0 : Int. Int subtraction does not truncate.",
+      "disposition": "false_positive_int_sub"
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.odd_extension_no_cover",
+      "line": 215,
+      "justification": "x - y in the conclusion binds (x : Int) in S1 : List Int and (y : Int) in S2 : List Int. The only natural-number length relation is written additively (S2.length + 2 * i = 2 * k + 1), so there is no Nat subtraction.",
+      "disposition": "false_positive_int_sub"
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.cover_unica",
+      "line": 223,
+      "justification": "x - y in hcov is Int (x, y entries of List Int); D.sum - G.sum is a difference of List Int sums. Both are Int subtraction.",
+      "disposition": "false_positive_int_sub"
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.diagonal_cover_box",
+      "line": 236,
+      "justification": "x - y in hcov is Int; b - a, b' - a', a - a' have Int binders; p.1 - p.2 in the filter and in G.count has p : Square = Int x Int. All are Int subtraction.",
+      "disposition": "false_positive_int_sub"
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.diagonal_cover_centre_sums",
+      "line": 254,
+      "justification": "x - y in hcov is Int; x - a and y - a' map over List Int with a, a' : Int; b - a and b' - a' have Int binders. All are Int subtraction.",
+      "disposition": "false_positive_int_sub"
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.uncovered_grid",
+      "line": 288,
+      "justification": "x - y binds (x : Int) in freeCols k Q : List Int and (y : Int) in freeRows k Q : List Int. Int subtraction.",
+      "disposition": "false_positive_int_sub"
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.nica_relations",
+      "line": 300,
+      "justification": "definedSum k Q .diag - definedSum k Q .anti: definedSum returns Int (a List Int sum). Int subtraction.",
+      "disposition": "false_positive_int_sub"
+    }
+  ],
+  "external_hypotheses": [],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}

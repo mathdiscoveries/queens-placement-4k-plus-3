@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Oh-Schmitt-Wang Queens Placement on (4k+3)-Boards: All-k Lonely-Queen Exclusion and Exact (2k+1) Doubled-Line Structure via Closed-Form Nullstellensatz"
+  description: "For every integer k >= 0, let n = 4k + 3 and let Q be a good placement of queens on the centred n x n board [-(2k+1), 2k+1]^2: distinct squares with at most two queens on any column, row, diagonal (x - y = c), or antidiagonal (x + y = c), and every empty square on a two-queen (defined) line. This pure core Lean 4 formalization (zero Mathlib imports, zero sorry, zero native_decide, standard axioms only) proves via closed-form Combinatorial Nullstellensatz coefficients and the grid coefficient formula that any good placement with |Q| <= 4k + 3 has no lonely queen and exactly 2k + 1 defined lines per direction, forcing |Q| in {4k + 2, 4k + 3} and reducing Gardner's conjecture at n = 4k + 3 to the Oh-Schmitt-Wang Section 4.2 balanced sub-case. Companion theorems prove the odd-extension lemma, Nica's intercept-sum relations, square bounding-box and exact boundary matching on the (2k+2) x (2k+2) uncovered grid, centre sums, and centredness when |Q| = 4k + 2. https://mathdiscoveries.org/results/queens-placement-4k-plus-3"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B30", "05B40", "05A10"]
+
+sources:
+  - title: "Oh-Schmitt-Wang Queens Placement on (4k+3)-Boards: All-k Lonely-Queen Exclusion and Exact (2k+1) Doubled-Line Structure via Closed-Form Nullstellensatz"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/queens-placement-4k-plus-3"
+    type: paper
+    location: "https://mathdiscoveries.org/results/queens-placement-4k-plus-3"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion write-up states and proves all 16 compared statements formalized here. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Pure core Lean 4 (zero Mathlib imports) formalization of all 16 compared theorems (zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud build VM"
+      prompting_notes: "Goal-directed mathematical discovery and statement-first pure-kernel Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via QueensPlacement4kPlus3/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "QueensPlacement4kPlus3"
+  theorems:
+    - name: "slopeCoeff_closed_forms"
+      informal: "Closed-form coefficient of `x^(4k+2) y^(4k+2)` in `x^bV y^bH (x - y)^bP (x + y)^bM` for all twelve arrangements of `2k + (2, 1, 1, 0)`."
+    - name: "slopeCoeff_arrangement_ne_zero"
+      informal: "Non-vanishing of the `x^(4k+2) y^(4k+2)` coefficient for every `(2, 1, 1, 0)` arrangement of the four directions."
+    - name: "slopeCoeff_balanced"
+      informal: "Vanishing of the `x^(4k+2) y^(4k+2)` coefficient for the balanced direction counts `(2k + 1, 2k + 1, 2k + 1, 2k + 1)`."
+    - name: "diag_top_mid"
+      informal: "Vanishing of the `x^(2k+1) y^(2k+1)` coefficient in `(x - y)^(2k+1) (x + y)^(2k+1)`."
+    - name: "diag_top_odd"
+      informal: "Non-vanishing of the `x^(2k+2+2i) y^(2j)` coefficient in `(x - y)^(2k+1) (x + y)^(2k+1)` for `i + j = k`."
+    - name: "alon_no_cover"
+      informal: "Alon Combinatorial Nullstellensatz step: no line family with direction counts dominated by `2k + (2, 1, 1, 0)` covers the `(4k+3) x (4k+3)` board."
+    - name: "punctured_grid_no_cover"
+      informal: "Punctured-grid theorem (Theorem D): if `2k + 1` diagonals and `2k + 1` antidiagonals cover every point of a `(2k+2) x (2k+2)` grid except `(x0, y0)`, they cover `(x0, y0)` as well."
+    - name: "odd_extension_no_cover"
+      informal: "Odd-extension lemma: `2k + 1` diagonals and `2k + 1` antidiagonals never cover a `(2k + 3 + 2i) x (2k + 1 - 2i)` grid."
+    - name: "cover_unica"
+      informal: "First-order Nica relations for any cover of a `(2k+2) x (2k+2)` grid `Uc x Ur` by `2k + 1` diagonals `G` and `2k + 1` antidiagonals `D`: `(k+1)(Sum G + Sum D) = (2k+1) Sum Uc` and `(k+1)(Sum D - Sum G) = (2k+1) Sum Ur`."
+    - name: "diagonal_cover_box"
+      informal: "Companion (iii) bounding-box theorem: any diagonal cover of a `(2k+2) x (2k+2)` grid has a square bounding box `[a, b] x [a', b']`, contains both corner lines `a - a'` and `a + b'`, meets the boundary twice per line, and covers every boundary grid point once."
+    - name: "diagonal_cover_centre_sums"
+      informal: "Companion (iii) centre-sum identities: `Sum Uc = (k+1)(a+b)`, `Sum Ur = (k+1)(a'+b')`, and the `2k` interior columns and rows sum to `k(b - a)` and `k(b' - a')` from `a` and `a'`."
+    - name: "good_placement_dichotomy"
+      informal: "Main theorem parts (i)-(ii): every good placement of at most `4k + 3` queens on the `(4k+3) x (4k+3)` board has no lonely queen and exactly `2k + 1` defined lines in each of the four directions."
+    - name: "good_placement_classification"
+      informal: "Size classification: every good placement of at most `4k + 3` queens has either `4k + 2` queens (every line holding `0` or `2` queens) or `4k + 3` queens (exactly one single-queen line per direction)."
+    - name: "uncovered_grid"
+      informal: "Uncovered-grid theorem: for a good placement of at most `4k + 3` queens, the undefined columns and rows form a `(2k+2) x (2k+2)` grid `U` holding at most one queen and covered by the `4k + 2` defined diagonals and antidiagonals."
+    - name: "nica_relations"
+      informal: "Nica intercept-sum relations for good placements of at most `4k + 3` queens: `(2k+1) A = -(k+1)(G + D)` and `(2k+1) B = (k+1)(G - D)`."
+    - name: "size_4k2_centred"
+      informal: "Centredness theorem for `|Q| = 4k + 2`: all four defined intercept sums vanish, both main diagonals `x - y = 0` and `x + y = 0` are defined, the undefined columns and rows sum to `0`, and the bounding box of `U` is centred and square."

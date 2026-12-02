@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "packet_sha256": "a67de72cc681dd0d757cb85ec3264f9f5ea6b2c22c74a1d6b9e3e528e931d928",
+  "model": "claude-opus-5-5",
+  "family": "anthropic",
+  "renderings": [
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.alon_no_cover",
+      "english": "For every natural number k, every pair of directions d2, d0 with d2 ≠ d0, and every finite list ls of lines, where a line is a pair (d, c) of a direction d and an arbitrary integer intercept c and repeated entries are allowed: suppose that for every direction d the number of entries of ls whose direction component equals d (counted with multiplicity, a natural number) is at most 2k + slot d2 d0 d. Since d2 ≠ d0, this says: at most 2k+2 lines of ls have direction d2, at most 2k lines have direction d0, and at most 2k+1 lines have each of the two remaining directions (at most 8k+4 entries in total). Then there exists a square p = (x, y) ∈ ℤ × ℤ with OnBoard k p, that is −(2k+1) ≤ x ≤ 2k+1 and −(2k+1) ≤ y ≤ 2k+1, such that for every entry (d, c) of ls, key d p ≠ c; i.e., p lies on none of the listed lines, where the line (col, c) is the column x = c, (row, c) is the row y = c, (diag, c) is the diagonal x − y = c and (anti, c) is the antidiagonal x + y = c. In words: no such family of at most 2k+2, 2k, 2k+1, 2k+1 lines in the four directions (with the 2k+2 and the 2k assigned to two distinct directions) covers every square of the (4k+3) × (4k+3) board centred at the origin. Intercepts are not restricted; a line missing the board is allowed and simply covers no board square. The quantification includes k = 0 (3 × 3 board, budgets 2, 0, 1, 1)."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.cover_unica",
+      "english": "For every natural number k and all finite lists of integers Uc, Ur, G, D, assume: Uc has no repeated entries; Ur has no repeated entries; Uc has length 2k+2; Ur has length 2k+2; G has length 2k+1; D has length 2k+1 (G and D may contain repeated entries); and the covering condition holds: for every entry x of Uc and every entry y of Ur, the integer x − y is an entry of G or the integer x + y is an entry of D. Then, with k cast to ℤ and every list sum taken in ℤ over the entries with multiplicity, both equalities hold: (k+1)·(sum of G + sum of D) = (2k+1)·(sum of Uc), and (k+1)·(sum of D − sum of G) = (2k+1)·(sum of Ur). No ordering, range or board condition is imposed on any of the four lists; for k = 0 the lists have lengths 2, 2, 1, 1."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.diag_top_mid",
+      "english": "For every natural number k: slopeCoeff 0 0 (2k+1) (2k+1) (2k+1) (2k+1) = 0. By the definition of slopeCoeff (exponent 0 on the X and Y factors), this says that the coefficient of X^(2k+1) · Y^(2k+1) in the integer polynomial (X − Y)^(2k+1) · (X + Y)^(2k+1) is zero. (That product equals (X² − Y²)^(2k+1).)"
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.diag_top_odd",
+      "english": "For all natural numbers k, i, j with i + j = k: slopeCoeff 0 0 (2k+1) (2k+1) (2(k+1+i)) (2j) ≠ 0, i.e., the coefficient of X^(2(k+1+i)) · Y^(2j) in the integer polynomial (X − Y)^(2k+1) · (X + Y)^(2k+1) is nonzero. As (i, j) runs over the k+1 pairs of naturals with i + j = k, the X-exponent 2k+2+2i runs over the even numbers 2k+2, 2k+4, …, 4k+2 and the Y-exponent 2j = 2k − 2i runs over 2k, 2k−2, …, 0; the total degree is always 4k+2, the degree of the product."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.diagonal_cover_box",
+      "english": "For every natural number k, all finite lists of integers Uc, Ur, G, D and all integers a, b, a', b', assume: Uc and Ur each have no repeated entries; Uc and Ur each have length 2k+2; G and D each have length 2k+1 (repetitions in G, D allowed); for every entry x of Uc and every entry y of Ur, x − y is an entry of G or x + y is an entry of D; a and b are entries of Uc; a' and b' are entries of Ur; every entry x of Uc satisfies a ≤ x ≤ b (so a is the minimum and b the maximum of Uc); every entry y of Ur satisfies a' ≤ y ≤ b' (so a' is the minimum and b' the maximum of Ur). Then all six of the following hold. (1) b − a = b' − a' (the ranges of Uc and Ur have the same width). (2) a − a' is an entry of G (the difference-diagonal through the corner (a, a') is listed). (3) a + b' is an entry of D (the sum-diagonal through the corner (a, b') is listed). (4) For every integer g that is an entry of G, the number of entries p = (x, y) of the list gridPoints Uc Ur (all pairs with x from Uc and y from Ur; duplicate-free here because Uc and Ur are) such that boxBoundary a b a' b' p is true (x = a or x = b or y = a' or y = b') and x − y = g, is exactly 2. (5) For every integer e that is an entry of D, the number of entries p = (x, y) of gridPoints Uc Ur with boxBoundary a b a' b' p true and x + y = e is exactly 2. (6) For every entry p = (x, y) of gridPoints Uc Ur (equivalently x an entry of Uc and y an entry of Ur) with boxBoundary a b a' b' p = true, (the number of occurrences of x − y in G) + (the number of occurrences of x + y in D) = 1, counted with multiplicity; that is, each grid point on the boundary rows and columns of the bounding box [a, b] × [a', b'] is covered exactly once: by exactly one listed line, which occurs exactly once in its list, and not by any line of the other family."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.diagonal_cover_centre_sums",
+      "english": "For every natural number k, all finite lists of integers Uc, Ur, G, D and all integers a, b, a', b', under exactly the same hypotheses as diagonal_cover_box (Uc and Ur duplicate-free of length 2k+2; G and D of length 2k+1, repetitions allowed; every x − y with x from Uc and y from Ur is an entry of G or x + y is an entry of D; a, b entries of Uc with a ≤ x ≤ b for every entry x of Uc; a', b' entries of Ur with a' ≤ y ≤ b' for every entry y of Ur), all four of the following hold in ℤ, with k cast to ℤ: (1) the sum of Uc equals (k+1)·(a + b); (2) the sum of Ur equals (k+1)·(a' + b'); (3) letting U be the list obtained from Uc by removing the leftmost occurrence of a and then, from the result, the leftmost occurrence of b (List.erase removes only one occurrence, and does nothing if the element is absent), the sum over U of (x − a) equals k·(b − a); (4) letting V be the list obtained from Ur by removing the leftmost occurrence of a' and then the leftmost occurrence of b', the sum over V of (y − a') equals k·(b' − a'). Under the hypotheses a < b and a' < b' necessarily hold (a duplicate-free list of length at least 2 inside [a, b] cannot have a = b), so U consists of the 2k entries of Uc strictly between a and b, and likewise V for Ur."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.good_placement_classification",
+      "english": "For every natural number k and every finite list Q of squares in ℤ × ℤ such that IsGood k Q holds (Q duplicate-free, every entry on the board [−(2k+1), 2k+1]², at most 2 entries on every column, row, diagonal and antidiagonal, and every empty board square lying on some line of one of the four directions that carries exactly 2 entries): at least one of the following three alternatives holds. (A) The length of Q is at least 4k+4. (B) The length of Q is exactly 4k+2, and for every direction d and every integer c, the d-line with intercept c contains either 0 or exactly 2 entries of Q (lineCount Q d c = 0 or lineCount Q d c = 2). (C) The length of Q is exactly 4k+3, and for each of the four directions d, singleLines k Q d = 1, i.e., there is exactly one intercept c with −(4k+2) ≤ c ≤ 4k+2 whose d-line contains exactly one entry of Q (since all entries are on the board, every line with an entry has its intercept in that window, so this is exactly one line carrying a single entry in each direction). As an immediate consequence, a list Q with IsGood k Q never has length less than 4k+2."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.good_placement_dichotomy",
+      "english": "For every natural number k and every finite list Q of squares in ℤ × ℤ with IsGood k Q: either the length of Q is at least 4k+4, or both of the following hold: (1) no square q is lonely in Q, i.e., there is no entry q of Q that is the only entry of Q on each of its four lines (its column, row, diagonal x − y = const and antidiagonal x + y = const); and (2) for each of the four directions d, definedLines k Q d = 2k+1, i.e., exactly 2k+1 intercepts c with −(4k+2) ≤ c ≤ 4k+2 have exactly 2 entries of Q on the d-line with intercept c (for on-board Q this is the total number of d-lines carrying exactly two entries)."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.nica_relations",
+      "english": "For every natural number k and every finite list Q of squares in ℤ × ℤ with IsGood k Q: either the length of Q is at least 4k+4, or both of the following integer equalities hold, writing S_d = definedSum k Q d for the sum of the intercepts c ∈ [−(4k+2), 4k+2] of the d-lines containing exactly 2 entries of Q, and with k cast to ℤ: (1) (2k+1)·S_col = −((k+1)·(S_diag + S_anti)); (2) (2k+1)·S_row = (k+1)·(S_diag − S_anti). Here S_col sums the x-values of the columns with exactly two entries, S_row the y-values of rows with exactly two entries, S_diag the values x − y of diagonals with exactly two entries and S_anti the values x + y of antidiagonals with exactly two entries."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.odd_extension_no_cover",
+      "english": "For all natural numbers k, i and all finite lists of integers S1, S2, G, D, assume: S1 and S2 each have no repeated entries; S1 has length 2k+3+2i; the length of S2 plus 2i equals 2k+1 (so S2 has length 2k+1−2i, which forces i ≤ k and makes S2 nonempty of odd length; for i > k the hypothesis is unsatisfiable and the statement vacuous); G and D each have length 2k+1 (repetitions allowed). Then there exist an entry x of S1 and an entry y of S2 such that x − y is not an entry of G and x + y is not an entry of D. In words: the grid S1 × S2 is never covered by 2k+1 difference-lines x − y = g (g from G) together with 2k+1 sum-lines x + y = e (e from D). No ordering or range condition is imposed on the lists."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.punctured_grid_no_cover",
+      "english": "For every natural number k, all finite lists of integers Uc, Ur, G, D and all integers x0, y0, assume: Uc and Ur each have no repeated entries; Uc and Ur each have length 2k+2; G and D each have length 2k+1 (repetitions allowed); x0 is an entry of Uc and y0 is an entry of Ur; and for every entry x of Uc and every entry y of Ur with (x, y) ≠ (x0, y0), x − y is an entry of G or x + y is an entry of D. Then x0 − y0 is an entry of G or x0 + y0 is an entry of D. In words: if the 2k+1 difference-lines and 2k+1 sum-lines cover every point of the (2k+2) × (2k+2) grid Uc × Ur except possibly the single point (x0, y0), then they also cover (x0, y0)."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.size_4k2_centred",
+      "english": "For every natural number k and every finite list Q of squares in ℤ × ℤ with IsGood k Q: either the length of Q is not 4k+2, or all of the following hold: (1) for each of the four directions d, definedSum k Q d = 0, i.e., the intercepts c ∈ [−(4k+2), 4k+2] of the d-lines carrying exactly 2 entries of Q sum to 0; (2) lineCount Q diag 0 = 2, i.e., exactly 2 entries of Q lie on the main diagonal x − y = 0; (3) lineCount Q anti 0 = 2, i.e., exactly 2 entries of Q lie on the antidiagonal x + y = 0; (4) the sum of the list freeCols k Q (board columns x ∈ [−(2k+1), 2k+1] containing a number of entries other than 2, each listed once) is 0; (5) the sum of the list freeRows k Q (board rows with a number of entries other than 2) is 0; (6) for all integers a, b, a', b': if a and b are entries of freeCols k Q, a' and b' are entries of freeRows k Q, every entry x of freeCols k Q satisfies a ≤ x ≤ b, and every entry y of freeRows k Q satisfies a' ≤ y ≤ b' (so a, b are the least and greatest free column and a', b' the least and greatest free row), then a + b = 0, a' + b' = 0 and a = a'. Part (6) is vacuous if freeCols k Q or freeRows k Q is empty. Under IsGood every line has at most 2 entries, so free columns and rows are those with 0 or 1 entries."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero",
+      "english": "For every natural number k and all directions d2, d0 with d2 ≠ d0: let e_col = 2k + slot d2 d0 col, e_row = 2k + slot d2 d0 row, e_diag = 2k + slot d2 d0 diag, e_anti = 2k + slot d2 d0 anti, so that the exponent of direction d2 is 2k+2, that of d0 is 2k, and those of the two other directions are 2k+1. Then slopeCoeff e_col e_row e_diag e_anti (4k+2) (4k+2) ≠ 0, i.e., the coefficient of X^(4k+2) · Y^(4k+2) in the integer polynomial X^(e_col) · Y^(e_row) · (X − Y)^(e_diag) · (X + Y)^(e_anti) is nonzero. This covers all 12 ordered pairs of distinct directions (d2, d0); the total degree e_col + e_row + e_diag + e_anti = 8k+4 matches the monomial."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.slopeCoeff_balanced",
+      "english": "For every natural number k: slopeCoeff (2k+1) (2k+1) (2k+1) (2k+1) (4k+2) (4k+2) = 0, i.e., the coefficient of X^(4k+2) · Y^(4k+2) in the integer polynomial X^(2k+1) · Y^(2k+1) · (X − Y)^(2k+1) · (X + Y)^(2k+1) is zero (all four exponents equal to 2k+1)."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.slopeCoeff_closed_forms",
+      "english": "For every natural number k, the following twelve integer equalities hold simultaneously. Write c(bV, bH, bP, bM) for slopeCoeff bV bH bP bM (4k+2) (4k+2), the coefficient of X^(4k+2) · Y^(4k+2) in X^bV · Y^bH · (X − Y)^bP · (X + Y)^bM; write s = (−1)^k in ℤ, and C(n, m) for binom n m (the natural-number binomial coefficient) cast to ℤ. (1) c(2k+2, 2k+1, 2k+1, 2k) = −(s · C(2k, k)). (2) c(2k+2, 2k+1, 2k, 2k+1) = s · C(2k, k). (3) c(2k+2, 2k, 2k+1, 2k+1) = (−1)^(k+1) · C(2k+1, k). (4) c(2k+1, 2k+2, 2k+1, 2k) = s · C(2k, k). (5) c(2k+1, 2k+2, 2k, 2k+1) = s · C(2k, k). (6) c(2k, 2k+2, 2k+1, 2k+1) = s · C(2k+1, k+1). (7) c(2k+1, 2k+1, 2k+2, 2k) = −2 · (s · C(2k, k)). (8) c(2k+1, 2k, 2k+2, 2k+1) = (−1)^(k+1) · C(2k+1, k). (9) c(2k, 2k+1, 2k+2, 2k+1) = −(s · C(2k+1, k+1)). (10) c(2k+1, 2k+1, 2k, 2k+2) = 2 · (s · C(2k, k)). (11) c(2k+1, 2k, 2k+1, 2k+2) = (−1)^(k+1) · C(2k+1, k). (12) c(2k, 2k+1, 2k+1, 2k+2) = s · C(2k+1, k+1). In each case one exponent is 2k+2, one is 2k and two are 2k+1; the twelve cases are exactly the twelve exponent vectors (2k + slot d2 d0 d) over the four directions in the order col, row, diag, anti, for the 12 ordered pairs of distinct directions (d2, d0): items 1 to 3 have d2 = col, items 4 to 6 have d2 = row, items 7 to 9 have d2 = diag, items 10 to 12 have d2 = anti."
+    },
+    {
+      "lean_theorem": "QueensPlacement4kPlus3.uncovered_grid",
+      "english": "For every natural number k and every finite list Q of squares in ℤ × ℤ with IsGood k Q: either the length of Q is at least 4k+4, or all of the following hold, where FC = freeCols k Q (board column values x ∈ [−(2k+1), 2k+1], increasing, each once, whose column does not contain exactly 2 entries of Q), FR = freeRows k Q (likewise for rows), G = the increasing list of intercepts c ∈ [−(4k+2), 4k+2] whose diagonal x − y = c contains exactly 2 entries of Q, and D = the increasing list of intercepts c ∈ [−(4k+2), 4k+2] whose antidiagonal x + y = c contains exactly 2 entries of Q: (1) FC has length 2k+2; (2) FR has length 2k+2; (3) G has length 2k+1; (4) D has length 2k+1; (5) for any two entries p, q of Q, if the x-coordinate of p and the x-coordinate of q are both in FC and the y-coordinate of p and the y-coordinate of q are both in FR, then p = q, i.e., at most one entry of Q lies in the grid FC × FR; (6) for every x in FC and every y in FR, x − y is an entry of G or x + y is an entry of D, i.e., every point of the grid FC × FR (whether or not it is occupied by an entry of Q) lies on a diagonal or an antidiagonal carrying exactly 2 entries of Q."
+    }
+  ],
+  "definitions": [
+    {
+      "name": "QueensPlacement4kPlus3.Dir",
+      "english": "An inductive type with exactly four distinct constructors, none taking arguments: col, row, diag, anti. These name the four line directions on the integer grid (columns, rows, difference-diagonals of slope +1, and sum-diagonals or antidiagonals of slope −1); their geometric meaning is fixed by Dir.key."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.Dir.ctorIdx",
+      "english": "The constructor index of a direction, a natural number: col ↦ 0, row ↦ 1, diag ↦ 2, anti ↦ 3. Distinct directions have distinct indices."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.Dir.key",
+      "english": "For a direction d and a square p = (x, y) ∈ ℤ × ℤ, the integer intercept of the d-line through p: key col p = x, key row p = y, key diag p = x − y, key anti p = x + y (computed in ℤ, no truncation). Accordingly the d-line with intercept c is the set of squares p with key d p = c: the column x = c, the row y = c, the diagonal x − y = c, or the antidiagonal x + y = c."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.IsGood",
+      "english": "For k ∈ ℕ and a finite list Q of squares in ℤ × ℤ, IsGood k Q holds iff all four conditions hold: (1) Q has no repeated entries, so it is a list of distinct squares; (2) every entry of Q satisfies OnBoard k, i.e., both coordinates lie in [−(2k+1), 2k+1]; (3) for every direction d and every integer c (all integers, not only on-board intercepts), lineCount Q d c ≤ 2, i.e., every column, row, diagonal x − y = c and antidiagonal x + y = c contains at most 2 entries of Q; (4) for every square p with OnBoard k p that is not an entry of Q, there exists a direction d such that the d-line through p (intercept key d p) contains exactly 2 entries of Q. Informally: Q is a placement of distinct queens on the (4k+3) × (4k+3) board centred at the origin with at most two queens on any line of the four directions, such that every empty board square is on some line carrying exactly two queens. No condition is imposed on the length of Q, and the empty list is not excluded by the definition itself (it fails condition (4) since the board is nonempty)."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.IsLonely",
+      "english": "For a list Q of squares and a square q: IsLonely Q q holds iff q is an entry of Q and, for each of the four directions d, the d-line through q (intercept key d q) contains exactly one entry of Q, counted with multiplicity (lineCount Q d (key d q) = 1). Since q itself is on all four of its lines, this means q occurs only once in Q and no other entry of Q shares its column, its row, its diagonal x − y = const or its antidiagonal x + y = const. No board condition is involved."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.OnBoard",
+      "english": "For k ∈ ℕ (cast to ℤ) and a square p = (x, y) ∈ ℤ × ℤ: OnBoard k p holds iff −(2k+1) ≤ x ≤ 2k+1 and −(2k+1) ≤ y ≤ 2k+1. The board is therefore the (4k+3) × (4k+3) block of integer points centred at the origin; for k = 0 it is the 3 × 3 block {−1, 0, 1} × {−1, 0, 1}."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.Square",
+      "english": "A square is a pair (x, y) of integers, i.e., the type ℤ × ℤ, with x the column coordinate (the fst component) and y the row coordinate (the snd component). The type does not restrict squares to the board."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.binom",
+      "english": "The binomial coefficient on natural numbers, defined by recursion: binom n 0 = 1 for every n; binom 0 (m+1) = 0; binom (n+1) (m+1) = binom n m + binom n (m+1) (Pascal's rule). Hence binom n m is the usual binomial coefficient C(n, m) for all natural numbers n, m, with binom n m = 0 when m > n. Its value is a natural number (cast to ℤ where used in theorems)."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.boardRange",
+      "english": "For k ∈ ℕ, the list intRange (−(2k+1)) (4k+3) = [−(2k+1), −2k, …, 2k, 2k+1] of the 4k+3 consecutive integers from −(2k+1) to 2k+1 in increasing order, without repetitions; these are exactly the coordinate values allowed by OnBoard k."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.boxBoundary",
+      "english": "A Boolean test: for integers a, b, a', b' and a square p = (x, y), boxBoundary a b a' b' p is true iff x = a or x = b or y = a' or y = b'. It is meant as the boundary of the box [a, b] × [a', b'], but the test itself imposes no range condition on the other coordinate: any point on the full vertical lines x = a, x = b or the full horizontal lines y = a', y = b' passes, inside the box or not. No ordering of a, b or of a', b' is required."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.definedLines",
+      "english": "For k ∈ ℕ, a list Q of squares and a direction d: the number of integers c in interceptRange k (i.e., −(4k+2) ≤ c ≤ 4k+2, each value counted once) such that lineCount Q d c = 2, i.e., the d-line with intercept c contains exactly 2 entries of Q counted with multiplicity. Lines with intercepts outside [−(4k+2), 4k+2] are ignored; for Q with all entries on the board, no line containing an entry has such an intercept."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.definedSum",
+      "english": "For k ∈ ℕ, a list Q of squares and a direction d: the integer sum of those intercepts c ∈ [−(4k+2), 4k+2] (each counted once) for which lineCount Q d c = 2, i.e., the sum of the intercepts of the d-lines that contain exactly 2 entries of Q, restricted to the window interceptRange k. The empty sum is 0."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.freeCols",
+      "english": "For k ∈ ℕ and a list Q of squares: the list, in increasing order and without repetitions, of the column values x ∈ [−(2k+1), 2k+1] (taken from boardRange k) such that lineCount Q col x ≠ 2, i.e., the column x does not contain exactly 2 entries of Q (counted with multiplicity). When every line holds at most 2 entries (as under IsGood) these are the board columns with 0 or 1 entries; a column with 3 or more entries would also be listed."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.freeRows",
+      "english": "For k ∈ ℕ and a list Q of squares: the list, in increasing order and without repetitions, of the row values y ∈ [−(2k+1), 2k+1] (taken from boardRange k) such that lineCount Q row y ≠ 2, i.e., the row y does not contain exactly 2 entries of Q (counted with multiplicity). When every line holds at most 2 entries these are the board rows with 0 or 1 entries; a row with 3 or more entries would also be listed."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.gridPoints",
+      "english": "For integer lists Uc and Ur: the list of all pairs (x, y) with x an entry of Uc and y an entry of Ur, ordered with x as the outer index in the order of Uc and y as the inner index in the order of Ur (the Cartesian product as a list). Its length is (length of Uc) · (length of Ur); repeated entries in Uc or Ur give repeated pairs, and if both lists are duplicate-free so is the result. A pair is an entry iff its x is an entry of Uc and its y is an entry of Ur."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.instDecidableEqDir",
+      "english": "The decidable-equality instance on Dir: directions x and y are decided equal exactly when their constructor indices ctorIdx x and ctorIdx y coincide, so it decides ordinary equality of directions (col, row, diag, anti pairwise distinct). It provides the tests d = d2 and d = d0 in slot; the packet lists no separate Boolean-equality instance on Dir, so the Boolean comparison == on directions in alon_no_cover is read as this ordinary equality."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.intRange",
+      "english": "For an integer lo and a natural number n: the list [lo, lo+1, …, lo+n−1] of n consecutive integers in increasing order, defined by intRange lo 0 = [] (the empty list) and intRange lo (n+1) = lo prepended to intRange (lo+1) n."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.interceptRange",
+      "english": "For k ∈ ℕ, the list intRange (−(4k+2)) (8k+5) = [−(4k+2), …, 4k+2] of the 8k+5 consecutive integers from −(4k+2) to 4k+2 in increasing order, without repetitions. It contains key d p for every direction d and every on-board square p (column and row keys lie in [−(2k+1), 2k+1], diagonal and antidiagonal keys in [−(4k+2), 4k+2])."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.lineCount",
+      "english": "For a list Q of squares, a direction d and an integer c: the natural number of entries p of Q, counted with multiplicity (by position in the list), with key d p = c. That is, the number of entries on the column x = c (d = col), the row y = c (d = row), the diagonal x − y = c (d = diag) or the antidiagonal x + y = c (d = anti). Every integer c is allowed; for a line meeting no entry the value is 0."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.mulForm",
+      "english": "For integers α, β and a table f : ℕ × ℕ → ℤ, read as the coefficient array of a bivariate polynomial or formal power series F(X, Y) = Σ f(i, j) X^i Y^j, mulForm α β f is the table g with g(0, 0) = 0, g(i+1, 0) = α · f(i, 0), g(0, j+1) = β · f(0, j), and g(i+1, j+1) = α · f(i, j+1) + β · f(i+1, j). Equivalently g(i, j) = α · f(i−1, j) + β · f(i, j−1) with f read as 0 at negative indices, so g is exactly the coefficient array of (αX + βY) · F(X, Y); there is no truncation and no junk value."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.oneTable",
+      "english": "The table ℕ × ℕ → ℤ with value 1 at (0, 0) and value 0 at every other pair: the coefficient array of the constant polynomial 1."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.powForm",
+      "english": "For integers α, β, a natural number e and a table f : ℕ × ℕ → ℤ, defined by powForm α β 0 f = f and powForm α β (e+1) f = mulForm α β (powForm α β e f); i.e., mulForm α β applied e times to f. In polynomial terms it is the coefficient array of (αX + βY)^e · F(X, Y), where F has coefficient array f; the result is a table ℕ × ℕ → ℤ."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.singleLines",
+      "english": "For k ∈ ℕ, a list Q of squares and a direction d: the number of integers c ∈ [−(4k+2), 4k+2] (interceptRange k, each value counted once) such that lineCount Q d c = 1, i.e., the d-line with intercept c contains exactly one entry of Q counted with multiplicity. Intercepts outside that window are ignored."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.slopeCoeff",
+      "english": "For natural numbers bV, bH, bP, bM, i, j: the integer powForm 1 0 bV (powForm 0 1 bH (powForm 1 (−1) bP (powForm 1 1 bM oneTable))) evaluated at (i, j). By the readings of powForm, mulForm and oneTable, this is the coefficient of X^i · Y^j in the integer polynomial X^bV · Y^bH · (X − Y)^bP · (X + Y)^bM. In particular it is 0 whenever i + j ≠ bV + bH + bP + bM, or i < bV, or j < bH."
+    },
+    {
+      "name": "QueensPlacement4kPlus3.slot",
+      "english": "For directions d2, d0, d: slot d2 d0 d = 2 if d = d2; otherwise 0 if d = d0; otherwise 1 (a natural number). If d2 ≠ d0, exactly one direction (d2) receives 2, exactly one (d0) receives 0, and the remaining two receive 1, so the four values sum to 4. If d2 = d0, the d = d2 test takes precedence: d2 receives 2, no direction receives 0, and the other three receive 1."
+    }
+  ]
+}

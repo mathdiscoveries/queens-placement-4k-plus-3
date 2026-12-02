@@ -1,0 +1,2089 @@
+{
+  "status": "PASS",
+  "mode": "full_kernel_build",
+  "pure_init_fast_path": true,
+  "verify_file": "QueensPlacement4kPlus3/Verify.lean",
+  "declarations_verified": 16,
+  "axioms_stdout_sha256": "7373728ff612285c609bacf47d1437863c77c2f6f0514ecee716fab5ffc8218d",
+  "kernel_bound": true,
+  "spec_footguns": [
+    {
+      "file": "Challenge.lean",
+      "line": 223,
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.cover_unica",
+      "snippet": "(hD : D.length = 2 * k + 1) (hcov : ∀ x ∈ Uc, ∀ y ∈ Ur, x - y ∈ G ∨ x + y ∈ D) :",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 236,
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.diagonal_cover_box",
+      "snippet": "(hcov : ∀ x ∈ Uc, ∀ y ∈ Ur, x - y ∈ G ∨ x + y ∈ D)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 254,
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.diagonal_cover_centre_sums",
+      "snippet": "(hcov : ∀ x ∈ Uc, ∀ y ∈ Ur, x - y ∈ G ∨ x + y ∈ D)",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 300,
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.nica_relations",
+      "snippet": "((k : Int) + 1) * (definedSum k Q .diag - definedSum k Q .anti))",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 215,
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.odd_extension_no_cover",
+      "snippet": "∃ x ∈ S1, ∃ y ∈ S2, x - y ∉ G ∧ x + y ∉ D",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 206,
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.punctured_grid_no_cover",
+      "snippet": "(hcov : ∀ x ∈ Uc, ∀ y ∈ Ur, (x, y) ≠ (x0, y0) → x - y ∈ G ∨ x + y ∈ D) :",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    },
+    {
+      "file": "Challenge.lean",
+      "line": 288,
+      "kind": "nat_truncating_sub",
+      "declaration": "QueensPlacement4kPlus3.uncovered_grid",
+      "snippet": "x - y ∈ (interceptRange k).filter (fun c => lineCount Q .diag c == 2) ∨",
+      "details": [],
+      "sources": [
+        "static"
+      ]
+    }
+  ],
+  "fidelity": {
+    "ok": true,
+    "file": "fidelity.json",
+    "schema_version": 2,
+    "strict": true,
+    "kernel_bound": true,
+    "total_claims": 16,
+    "exact_lean_claims": 16,
+    "lean_coverage_pct": 100.0,
+    "counts_by_fidelity": {
+      "exact": 16,
+      "weaker": 0,
+      "different": 0,
+      "unformalized": 0
+    },
+    "g11_summary": "16 of 16 claims exact in Lean",
+    "auditors_count": 1,
+    "errors": []
+  },
+  "fidelity_evidence_sha256": "59b084590904525f874ab9c11a35ca8a76f7f2db6181ecdd8202c0cf4ef0c425",
+  "kernel_audit": {
+    "ok": true,
+    "theorem_types": {
+      "QueensPlacement4kPlus3.slopeCoeff_closed_forms": "∀ (k : Nat),   And     (Eq       (QueensPlacement4kPlus3.slopeCoeff (instHAdd.hAdd (instHMul.hMul 2 k) 2) (instHAdd.hAdd (instHMul.hMul 2 k) 1)         (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHMul.hMul 2 k) (instHAdd.hAdd (instHMul.hMul 4 k) 2)         (instHAdd.hAdd (instHMul.hMul 4 k) 2))       (Int.instNegInt.neg         (instHMul.hMul (instHPow.hPow (-1) k) (QueensPlacement4kPlus3.binom (instHMul.hMul 2 k) k).cast)))     (And       (Eq         (QueensPlacement4kPlus3.slopeCoeff (instHAdd.hAdd (instHMul.hMul 2 k) 2) (instHAdd.hAdd (instHMul.hMul 2 k) 1)           (instHMul.hMul 2 k) (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 4 k) 2)           (instHAdd.hAdd (instHMul.hMul 4 k) 2))         (instHMul.hMul (instHPow.hPow (-1) k) (QueensPlacement4kPlus3.binom (instHMul.hMul 2 k) k).cast))       (And         (Eq           (QueensPlacement4kPlus3.slopeCoeff (instHAdd.hAdd (instHMul.hMul 2 k) 2) (instHMul.hMul 2 k)             (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 2 k) 1)             (instHAdd.hAdd (instHMul.hMul 4 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2))           (instHMul.hMul (instHPow.hPow (-1) (instHAdd.hAdd k 1))             (QueensPlacement4kPlus3.binom (instHAdd.hAdd (instHMul.hMul 2 k) 1) k).cast))         (And           (Eq             (QueensPlacement4kPlus3.slopeCoeff (instHAdd.hAdd (instHMul.hMul 2 k) 1)               (instHAdd.hAdd (instHMul.hMul 2 k) 2) (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHMul.hMul 2 k)               (instHAdd.hAdd (instHMul.hMul 4 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2))             (instHMul.hMul (instHPow.hPow (-1) k) (QueensPlacement4kPlus3.binom (instHMul.hMul 2 k) k).cast))           (And             (Eq               (QueensPlacement4kPlus3.slopeCoeff (instHAdd.hAdd (instHMul.hMul 2 k) 1)                 (instHAdd.hAdd (instHMul.hMul 2 k) 2) (instHMul.hMul 2 k) (instHAdd.hAdd (instHMul.hMul 2 k) 1)                 (instHAdd.hAdd (instHMul.hMul 4 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2))               (instHMul.hMul (instHPow.hPow (-1) k) (QueensPlacement4kPlus3.binom (instHMul.hMul 2 k) k).cast))             (And               (Eq                 (QueensPlacement4kPlus3.slopeCoeff (instHMul.hMul 2 k) (instHAdd.hAdd (instHMul.hMul 2 k) 2)                   (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 2 k) 1)                   (instHAdd.hAdd (instHMul.hMul 4 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2))                 (instHMul.hMul (instHPow.hPow (-1) k)                   (QueensPlacement4kPlus3.binom (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd k 1)).cast))               (And                 (Eq                   (QueensPlacement4kPlus3.slopeCoeff (instHAdd.hAdd (instHMul.hMul 2 k) 1)                     (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 2 k) 2) (instHMul.hMul 2 k)                     (instHAdd.hAdd (instHMul.hMul 4 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2))                   (instHMul.hMul (-2)                     (instHMul.hMul (instHPow.hPow (-1) k) (QueensPlacement4kPlus3.binom (instHMul.hMul 2 k) k).cast)))                 (And                   (Eq                     (QueensPlacement4kPlus3.slopeCoeff (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHMul.hMul 2 k)                       (instHAdd.hAdd (instHMul.hMul 2 k) 2) (instHAdd.hAdd (instHMul.hMul 2 k) 1)                       (instHAdd.hAdd (instHMul.hMul 4 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2))                     (instHMul.hMul (instHPow.hPow (-1) (instHAdd.hAdd k 1))                       (QueensPlacement4kPlus3.binom (instHAdd.hAdd (instHMul.hMul 2 k) 1) k).cast))                   (And                     (Eq                       (QueensPlacement4kPlus3.slopeCoeff (instHMul.hMul 2 k) (instHAdd.hAdd (instHMul.hMul 2 k) 1)                         (instHAdd.hAdd (instHMul.hMul 2 k) 2) (instHAdd.hAdd (instHMul.hMul 2 k) 1)                         (instHAdd.hAdd (instHMul.hMul 4 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2))                       (Int.instNegInt.neg                         (instHMul.hMul (instHPow.hPow (-1) k)                           (QueensPlacement4kPlus3.binom (instHAdd.hAdd (instHMul.hMul 2 k) 1)                               (instHAdd.hAdd k 1)).cast)))                     (And                       (Eq                         (QueensPlacement4kPlus3.slopeCoeff (instHAdd.hAdd (instHMul.hMul 2 k) 1)                           (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHMul.hMul 2 k)                           (instHAdd.hAdd (instHMul.hMul 2 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2)                           (instHAdd.hAdd (instHMul.hMul 4 k) 2))                         (instHMul.hMul 2                           (instHMul.hMul (instHPow.hPow (-1) k)                             (QueensPlacement4kPlus3.binom (instHMul.hMul 2 k) k).cast)))                       (And                         (Eq                           (QueensPlacement4kPlus3.slopeCoeff (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHMul.hMul 2 k)                             (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 2 k) 2)                             (instHAdd.hAdd (instHMul.hMul 4 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2))                           (instHMul.hMul (instHPow.hPow (-1) (instHAdd.hAdd k 1))                             (QueensPlacement4kPlus3.binom (instHAdd.hAdd (instHMul.hMul 2 k) 1) k).cast))                         (Eq                           (QueensPlacement4kPlus3.slopeCoeff (instHMul.hMul 2 k) (instHAdd.hAdd (instHMul.hMul 2 k) 1)                             (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 2 k) 2)                             (instHAdd.hAdd (instHMul.hMul 4 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2))                           (instHMul.hMul (instHPow.hPow (-1) k)                             (QueensPlacement4kPlus3.binom (instHAdd.hAdd (instHMul.hMul 2 k) 1)                                 (instHAdd.hAdd k 1)).cast))))))))))))",
+      "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero": "∀ (k : Nat) (d2 d0 : QueensPlacement4kPlus3.Dir),   Ne d2 d0 →     Ne       (QueensPlacement4kPlus3.slopeCoeff         (instHAdd.hAdd (instHMul.hMul 2 k) (QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.col))         (instHAdd.hAdd (instHMul.hMul 2 k) (QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.row))         (instHAdd.hAdd (instHMul.hMul 2 k) (QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.diag))         (instHAdd.hAdd (instHMul.hMul 2 k) (QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.anti))         (instHAdd.hAdd (instHMul.hMul 4 k) 2) (instHAdd.hAdd (instHMul.hMul 4 k) 2))       0",
+      "QueensPlacement4kPlus3.slopeCoeff_balanced": "∀ (k : Nat),   Eq     (QueensPlacement4kPlus3.slopeCoeff (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 2 k) 1)       (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 4 k) 2)       (instHAdd.hAdd (instHMul.hMul 4 k) 2))     0",
+      "QueensPlacement4kPlus3.diag_top_mid": "∀ (k : Nat),   Eq     (QueensPlacement4kPlus3.slopeCoeff 0 0 (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 2 k) 1)       (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 2 k) 1))     0",
+      "QueensPlacement4kPlus3.diag_top_odd": "∀ (k i j : Nat),   Eq (instHAdd.hAdd i j) k →     Ne       (QueensPlacement4kPlus3.slopeCoeff 0 0 (instHAdd.hAdd (instHMul.hMul 2 k) 1) (instHAdd.hAdd (instHMul.hMul 2 k) 1)         (instHMul.hMul 2 (instHAdd.hAdd (instHAdd.hAdd k 1) i)) (instHMul.hMul 2 j))       0",
+      "QueensPlacement4kPlus3.alon_no_cover": "∀ (k : Nat) (d2 d0 : QueensPlacement4kPlus3.Dir),   Ne d2 d0 →     ∀ (ls : List (Prod QueensPlacement4kPlus3.Dir Int)),       (∀ (d : QueensPlacement4kPlus3.Dir),           instLENat.le (List.countP (fun l => instBEqOfDecidableEq.beq l.fst d) ls)             (instHAdd.hAdd (instHMul.hMul 2 k) (QueensPlacement4kPlus3.slot d2 d0 d))) →         Exists fun p =>           And (QueensPlacement4kPlus3.OnBoard k p)             (∀ (l : Prod QueensPlacement4kPlus3.Dir Int), List.instMembership.mem ls l → Ne (l.fst.key p) l.snd)",
+      "QueensPlacement4kPlus3.punctured_grid_no_cover": "∀ (k : Nat) (Uc Ur G D : List Int) (x0 y0 : Int),   Uc.Nodup →     Ur.Nodup →       Eq Uc.length (instHAdd.hAdd (instHMul.hMul 2 k) 2) →         Eq Ur.length (instHAdd.hAdd (instHMul.hMul 2 k) 2) →           Eq G.length (instHAdd.hAdd (instHMul.hMul 2 k) 1) →             Eq D.length (instHAdd.hAdd (instHMul.hMul 2 k) 1) →               List.instMembership.mem Uc x0 →                 List.instMembership.mem Ur y0 →                   (∀ (x : Int),                       List.instMembership.mem Uc x →                         ∀ (y : Int),                           List.instMembership.mem Ur y →                             Ne { fst := x, snd := y } { fst := x0, snd := y0 } →                               Or (List.instMembership.mem G (instHSub.hSub x y))                                 (List.instMembership.mem D (instHAdd.hAdd x y))) →                     Or (List.instMembership.mem G (instHSub.hSub x0 y0))                       (List.instMembership.mem D (instHAdd.hAdd x0 y0))",
+      "QueensPlacement4kPlus3.odd_extension_no_cover": "∀ (k i : Nat) (S1 S2 G D : List Int),   S1.Nodup →     S2.Nodup →       Eq S1.length (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 k) 3) (instHMul.hMul 2 i)) →         Eq (instHAdd.hAdd S2.length (instHMul.hMul 2 i)) (instHAdd.hAdd (instHMul.hMul 2 k) 1) →           Eq G.length (instHAdd.hAdd (instHMul.hMul 2 k) 1) →             Eq D.length (instHAdd.hAdd (instHMul.hMul 2 k) 1) →               Exists fun x =>                 And (List.instMembership.mem S1 x)                   (Exists fun y =>                     And (List.instMembership.mem S2 y)                       (And (Not (List.instMembership.mem G (instHSub.hSub x y)))                         (Not (List.instMembership.mem D (instHAdd.hAdd x y)))))",
+      "QueensPlacement4kPlus3.cover_unica": "∀ (k : Nat) (Uc Ur G D : List Int),   Uc.Nodup →     Ur.Nodup →       Eq Uc.length (instHAdd.hAdd (instHMul.hMul 2 k) 2) →         Eq Ur.length (instHAdd.hAdd (instHMul.hMul 2 k) 2) →           Eq G.length (instHAdd.hAdd (instHMul.hMul 2 k) 1) →             Eq D.length (instHAdd.hAdd (instHMul.hMul 2 k) 1) →               (∀ (x : Int),                   List.instMembership.mem Uc x →                     ∀ (y : Int),                       List.instMembership.mem Ur y →                         Or (List.instMembership.mem G (instHSub.hSub x y))                           (List.instMembership.mem D (instHAdd.hAdd x y))) →                 And                   (Eq (instHMul.hMul (instHAdd.hAdd k.cast 1) (instHAdd.hAdd G.sum D.sum))                     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 k.cast) 1) Uc.sum))                   (Eq (instHMul.hMul (instHAdd.hAdd k.cast 1) (instHSub.hSub D.sum G.sum))                     (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 k.cast) 1) Ur.sum))",
+      "QueensPlacement4kPlus3.diagonal_cover_box": "∀ (k : Nat) (Uc Ur G D : List Int) (a b a' b' : Int),   Uc.Nodup →     Ur.Nodup →       Eq Uc.length (instHAdd.hAdd (instHMul.hMul 2 k) 2) →         Eq Ur.length (instHAdd.hAdd (instHMul.hMul 2 k) 2) →           Eq G.length (instHAdd.hAdd (instHMul.hMul 2 k) 1) →             Eq D.length (instHAdd.hAdd (instHMul.hMul 2 k) 1) →               (∀ (x : Int),                   List.instMembership.mem Uc x →                     ∀ (y : Int),                       List.instMembership.mem Ur y →                         Or (List.instMembership.mem G (instHSub.hSub x y))                           (List.instMembership.mem D (instHAdd.hAdd x y))) →                 List.instMembership.mem Uc a →                   List.instMembership.mem Uc b →                     List.instMembership.mem Ur a' →                       List.instMembership.mem Ur b' →                         (∀ (x : Int),                             List.instMembership.mem Uc x → And (Int.instLEInt.le a x) (Int.instLEInt.le x b)) →                           (∀ (y : Int),                               List.instMembership.mem Ur y → And (Int.instLEInt.le a' y) (Int.instLEInt.le y b')) →                             And (Eq (instHSub.hSub b a) (instHSub.hSub b' a'))                               (And (List.instMembership.mem G (instHSub.hSub a a'))                                 (And (List.instMembership.mem D (instHAdd.hAdd a b'))                                   (And                                     (∀ (g : Int),                                       List.instMembership.mem G g →                                         Eq                                           (List.filter                                               (fun p =>                                                 (QueensPlacement4kPlus3.boxBoundary a b a' b' p).and                                                   (Int.instLinearOrderPackage.beq (instHSub.hSub p.fst p.snd) g))                                               (QueensPlacement4kPlus3.gridPoints Uc Ur)).length                                           2)                                     (And                                       (∀ (e : Int),                                         List.instMembership.mem D e →                                           Eq                                             (List.filter                                                 (fun p =>                                                   (QueensPlacement4kPlus3.boxBoundary a b a' b' p).and                                                     (Int.instLinearOrderPackage.beq (instHAdd.hAdd p.fst p.snd) e))                                                 (QueensPlacement4kPlus3.gridPoints Uc Ur)).length                                             2)                                       (∀ (p : QueensPlacement4kPlus3.Square),                                         List.instMembership.mem (QueensPlacement4kPlus3.gridPoints Uc Ur) p →                                           Eq (QueensPlacement4kPlus3.boxBoundary a b a' b' p) Bool.true →                                             Eq                                               (instHAdd.hAdd (List.count (instHSub.hSub p.fst p.snd) G)                                                 (List.count (instHAdd.hAdd p.fst p.snd) D))                                               1)))))",
+      "QueensPlacement4kPlus3.diagonal_cover_centre_sums": "∀ (k : Nat) (Uc Ur G D : List Int) (a b a' b' : Int),   Uc.Nodup →     Ur.Nodup →       Eq Uc.length (instHAdd.hAdd (instHMul.hMul 2 k) 2) →         Eq Ur.length (instHAdd.hAdd (instHMul.hMul 2 k) 2) →           Eq G.length (instHAdd.hAdd (instHMul.hMul 2 k) 1) →             Eq D.length (instHAdd.hAdd (instHMul.hMul 2 k) 1) →               (∀ (x : Int),                   List.instMembership.mem Uc x →                     ∀ (y : Int),                       List.instMembership.mem Ur y →                         Or (List.instMembership.mem G (instHSub.hSub x y))                           (List.instMembership.mem D (instHAdd.hAdd x y))) →                 List.instMembership.mem Uc a →                   List.instMembership.mem Uc b →                     List.instMembership.mem Ur a' →                       List.instMembership.mem Ur b' →                         (∀ (x : Int),                             List.instMembership.mem Uc x → And (Int.instLEInt.le a x) (Int.instLEInt.le x b)) →                           (∀ (y : Int),                               List.instMembership.mem Ur y → And (Int.instLEInt.le a' y) (Int.instLEInt.le y b')) →                             And (Eq Uc.sum (instHMul.hMul (instHAdd.hAdd k.cast 1) (instHAdd.hAdd a b)))                               (And (Eq Ur.sum (instHMul.hMul (instHAdd.hAdd k.cast 1) (instHAdd.hAdd a' b')))                                 (And                                   (Eq (List.map (fun x => instHSub.hSub x a) ((Uc.erase a).erase b)).sum                                     (instHMul.hMul k.cast (instHSub.hSub b a)))                                   (Eq (List.map (fun y => instHSub.hSub y a') ((Ur.erase a').erase b')).sum                                     (instHMul.hMul k.cast (instHSub.hSub b' a')))))",
+      "QueensPlacement4kPlus3.good_placement_dichotomy": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square),   QueensPlacement4kPlus3.IsGood k Q →     Or (instLENat.le (instHAdd.hAdd (instHMul.hMul 4 k) 4) Q.length)       (And (∀ (q : QueensPlacement4kPlus3.Square), Not (QueensPlacement4kPlus3.IsLonely Q q))         (∀ (d : QueensPlacement4kPlus3.Dir),           Eq (QueensPlacement4kPlus3.definedLines k Q d) (instHAdd.hAdd (instHMul.hMul 2 k) 1)))",
+      "QueensPlacement4kPlus3.good_placement_classification": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square),   QueensPlacement4kPlus3.IsGood k Q →     Or (instLENat.le (instHAdd.hAdd (instHMul.hMul 4 k) 4) Q.length)       (Or         (And (Eq Q.length (instHAdd.hAdd (instHMul.hMul 4 k) 2))           (∀ (d : QueensPlacement4kPlus3.Dir) (c : Int),             Or (Eq (QueensPlacement4kPlus3.lineCount Q d c) 0) (Eq (QueensPlacement4kPlus3.lineCount Q d c) 2)))         (And (Eq Q.length (instHAdd.hAdd (instHMul.hMul 4 k) 3))           (∀ (d : QueensPlacement4kPlus3.Dir), Eq (QueensPlacement4kPlus3.singleLines k Q d) 1)))",
+      "QueensPlacement4kPlus3.uncovered_grid": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square),   QueensPlacement4kPlus3.IsGood k Q →     Or (instLENat.le (instHAdd.hAdd (instHMul.hMul 4 k) 4) Q.length)       (And (Eq (QueensPlacement4kPlus3.freeCols k Q).length (instHAdd.hAdd (instHMul.hMul 2 k) 2))         (And (Eq (QueensPlacement4kPlus3.freeRows k Q).length (instHAdd.hAdd (instHMul.hMul 2 k) 2))           (And             (Eq               (List.filter                   (fun c =>                     instBEqOfDecidableEq.beq (QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.diag c) 2)                   (QueensPlacement4kPlus3.interceptRange k)).length               (instHAdd.hAdd (instHMul.hMul 2 k) 1))             (And               (Eq                 (List.filter                     (fun c =>                       instBEqOfDecidableEq.beq (QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.anti c) 2)                     (QueensPlacement4kPlus3.interceptRange k)).length                 (instHAdd.hAdd (instHMul.hMul 2 k) 1))               (And                 (∀ (p : QueensPlacement4kPlus3.Square),                   List.instMembership.mem Q p →                     ∀ (q : QueensPlacement4kPlus3.Square),                       List.instMembership.mem Q q →                         List.instMembership.mem (QueensPlacement4kPlus3.freeCols k Q) p.fst →                           List.instMembership.mem (QueensPlacement4kPlus3.freeRows k Q) p.snd →                             List.instMembership.mem (QueensPlacement4kPlus3.freeCols k Q) q.fst →                               List.instMembership.mem (QueensPlacement4kPlus3.freeRows k Q) q.snd → Eq p q)                 (∀ (x : Int),                   List.instMembership.mem (QueensPlacement4kPlus3.freeCols k Q) x →                     ∀ (y : Int),                       List.instMembership.mem (QueensPlacement4kPlus3.freeRows k Q) y →                         Or                           (List.instMembership.mem                             (List.filter                               (fun c =>                                 instBEqOfDecidableEq.beq                                   (QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.diag c) 2)                               (QueensPlacement4kPlus3.interceptRange k))                             (instHSub.hSub x y))                           (List.instMembership.mem                             (List.filter                               (fun c =>                                 instBEqOfDecidableEq.beq                                   (QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.anti c) 2)                               (QueensPlacement4kPlus3.interceptRange k))                             (instHAdd.hAdd x y))))))))",
+      "QueensPlacement4kPlus3.nica_relations": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square),   QueensPlacement4kPlus3.IsGood k Q →     Or (instLENat.le (instHAdd.hAdd (instHMul.hMul 4 k) 4) Q.length)       (And         (Eq           (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 k.cast) 1)             (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.col))           (Int.instNegInt.neg             (instHMul.hMul (instHAdd.hAdd k.cast 1)               (instHAdd.hAdd (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.diag)                 (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.anti)))))         (Eq           (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 k.cast) 1)             (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.row))           (instHMul.hMul (instHAdd.hAdd k.cast 1)             (instHSub.hSub (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.diag)               (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.anti)))))",
+      "QueensPlacement4kPlus3.size_4k2_centred": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square),   QueensPlacement4kPlus3.IsGood k Q →     Or (Ne Q.length (instHAdd.hAdd (instHMul.hMul 4 k) 2))       (And (∀ (d : QueensPlacement4kPlus3.Dir), Eq (QueensPlacement4kPlus3.definedSum k Q d) 0)         (And (Eq (QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.diag 0) 2)           (And (Eq (QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.anti 0) 2)             (And (Eq (QueensPlacement4kPlus3.freeCols k Q).sum 0)               (And (Eq (QueensPlacement4kPlus3.freeRows k Q).sum 0)                 (∀ (a b a' b' : Int),                   List.instMembership.mem (QueensPlacement4kPlus3.freeCols k Q) a →                     List.instMembership.mem (QueensPlacement4kPlus3.freeCols k Q) b →                       List.instMembership.mem (QueensPlacement4kPlus3.freeRows k Q) a' →                         List.instMembership.mem (QueensPlacement4kPlus3.freeRows k Q) b' →                           (∀ (x : Int),                               List.instMembership.mem (QueensPlacement4kPlus3.freeCols k Q) x →                                 And (Int.instLEInt.le a x) (Int.instLEInt.le x b)) →                             (∀ (y : Int),                                 List.instMembership.mem (QueensPlacement4kPlus3.freeRows k Q) y →                                   And (Int.instLEInt.le a' y) (Int.instLEInt.le y b')) →                               And (Eq (instHAdd.hAdd a b) 0) (And (Eq (instHAdd.hAdd a' b') 0) (Eq a a'))))))))"
+    },
+    "trusted_definition_surface": [
+      "QueensPlacement4kPlus3.Dir (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.Dir.anti (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.Dir.casesOn (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.Dir.col (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.Dir.ctorIdx (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.Dir.diag (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.Dir.key (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.Dir.key.match_1 (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.Dir.rec (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.Dir.row (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.IsGood (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.IsLonely (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.OnBoard (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.Square (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.binom (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.binom._f (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.binom.match_1 (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.boardRange (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.boxBoundary (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.definedLines (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.definedSum (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.freeCols (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.freeRows (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.gridPoints (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.instDecidableEqDir (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.instDecidableEqDir._proof_1 (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.instDecidableEqDir._proof_2 (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.intRange (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.intRange._f (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.intRange.match_1 (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.interceptRange (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.lineCount (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.mulForm (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.mulForm.match_1 (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.oneTable (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.oneTable.match_1 (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.powForm (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.powForm._f (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.powForm.match_1 (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.singleLines (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.slopeCoeff (QueensPlacement4kPlus3.Defs)",
+      "QueensPlacement4kPlus3.slot (QueensPlacement4kPlus3.Defs)"
+    ],
+    "custom_definition_count": 42,
+    "spec_comparator_checked": 58,
+    "spec_mismatches": [],
+    "stderr_tail": ""
+  },
+  "kernel_fidelity": {
+    "ok": true,
+    "errors": [],
+    "spec_module": "Challenge",
+    "statements": {
+      "QueensPlacement4kPlus3.slopeCoeff_closed_forms": "∀ (k : Nat), QueensPlacement4kPlus3.slopeCoeff (2 * k + 2) (2 * k + 1) (2 * k + 1) (2 * k) (4 * k + 2) (4 * k + 2) = -((-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 2) (2 * k + 1) (2 * k) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 2) (2 * k) (2 * k + 1) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ (k + 1) * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 2) (2 * k + 1) (2 * k) (4 * k + 2) (4 * k + 2) = (-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 2) (2 * k) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k) (2 * k + 2) (2 * k + 1) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) (k + 1)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 1) (2 * k + 2) (2 * k) (4 * k + 2) (4 * k + 2) = -2 * ((-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k) (2 * k + 2) (2 * k + 1) (4 * k + 2) (4 * k + 2) = (-1) ^ (k + 1) * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k) (2 * k + 1) (2 * k + 2) (2 * k + 1) (4 * k + 2) (4 * k + 2) = -((-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) (k + 1))) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 1) (2 * k) (2 * k + 2) (4 * k + 2) (4 * k + 2) = 2 * ((-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k) k)) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k) (2 * k + 1) (2 * k + 2) (4 * k + 2) (4 * k + 2) = (-1) ^ (k + 1) * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) k) ∧ QueensPlacement4kPlus3.slopeCoeff (2 * k) (2 * k + 1) (2 * k + 1) (2 * k + 2) (4 * k + 2) (4 * k + 2) = (-1) ^ k * ↑(QueensPlacement4kPlus3.binom (2 * k + 1) (k + 1))",
+      "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero": "∀ (k : Nat) (d2 d0 : QueensPlacement4kPlus3.Dir), d2 ≠ d0 → QueensPlacement4kPlus3.slopeCoeff (2 * k + QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.col) (2 * k + QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.row) (2 * k + QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.diag) (2 * k + QueensPlacement4kPlus3.slot d2 d0 QueensPlacement4kPlus3.Dir.anti) (4 * k + 2) (4 * k + 2) ≠ 0",
+      "QueensPlacement4kPlus3.slopeCoeff_balanced": "∀ (k : Nat), QueensPlacement4kPlus3.slopeCoeff (2 * k + 1) (2 * k + 1) (2 * k + 1) (2 * k + 1) (4 * k + 2) (4 * k + 2) = 0",
+      "QueensPlacement4kPlus3.diag_top_mid": "∀ (k : Nat), QueensPlacement4kPlus3.slopeCoeff 0 0 (2 * k + 1) (2 * k + 1) (2 * k + 1) (2 * k + 1) = 0",
+      "QueensPlacement4kPlus3.diag_top_odd": "∀ (k i j : Nat), i + j = k → QueensPlacement4kPlus3.slopeCoeff 0 0 (2 * k + 1) (2 * k + 1) (2 * (k + 1 + i)) (2 * j) ≠ 0",
+      "QueensPlacement4kPlus3.alon_no_cover": "∀ (k : Nat) (d2 d0 : QueensPlacement4kPlus3.Dir), d2 ≠ d0 → ∀ (ls : List (QueensPlacement4kPlus3.Dir × Int)), (∀ (d : QueensPlacement4kPlus3.Dir), List.countP (fun (l : QueensPlacement4kPlus3.Dir × Int) => l.fst == d) ls ≤ 2 * k + QueensPlacement4kPlus3.slot d2 d0 d) → ∃ (p : QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.OnBoard k p ∧ ∀ (l : QueensPlacement4kPlus3.Dir × Int), l ∈ ls → l.fst.key p ≠ l.snd",
+      "QueensPlacement4kPlus3.punctured_grid_no_cover": "∀ (k : Nat) (Uc Ur G D : List Int) (x0 y0 : Int), Uc.Nodup → Ur.Nodup → Uc.length = 2 * k + 2 → Ur.length = 2 * k + 2 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → x0 ∈ Uc → y0 ∈ Ur → (∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → (x, y) ≠ (x0, y0) → x - y ∈ G ∨ x + y ∈ D) → x0 - y0 ∈ G ∨ x0 + y0 ∈ D",
+      "QueensPlacement4kPlus3.odd_extension_no_cover": "∀ (k i : Nat) (S1 S2 G D : List Int), S1.Nodup → S2.Nodup → S1.length = 2 * k + 3 + 2 * i → S2.length + 2 * i = 2 * k + 1 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → ∃ (x : Int), x ∈ S1 ∧ ∃ (y : Int), y ∈ S2 ∧ ¬x - y ∈ G ∧ ¬x + y ∈ D",
+      "QueensPlacement4kPlus3.cover_unica": "∀ (k : Nat) (Uc Ur G D : List Int), Uc.Nodup → Ur.Nodup → Uc.length = 2 * k + 2 → Ur.length = 2 * k + 2 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → (∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D) → (↑k + 1) * (G.sum + D.sum) = (2 * ↑k + 1) * Uc.sum ∧ (↑k + 1) * (D.sum - G.sum) = (2 * ↑k + 1) * Ur.sum",
+      "QueensPlacement4kPlus3.diagonal_cover_box": "∀ (k : Nat) (Uc Ur G D : List Int) (a b a' b' : Int), Uc.Nodup → Ur.Nodup → Uc.length = 2 * k + 2 → Ur.length = 2 * k + 2 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → (∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D) → a ∈ Uc → b ∈ Uc → a' ∈ Ur → b' ∈ Ur → (∀ (x : Int), x ∈ Uc → a ≤ x ∧ x ≤ b) → (∀ (y : Int), y ∈ Ur → a' ≤ y ∧ y ≤ b') → b - a = b' - a' ∧ a - a' ∈ G ∧ a + b' ∈ D ∧ (∀ (g : Int), g ∈ G → (List.filter (fun (p : QueensPlacement4kPlus3.Square) => QueensPlacement4kPlus3.boxBoundary a b a' b' p && p.fst - p.snd == g) (QueensPlacement4kPlus3.gridPoints Uc Ur)).length = 2) ∧ (∀ (e : Int), e ∈ D → (List.filter (fun (p : QueensPlacement4kPlus3.Square) => QueensPlacement4kPlus3.boxBoundary a b a' b' p && p.fst + p.snd == e) (QueensPlacement4kPlus3.gridPoints Uc Ur)).length = 2) ∧ ∀ (p : QueensPlacement4kPlus3.Square), p ∈ QueensPlacement4kPlus3.gridPoints Uc Ur → QueensPlacement4kPlus3.boxBoundary a b a' b' p = true → List.count (p.fst - p.snd) G + List.count (p.fst + p.snd) D = 1",
+      "QueensPlacement4kPlus3.diagonal_cover_centre_sums": "∀ (k : Nat) (Uc Ur G D : List Int) (a b a' b' : Int), Uc.Nodup → Ur.Nodup → Uc.length = 2 * k + 2 → Ur.length = 2 * k + 2 → G.length = 2 * k + 1 → D.length = 2 * k + 1 → (∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D) → a ∈ Uc → b ∈ Uc → a' ∈ Ur → b' ∈ Ur → (∀ (x : Int), x ∈ Uc → a ≤ x ∧ x ≤ b) → (∀ (y : Int), y ∈ Ur → a' ≤ y ∧ y ≤ b') → Uc.sum = (↑k + 1) * (a + b) ∧ Ur.sum = (↑k + 1) * (a' + b') ∧ (List.map (fun (x : Int) => x - a) ((Uc.erase a).erase b)).sum = ↑k * (b - a) ∧ (List.map (fun (y : Int) => y - a') ((Ur.erase a').erase b')).sum = ↑k * (b' - a')",
+      "QueensPlacement4kPlus3.good_placement_dichotomy": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → 4 * k + 4 ≤ Q.length ∨ (∀ (q : QueensPlacement4kPlus3.Square), ¬QueensPlacement4kPlus3.IsLonely Q q) ∧ ∀ (d : QueensPlacement4kPlus3.Dir), QueensPlacement4kPlus3.definedLines k Q d = 2 * k + 1",
+      "QueensPlacement4kPlus3.good_placement_classification": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → 4 * k + 4 ≤ Q.length ∨ (Q.length = 4 * k + 2 ∧ ∀ (d : QueensPlacement4kPlus3.Dir) (c : Int), QueensPlacement4kPlus3.lineCount Q d c = 0 ∨ QueensPlacement4kPlus3.lineCount Q d c = 2) ∨ Q.length = 4 * k + 3 ∧ ∀ (d : QueensPlacement4kPlus3.Dir), QueensPlacement4kPlus3.singleLines k Q d = 1",
+      "QueensPlacement4kPlus3.uncovered_grid": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → 4 * k + 4 ≤ Q.length ∨ (QueensPlacement4kPlus3.freeCols k Q).length = 2 * k + 2 ∧ (QueensPlacement4kPlus3.freeRows k Q).length = 2 * k + 2 ∧ (List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.diag c == 2) (QueensPlacement4kPlus3.interceptRange k)).length = 2 * k + 1 ∧ (List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.anti c == 2) (QueensPlacement4kPlus3.interceptRange k)).length = 2 * k + 1 ∧ (∀ (p : QueensPlacement4kPlus3.Square), p ∈ Q → ∀ (q : QueensPlacement4kPlus3.Square), q ∈ Q → p.fst ∈ QueensPlacement4kPlus3.freeCols k Q → p.snd ∈ QueensPlacement4kPlus3.freeRows k Q → q.fst ∈ QueensPlacement4kPlus3.freeCols k Q → q.snd ∈ QueensPlacement4kPlus3.freeRows k Q → p = q) ∧ ∀ (x : Int), x ∈ QueensPlacement4kPlus3.freeCols k Q → ∀ (y : Int), y ∈ QueensPlacement4kPlus3.freeRows k Q → x - y ∈ List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.diag c == 2) (QueensPlacement4kPlus3.interceptRange k) ∨ x + y ∈ List.filter (fun (c : Int) => QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.anti c == 2) (QueensPlacement4kPlus3.interceptRange k)",
+      "QueensPlacement4kPlus3.nica_relations": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → 4 * k + 4 ≤ Q.length ∨ (2 * ↑k + 1) * QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.col = -((↑k + 1) * (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.diag + QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.anti)) ∧ (2 * ↑k + 1) * QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.row = (↑k + 1) * (QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.diag - QueensPlacement4kPlus3.definedSum k Q QueensPlacement4kPlus3.Dir.anti)",
+      "QueensPlacement4kPlus3.size_4k2_centred": "∀ (k : Nat) (Q : List QueensPlacement4kPlus3.Square), QueensPlacement4kPlus3.IsGood k Q → Q.length ≠ 4 * k + 2 ∨ (∀ (d : QueensPlacement4kPlus3.Dir), QueensPlacement4kPlus3.definedSum k Q d = 0) ∧ QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.diag 0 = 2 ∧ QueensPlacement4kPlus3.lineCount Q QueensPlacement4kPlus3.Dir.anti 0 = 2 ∧ (QueensPlacement4kPlus3.freeCols k Q).sum = 0 ∧ (QueensPlacement4kPlus3.freeRows k Q).sum = 0 ∧ ∀ (a b a' b' : Int), a ∈ QueensPlacement4kPlus3.freeCols k Q → b ∈ QueensPlacement4kPlus3.freeCols k Q → a' ∈ QueensPlacement4kPlus3.freeRows k Q → b' ∈ QueensPlacement4kPlus3.freeRows k Q → (∀ (x : Int), x ∈ QueensPlacement4kPlus3.freeCols k Q → a ≤ x ∧ x ≤ b) → (∀ (y : Int), y ∈ QueensPlacement4kPlus3.freeRows k Q → a' ≤ y ∧ y ≤ b') → a + b = 0 ∧ a' + b' = 0 ∧ a = a'"
+    },
+    "statement_sha256": {
+      "QueensPlacement4kPlus3.slopeCoeff_closed_forms": "48d749c4a84740e569fb0dc4880a20c73a9d3073544c99b971c32cc9c610ff4e",
+      "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero": "3005836d102d859c8ec9ab973951ecb2acf74b3dce5c834896e7f56ec07c0b42",
+      "QueensPlacement4kPlus3.slopeCoeff_balanced": "ae12105f791ba32e74ef8cf5796e94176e449be20306ab428477bf400c06a0de",
+      "QueensPlacement4kPlus3.diag_top_mid": "f358b3427383a2be1974650d33bfea7ad79f423e3e444b1ad08c355acf666c3a",
+      "QueensPlacement4kPlus3.diag_top_odd": "bcb3982c64faacf608b0c7816285a2ce8f60d41a33e240ea4c27ad47378686b4",
+      "QueensPlacement4kPlus3.alon_no_cover": "7415b7640d3efe7f1a5b5a18f407247987b12b5c6f09f837874829e421f992c4",
+      "QueensPlacement4kPlus3.punctured_grid_no_cover": "39080929e8ccd7fc3303db6179eb3d61e58eed33bf9b7deaff3173b8763dafab",
+      "QueensPlacement4kPlus3.odd_extension_no_cover": "3d9bfa0a1ac2f13669b17be2769419be651e1d039b426569d02aed2d13389585",
+      "QueensPlacement4kPlus3.cover_unica": "45132e11249e1d7a05d43eb0c3fa857aabfbbf36697269abdf9269b2728af0c6",
+      "QueensPlacement4kPlus3.diagonal_cover_box": "0ce08d1f0baa286e9bb1b16725fb7acb887a95948de15ab21dee8b28d1f09745",
+      "QueensPlacement4kPlus3.diagonal_cover_centre_sums": "b405fdf2f8a5a904f6e90eb6957de0029b28f36db20f0ebb4cf0de2a5ada1762",
+      "QueensPlacement4kPlus3.good_placement_dichotomy": "43728be6a3410b0deca2cc78e7a59881cba0f48118343021f3e9380d0bdca6c4",
+      "QueensPlacement4kPlus3.good_placement_classification": "4fb0ea5b95073b77f11bbf1499a6d85fd2278cf6c39eca9b80a2f86dfcc192c0",
+      "QueensPlacement4kPlus3.uncovered_grid": "a14edbb85b87ff84af2070e658a4ea8368b84d51a796a75953ee1e5648af29c1",
+      "QueensPlacement4kPlus3.nica_relations": "5cb0a0c1db1b1b5f545c29e83bef9239a5e3aacddb68ff25b122ef00bd6351fb",
+      "QueensPlacement4kPlus3.size_4k2_centred": "f4f39648b5096b09716f63cb1689ece1eec2fa908c48c6edda2e1be2c19156f3"
+    },
+    "binders": {
+      "QueensPlacement4kPlus3.slopeCoeff_closed_forms": 1,
+      "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero": 4,
+      "QueensPlacement4kPlus3.slopeCoeff_balanced": 1,
+      "QueensPlacement4kPlus3.diag_top_mid": 1,
+      "QueensPlacement4kPlus3.diag_top_odd": 4,
+      "QueensPlacement4kPlus3.alon_no_cover": 6,
+      "QueensPlacement4kPlus3.punctured_grid_no_cover": 16,
+      "QueensPlacement4kPlus3.odd_extension_no_cover": 12,
+      "QueensPlacement4kPlus3.cover_unica": 12,
+      "QueensPlacement4kPlus3.diagonal_cover_box": 22,
+      "QueensPlacement4kPlus3.diagonal_cover_centre_sums": 22,
+      "QueensPlacement4kPlus3.good_placement_dichotomy": 3,
+      "QueensPlacement4kPlus3.good_placement_classification": 3,
+      "QueensPlacement4kPlus3.uncovered_grid": 3,
+      "QueensPlacement4kPlus3.nica_relations": 3,
+      "QueensPlacement4kPlus3.size_4k2_centred": 3
+    },
+    "nonvacuity": {
+      "QueensPlacement4kPlus3.slopeCoeff_closed_forms": "∃ (k : Nat), True",
+      "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero": "∃ (k : Nat), ∃ (d2 : QueensPlacement4kPlus3.Dir), ∃ (d0 : QueensPlacement4kPlus3.Dir), ∃ (h : d2 ≠ d0), True",
+      "QueensPlacement4kPlus3.slopeCoeff_balanced": "∃ (k : Nat), True",
+      "QueensPlacement4kPlus3.diag_top_mid": "∃ (k : Nat), True",
+      "QueensPlacement4kPlus3.diag_top_odd": "∃ (k : Nat), ∃ (i : Nat), ∃ (j : Nat), ∃ (h : i + j = k), True",
+      "QueensPlacement4kPlus3.alon_no_cover": "∃ (k : Nat), ∃ (d2 : QueensPlacement4kPlus3.Dir), ∃ (d0 : QueensPlacement4kPlus3.Dir), ∃ (h : d2 ≠ d0), ∃ (ls : List (QueensPlacement4kPlus3.Dir × Int)), ∃ (hcnt : ∀ (d : QueensPlacement4kPlus3.Dir), List.countP (fun (l : QueensPlacement4kPlus3.Dir × Int) => l.fst == d) ls ≤ 2 * k + QueensPlacement4kPlus3.slot d2 d0 d), True",
+      "QueensPlacement4kPlus3.punctured_grid_no_cover": "∃ (k : Nat), ∃ (Uc : List Int), ∃ (Ur : List Int), ∃ (G : List Int), ∃ (D : List Int), ∃ (x0 : Int), ∃ (y0 : Int), ∃ (hUc : Uc.Nodup), ∃ (hUr : Ur.Nodup), ∃ (hc : Uc.length = 2 * k + 2), ∃ (hr : Ur.length = 2 * k + 2), ∃ (hG : G.length = 2 * k + 1), ∃ (hD : D.length = 2 * k + 1), ∃ (hx0 : x0 ∈ Uc), ∃ (hy0 : y0 ∈ Ur), ∃ (hcov : ∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → (x, y) ≠ (x0, y0) → x - y ∈ G ∨ x + y ∈ D), True",
+      "QueensPlacement4kPlus3.odd_extension_no_cover": "∃ (k : Nat), ∃ (i : Nat), ∃ (S1 : List Int), ∃ (S2 : List Int), ∃ (G : List Int), ∃ (D : List Int), ∃ (h1 : S1.Nodup), ∃ (h2 : S2.Nodup), ∃ (hl1 : S1.length = 2 * k + 3 + 2 * i), ∃ (hl2 : S2.length + 2 * i = 2 * k + 1), ∃ (hG : G.length = 2 * k + 1), ∃ (hD : D.length = 2 * k + 1), True",
+      "QueensPlacement4kPlus3.cover_unica": "∃ (k : Nat), ∃ (Uc : List Int), ∃ (Ur : List Int), ∃ (G : List Int), ∃ (D : List Int), ∃ (hUc : Uc.Nodup), ∃ (hUr : Ur.Nodup), ∃ (hc : Uc.length = 2 * k + 2), ∃ (hr : Ur.length = 2 * k + 2), ∃ (hG : G.length = 2 * k + 1), ∃ (hD : D.length = 2 * k + 1), ∃ (hcov : ∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D), True",
+      "QueensPlacement4kPlus3.diagonal_cover_box": "∃ (k : Nat), ∃ (Uc : List Int), ∃ (Ur : List Int), ∃ (G : List Int), ∃ (D : List Int), ∃ (a : Int), ∃ (b : Int), ∃ (a' : Int), ∃ (b' : Int), ∃ (hUc : Uc.Nodup), ∃ (hUr : Ur.Nodup), ∃ (hc : Uc.length = 2 * k + 2), ∃ (hr : Ur.length = 2 * k + 2), ∃ (hG : G.length = 2 * k + 1), ∃ (hD : D.length = 2 * k + 1), ∃ (hcov : ∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D), ∃ (ha : a ∈ Uc), ∃ (hb : b ∈ Uc), ∃ (ha' : a' ∈ Ur), ∃ (hb' : b' ∈ Ur), ∃ (hbox : ∀ (x : Int), x ∈ Uc → a ≤ x ∧ x ≤ b), ∃ (hbox' : ∀ (y : Int), y ∈ Ur → a' ≤ y ∧ y ≤ b'), True",
+      "QueensPlacement4kPlus3.diagonal_cover_centre_sums": "∃ (k : Nat), ∃ (Uc : List Int), ∃ (Ur : List Int), ∃ (G : List Int), ∃ (D : List Int), ∃ (a : Int), ∃ (b : Int), ∃ (a' : Int), ∃ (b' : Int), ∃ (hUc : Uc.Nodup), ∃ (hUr : Ur.Nodup), ∃ (hc : Uc.length = 2 * k + 2), ∃ (hr : Ur.length = 2 * k + 2), ∃ (hG : G.length = 2 * k + 1), ∃ (hD : D.length = 2 * k + 1), ∃ (hcov : ∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D), ∃ (ha : a ∈ Uc), ∃ (hb : b ∈ Uc), ∃ (ha' : a' ∈ Ur), ∃ (hb' : b' ∈ Ur), ∃ (hbox : ∀ (x : Int), x ∈ Uc → a ≤ x ∧ x ≤ b), ∃ (hbox' : ∀ (y : Int), y ∈ Ur → a' ≤ y ∧ y ≤ b'), True",
+      "QueensPlacement4kPlus3.good_placement_dichotomy": "∃ (k : Nat), ∃ (Q : List QueensPlacement4kPlus3.Square), ∃ (hQ : QueensPlacement4kPlus3.IsGood k Q), True",
+      "QueensPlacement4kPlus3.good_placement_classification": "∃ (k : Nat), ∃ (Q : List QueensPlacement4kPlus3.Square), ∃ (hQ : QueensPlacement4kPlus3.IsGood k Q), True",
+      "QueensPlacement4kPlus3.uncovered_grid": "∃ (k : Nat), ∃ (Q : List QueensPlacement4kPlus3.Square), ∃ (hQ : QueensPlacement4kPlus3.IsGood k Q), True",
+      "QueensPlacement4kPlus3.nica_relations": "∃ (k : Nat), ∃ (Q : List QueensPlacement4kPlus3.Square), ∃ (hQ : QueensPlacement4kPlus3.IsGood k Q), True",
+      "QueensPlacement4kPlus3.size_4k2_centred": "∃ (k : Nat), ∃ (Q : List QueensPlacement4kPlus3.Square), ∃ (hQ : QueensPlacement4kPlus3.IsGood k Q), True"
+    },
+    "witnesses": {
+      "QueensPlacement4kPlus3.alon_no_cover": [
+        "QueensPlacement4kPlus3.alon_no_cover_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.cover_unica": [
+        "QueensPlacement4kPlus3.cover_unica_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.diag_top_mid": [
+        "QueensPlacement4kPlus3.diag_top_mid_nonvacuous",
+        "QueensPlacement4kPlus3.slopeCoeff_balanced_nonvacuous",
+        "QueensPlacement4kPlus3.slopeCoeff_closed_forms_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.diag_top_odd": [
+        "QueensPlacement4kPlus3.diag_top_odd_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.diagonal_cover_box": [
+        "QueensPlacement4kPlus3.diagonal_cover_box_nonvacuous",
+        "QueensPlacement4kPlus3.diagonal_cover_centre_sums_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.diagonal_cover_centre_sums": [
+        "QueensPlacement4kPlus3.diagonal_cover_box_nonvacuous",
+        "QueensPlacement4kPlus3.diagonal_cover_centre_sums_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.good_placement_classification": [
+        "QueensPlacement4kPlus3.good_placement_classification_nonvacuous",
+        "QueensPlacement4kPlus3.good_placement_dichotomy_nonvacuous",
+        "QueensPlacement4kPlus3.nica_relations_nonvacuous",
+        "QueensPlacement4kPlus3.size_4k2_centred_nonvacuous",
+        "QueensPlacement4kPlus3.uncovered_grid_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.good_placement_dichotomy": [
+        "QueensPlacement4kPlus3.good_placement_classification_nonvacuous",
+        "QueensPlacement4kPlus3.good_placement_dichotomy_nonvacuous",
+        "QueensPlacement4kPlus3.nica_relations_nonvacuous",
+        "QueensPlacement4kPlus3.size_4k2_centred_nonvacuous",
+        "QueensPlacement4kPlus3.uncovered_grid_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.nica_relations": [
+        "QueensPlacement4kPlus3.good_placement_classification_nonvacuous",
+        "QueensPlacement4kPlus3.good_placement_dichotomy_nonvacuous",
+        "QueensPlacement4kPlus3.nica_relations_nonvacuous",
+        "QueensPlacement4kPlus3.size_4k2_centred_nonvacuous",
+        "QueensPlacement4kPlus3.uncovered_grid_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.odd_extension_no_cover": [
+        "QueensPlacement4kPlus3.odd_extension_no_cover_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.punctured_grid_no_cover": [
+        "QueensPlacement4kPlus3.punctured_grid_no_cover_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.size_4k2_centred": [
+        "QueensPlacement4kPlus3.good_placement_classification_nonvacuous",
+        "QueensPlacement4kPlus3.good_placement_dichotomy_nonvacuous",
+        "QueensPlacement4kPlus3.nica_relations_nonvacuous",
+        "QueensPlacement4kPlus3.size_4k2_centred_nonvacuous",
+        "QueensPlacement4kPlus3.uncovered_grid_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero": [
+        "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.slopeCoeff_balanced": [
+        "QueensPlacement4kPlus3.diag_top_mid_nonvacuous",
+        "QueensPlacement4kPlus3.slopeCoeff_balanced_nonvacuous",
+        "QueensPlacement4kPlus3.slopeCoeff_closed_forms_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.slopeCoeff_closed_forms": [
+        "QueensPlacement4kPlus3.diag_top_mid_nonvacuous",
+        "QueensPlacement4kPlus3.slopeCoeff_balanced_nonvacuous",
+        "QueensPlacement4kPlus3.slopeCoeff_closed_forms_nonvacuous"
+      ],
+      "QueensPlacement4kPlus3.uncovered_grid": [
+        "QueensPlacement4kPlus3.good_placement_classification_nonvacuous",
+        "QueensPlacement4kPlus3.good_placement_dichotomy_nonvacuous",
+        "QueensPlacement4kPlus3.nica_relations_nonvacuous",
+        "QueensPlacement4kPlus3.size_4k2_centred_nonvacuous",
+        "QueensPlacement4kPlus3.uncovered_grid_nonvacuous"
+      ]
+    },
+    "surface": [
+      "QueensPlacement4kPlus3.binom",
+      "QueensPlacement4kPlus3.slopeCoeff",
+      "QueensPlacement4kPlus3.oneTable",
+      "QueensPlacement4kPlus3.powForm",
+      "QueensPlacement4kPlus3.mulForm",
+      "QueensPlacement4kPlus3.Dir.anti",
+      "QueensPlacement4kPlus3.Dir",
+      "QueensPlacement4kPlus3.Dir.diag",
+      "QueensPlacement4kPlus3.Dir.row",
+      "QueensPlacement4kPlus3.Dir.col",
+      "QueensPlacement4kPlus3.slot",
+      "QueensPlacement4kPlus3.instDecidableEqDir",
+      "QueensPlacement4kPlus3.Dir.ctorIdx",
+      "QueensPlacement4kPlus3.Dir.rec",
+      "QueensPlacement4kPlus3.Dir.key",
+      "QueensPlacement4kPlus3.Square",
+      "QueensPlacement4kPlus3.OnBoard",
+      "QueensPlacement4kPlus3.gridPoints",
+      "QueensPlacement4kPlus3.boxBoundary",
+      "QueensPlacement4kPlus3.definedLines",
+      "QueensPlacement4kPlus3.interceptRange",
+      "QueensPlacement4kPlus3.intRange",
+      "QueensPlacement4kPlus3.lineCount",
+      "QueensPlacement4kPlus3.IsLonely",
+      "QueensPlacement4kPlus3.IsGood",
+      "QueensPlacement4kPlus3.singleLines",
+      "QueensPlacement4kPlus3.freeRows",
+      "QueensPlacement4kPlus3.boardRange",
+      "QueensPlacement4kPlus3.freeCols",
+      "QueensPlacement4kPlus3.definedSum"
+    ],
+    "footguns": [],
+    "orphan_instances": [],
+    "sanity_theorems": [
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.OnBoard"
+        ],
+        "name": "QueensPlacement4kPlus3.onBoard_neg",
+        "statement": "¬QueensPlacement4kPlus3.OnBoard 1 (4, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.definedLines",
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.Dir.diag"
+        ],
+        "name": "QueensPlacement4kPlus3.definedLines_neg",
+        "statement": "QueensPlacement4kPlus3.definedLines 0 [(-1, -1), (-1, 1), (1, -1), (1, 1)] QueensPlacement4kPlus3.Dir.diag ≠ 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.binom"
+        ],
+        "name": "QueensPlacement4kPlus3.binom_neg",
+        "statement": "QueensPlacement4kPlus3.binom 4 2 ≠ 5"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.singleLines",
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.Dir.col"
+        ],
+        "name": "QueensPlacement4kPlus3.singleLines_neg",
+        "statement": "QueensPlacement4kPlus3.singleLines 0 [(-1, -1), (-1, 1), (1, -1), (1, 1)] QueensPlacement4kPlus3.Dir.col ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.freeRows",
+          "QueensPlacement4kPlus3.Square"
+        ],
+        "name": "QueensPlacement4kPlus3.freeRows_pos",
+        "statement": "QueensPlacement4kPlus3.freeRows 0 [(-1, -1), (-1, 1), (1, -1), (1, 1)] = [0]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "QueensPlacement4kPlus3.diag_top_odd_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (i : Nat), ∃ (j : Nat), ∃ (x : i + j = k), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.interceptRange"
+        ],
+        "name": "QueensPlacement4kPlus3.interceptRange_neg",
+        "statement": "QueensPlacement4kPlus3.interceptRange 0 ≠ []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.mulForm",
+          "QueensPlacement4kPlus3.oneTable"
+        ],
+        "name": "QueensPlacement4kPlus3.mulForm_neg",
+        "statement": "QueensPlacement4kPlus3.mulForm 1 1 QueensPlacement4kPlus3.oneTable 1 1 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.IsGood"
+        ],
+        "name": "QueensPlacement4kPlus3.uncovered_grid_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (Q : List QueensPlacement4kPlus3.Square), ∃ (x : QueensPlacement4kPlus3.IsGood k Q), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.boardRange"
+        ],
+        "name": "QueensPlacement4kPlus3.boardRange_pos",
+        "statement": "QueensPlacement4kPlus3.boardRange 0 = [-1, 0, 1]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.Dir.key",
+          "QueensPlacement4kPlus3.Dir.anti"
+        ],
+        "name": "QueensPlacement4kPlus3.key_anti_neg",
+        "statement": "QueensPlacement4kPlus3.Dir.anti.key (3, 1) ≠ 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "QueensPlacement4kPlus3.diag_top_mid_nonvacuous",
+        "statement": "∃ (x : Nat), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.Dir",
+          "QueensPlacement4kPlus3.instDecidableEqDir",
+          "QueensPlacement4kPlus3.slot"
+        ],
+        "name": "QueensPlacement4kPlus3.alon_no_cover_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (d2 : QueensPlacement4kPlus3.Dir), ∃ (d0 : QueensPlacement4kPlus3.Dir), ∃ (x : d2 ≠ d0), ∃ (ls : List (QueensPlacement4kPlus3.Dir × Int)), ∃ (x : ∀ (d : QueensPlacement4kPlus3.Dir), List.countP (fun (l : QueensPlacement4kPlus3.Dir × Int) => l.fst == d) ls ≤ 2 * k + QueensPlacement4kPlus3.slot d2 d0 d), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "QueensPlacement4kPlus3.punctured_grid_no_cover_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (Uc : List Int), ∃ (Ur : List Int), ∃ (G : List Int), ∃ (D : List Int), ∃ (x0 : Int), ∃ (y0 : Int), ∃ (x : Uc.Nodup), ∃ (x : Ur.Nodup), ∃ (x : Uc.length = 2 * k + 2), ∃ (x : Ur.length = 2 * k + 2), ∃ (x : G.length = 2 * k + 1), ∃ (x : D.length = 2 * k + 1), ∃ (x : x0 ∈ Uc), ∃ (x : y0 ∈ Ur), ∃ (x : ∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → (x, y) ≠ (x0, y0) → x - y ∈ G ∨ x + y ∈ D), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "QueensPlacement4kPlus3.diagonal_cover_box_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (Uc : List Int), ∃ (Ur : List Int), ∃ (G : List Int), ∃ (D : List Int), ∃ (a : Int), ∃ (b : Int), ∃ (a' : Int), ∃ (b' : Int), ∃ (x : Uc.Nodup), ∃ (x : Ur.Nodup), ∃ (x : Uc.length = 2 * k + 2), ∃ (x : Ur.length = 2 * k + 2), ∃ (x : G.length = 2 * k + 1), ∃ (x : D.length = 2 * k + 1), ∃ (x : ∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D), ∃ (x : a ∈ Uc), ∃ (x : b ∈ Uc), ∃ (x : a' ∈ Ur), ∃ (x : b' ∈ Ur), ∃ (x : ∀ (x : Int), x ∈ Uc → a ≤ x ∧ x ≤ b), ∃ (x : ∀ (y : Int), y ∈ Ur → a' ≤ y ∧ y ≤ b'), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.gridPoints"
+        ],
+        "name": "QueensPlacement4kPlus3.gridPoints_neg",
+        "statement": "QueensPlacement4kPlus3.gridPoints [0] [1] ≠ []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.slopeCoeff"
+        ],
+        "name": "QueensPlacement4kPlus3.slopeCoeff_neg",
+        "statement": "QueensPlacement4kPlus3.slopeCoeff 1 1 1 1 2 2 ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.IsGood"
+        ],
+        "name": "QueensPlacement4kPlus3.good_placement_dichotomy_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (Q : List QueensPlacement4kPlus3.Square), ∃ (x : QueensPlacement4kPlus3.IsGood k Q), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.IsGood"
+        ],
+        "name": "QueensPlacement4kPlus3.size_4k2_centred_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (Q : List QueensPlacement4kPlus3.Square), ∃ (x : QueensPlacement4kPlus3.IsGood k Q), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "QueensPlacement4kPlus3.slopeCoeff_closed_forms_nonvacuous",
+        "statement": "∃ (x : Nat), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.definedLines",
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.Dir.col"
+        ],
+        "name": "QueensPlacement4kPlus3.definedLines_pos",
+        "statement": "QueensPlacement4kPlus3.definedLines 0 [(-1, -1), (-1, 1), (1, -1), (1, 1)] QueensPlacement4kPlus3.Dir.col = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "QueensPlacement4kPlus3.odd_extension_no_cover_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (i : Nat), ∃ (S1 : List Int), ∃ (S2 : List Int), ∃ (G : List Int), ∃ (D : List Int), ∃ (x : S1.Nodup), ∃ (x : S2.Nodup), ∃ (x : S1.length = 2 * k + 3 + 2 * i), ∃ (x : S2.length + 2 * i = 2 * k + 1), ∃ (x : G.length = 2 * k + 1), ∃ (x : D.length = 2 * k + 1), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.Dir.key",
+          "QueensPlacement4kPlus3.Dir.diag"
+        ],
+        "name": "QueensPlacement4kPlus3.key_diag_pos",
+        "statement": "QueensPlacement4kPlus3.Dir.diag.key (3, 1) = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.boxBoundary"
+        ],
+        "name": "QueensPlacement4kPlus3.boxBoundary_neg",
+        "statement": "QueensPlacement4kPlus3.boxBoundary 0 2 0 2 (1, 1) ≠ true"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.oneTable"
+        ],
+        "name": "QueensPlacement4kPlus3.oneTable_pos",
+        "statement": "QueensPlacement4kPlus3.oneTable 0 0 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.Dir.ctorIdx",
+          "QueensPlacement4kPlus3.Dir.col"
+        ],
+        "name": "QueensPlacement4kPlus3.dir_ctorIdx_col",
+        "statement": "QueensPlacement4kPlus3.Dir.col.ctorIdx = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.IsGood",
+          "QueensPlacement4kPlus3.Square"
+        ],
+        "name": "QueensPlacement4kPlus3.corners_good",
+        "statement": "QueensPlacement4kPlus3.IsGood 0 [(-1, -1), (-1, 1), (1, -1), (1, 1)]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.lineCount",
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.Dir.col"
+        ],
+        "name": "QueensPlacement4kPlus3.lineCount_pos",
+        "statement": "QueensPlacement4kPlus3.lineCount [(0, 0), (0, 1)] QueensPlacement4kPlus3.Dir.col 0 = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.Dir"
+        ],
+        "name": "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero_nonvacuous",
+        "statement": "∃ (x : Nat), ∃ (d2 : QueensPlacement4kPlus3.Dir), ∃ (d0 : QueensPlacement4kPlus3.Dir), ∃ (x : d2 ≠ d0), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.boardRange"
+        ],
+        "name": "QueensPlacement4kPlus3.boardRange_neg",
+        "statement": "QueensPlacement4kPlus3.boardRange 0 ≠ [0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.boxBoundary"
+        ],
+        "name": "QueensPlacement4kPlus3.boxBoundary_pos",
+        "statement": "QueensPlacement4kPlus3.boxBoundary 0 2 0 2 (0, 1) = true"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.lineCount",
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.Dir.row"
+        ],
+        "name": "QueensPlacement4kPlus3.lineCount_neg",
+        "statement": "QueensPlacement4kPlus3.lineCount [(0, 0), (0, 1)] QueensPlacement4kPlus3.Dir.row 0 ≠ 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.intRange"
+        ],
+        "name": "QueensPlacement4kPlus3.intRange_pos",
+        "statement": "QueensPlacement4kPlus3.intRange 0 3 = [0, 1, 2]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.IsLonely",
+          "QueensPlacement4kPlus3.Square"
+        ],
+        "name": "QueensPlacement4kPlus3.isLonely_pos",
+        "statement": "QueensPlacement4kPlus3.IsLonely [(0, 0)] (0, 0)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.interceptRange"
+        ],
+        "name": "QueensPlacement4kPlus3.interceptRange_pos",
+        "statement": "QueensPlacement4kPlus3.interceptRange 0 = [-2, -1, 0, 1, 2]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.mulForm",
+          "QueensPlacement4kPlus3.oneTable"
+        ],
+        "name": "QueensPlacement4kPlus3.mulForm_pos",
+        "statement": "QueensPlacement4kPlus3.mulForm 1 1 QueensPlacement4kPlus3.oneTable 1 0 = 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "QueensPlacement4kPlus3.diagonal_cover_centre_sums_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (Uc : List Int), ∃ (Ur : List Int), ∃ (G : List Int), ∃ (D : List Int), ∃ (a : Int), ∃ (b : Int), ∃ (a' : Int), ∃ (b' : Int), ∃ (x : Uc.Nodup), ∃ (x : Ur.Nodup), ∃ (x : Uc.length = 2 * k + 2), ∃ (x : Ur.length = 2 * k + 2), ∃ (x : G.length = 2 * k + 1), ∃ (x : D.length = 2 * k + 1), ∃ (x : ∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D), ∃ (x : a ∈ Uc), ∃ (x : b ∈ Uc), ∃ (x : a' ∈ Ur), ∃ (x : b' ∈ Ur), ∃ (x : ∀ (x : Int), x ∈ Uc → a ≤ x ∧ x ≤ b), ∃ (x : ∀ (y : Int), y ∈ Ur → a' ≤ y ∧ y ≤ b'), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "QueensPlacement4kPlus3.cover_unica_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (Uc : List Int), ∃ (Ur : List Int), ∃ (G : List Int), ∃ (D : List Int), ∃ (x : Uc.Nodup), ∃ (x : Ur.Nodup), ∃ (x : Uc.length = 2 * k + 2), ∃ (x : Ur.length = 2 * k + 2), ∃ (x : G.length = 2 * k + 1), ∃ (x : D.length = 2 * k + 1), ∃ (x : ∀ (x : Int), x ∈ Uc → ∀ (y : Int), y ∈ Ur → x - y ∈ G ∨ x + y ∈ D), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.definedSum",
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.Dir.col"
+        ],
+        "name": "QueensPlacement4kPlus3.definedSum_neg",
+        "statement": "QueensPlacement4kPlus3.definedSum 0 [(0, 0), (0, 1)] QueensPlacement4kPlus3.Dir.col ≠ 1"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.definedSum",
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.Dir.col"
+        ],
+        "name": "QueensPlacement4kPlus3.definedSum_pos",
+        "statement": "QueensPlacement4kPlus3.definedSum 0 [(-1, -1), (-1, 1), (1, -1), (1, 1)] QueensPlacement4kPlus3.Dir.col = 0"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.freeRows",
+          "QueensPlacement4kPlus3.Square"
+        ],
+        "name": "QueensPlacement4kPlus3.freeRows_neg",
+        "statement": "QueensPlacement4kPlus3.freeRows 0 [(-1, -1), (-1, 1), (1, -1), (1, 1)] ≠ []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.slopeCoeff"
+        ],
+        "name": "QueensPlacement4kPlus3.slopeCoeff_pos",
+        "statement": "QueensPlacement4kPlus3.slopeCoeff 1 1 1 1 3 1 = 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.intRange"
+        ],
+        "name": "QueensPlacement4kPlus3.intRange_neg",
+        "statement": "QueensPlacement4kPlus3.intRange 0 3 ≠ [0, 1]"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.OnBoard"
+        ],
+        "name": "QueensPlacement4kPlus3.onBoard_pos",
+        "statement": "QueensPlacement4kPlus3.OnBoard 1 (3, -3)"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.Dir.ctorIdx",
+          "QueensPlacement4kPlus3.Dir.row"
+        ],
+        "name": "QueensPlacement4kPlus3.dir_ctorIdx_row_ne_zero",
+        "statement": "QueensPlacement4kPlus3.Dir.row.ctorIdx ≠ 0"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.gridPoints"
+        ],
+        "name": "QueensPlacement4kPlus3.gridPoints_pos",
+        "statement": "QueensPlacement4kPlus3.gridPoints [0, 1] [2] = [(0, 2), (1, 2)]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.freeCols",
+          "QueensPlacement4kPlus3.Square"
+        ],
+        "name": "QueensPlacement4kPlus3.freeCols_neg",
+        "statement": "QueensPlacement4kPlus3.freeCols 0 [(-1, -1), (-1, 1), (1, -1), (1, 1)] ≠ []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.powForm",
+          "QueensPlacement4kPlus3.oneTable"
+        ],
+        "name": "QueensPlacement4kPlus3.powForm_neg",
+        "statement": "QueensPlacement4kPlus3.powForm 1 1 2 QueensPlacement4kPlus3.oneTable 2 0 ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.IsGood"
+        ],
+        "name": "QueensPlacement4kPlus3.good_placement_classification_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (Q : List QueensPlacement4kPlus3.Square), ∃ (x : QueensPlacement4kPlus3.IsGood k Q), True"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.IsGood",
+          "QueensPlacement4kPlus3.Square"
+        ],
+        "name": "QueensPlacement4kPlus3.isGood_neg",
+        "statement": "¬QueensPlacement4kPlus3.IsGood 0 []"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.oneTable"
+        ],
+        "name": "QueensPlacement4kPlus3.oneTable_neg",
+        "statement": "QueensPlacement4kPlus3.oneTable 1 0 ≠ 1"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.slot",
+          "QueensPlacement4kPlus3.Dir.col",
+          "QueensPlacement4kPlus3.Dir.row"
+        ],
+        "name": "QueensPlacement4kPlus3.slot_neg",
+        "statement": "QueensPlacement4kPlus3.slot QueensPlacement4kPlus3.Dir.col QueensPlacement4kPlus3.Dir.row QueensPlacement4kPlus3.Dir.row ≠ 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "negative",
+        "constants": [
+          "QueensPlacement4kPlus3.IsLonely",
+          "QueensPlacement4kPlus3.Square"
+        ],
+        "name": "QueensPlacement4kPlus3.isLonely_neg",
+        "statement": "¬QueensPlacement4kPlus3.IsLonely [(0, 0), (0, 1)] (0, 0)"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.freeCols",
+          "QueensPlacement4kPlus3.Square"
+        ],
+        "name": "QueensPlacement4kPlus3.freeCols_pos",
+        "statement": "QueensPlacement4kPlus3.freeCols 0 [(-1, -1), (-1, 1), (1, -1), (1, 1)] = [0]"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.singleLines",
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.Dir.diag"
+        ],
+        "name": "QueensPlacement4kPlus3.singleLines_pos",
+        "statement": "QueensPlacement4kPlus3.singleLines 0 [(-1, -1), (-1, 1), (1, -1), (1, 1)] QueensPlacement4kPlus3.Dir.diag = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.slot",
+          "QueensPlacement4kPlus3.Dir.col",
+          "QueensPlacement4kPlus3.Dir.row"
+        ],
+        "name": "QueensPlacement4kPlus3.slot_pos",
+        "statement": "QueensPlacement4kPlus3.slot QueensPlacement4kPlus3.Dir.col QueensPlacement4kPlus3.Dir.row QueensPlacement4kPlus3.Dir.col = 2"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.powForm",
+          "QueensPlacement4kPlus3.oneTable"
+        ],
+        "name": "QueensPlacement4kPlus3.powForm_pos",
+        "statement": "QueensPlacement4kPlus3.powForm 1 1 2 QueensPlacement4kPlus3.oneTable 1 1 = 2"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.Square",
+          "QueensPlacement4kPlus3.IsGood"
+        ],
+        "name": "QueensPlacement4kPlus3.nica_relations_nonvacuous",
+        "statement": "∃ (k : Nat), ∃ (Q : List QueensPlacement4kPlus3.Square), ∃ (x : QueensPlacement4kPlus3.IsGood k Q), True"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [
+          "QueensPlacement4kPlus3.binom"
+        ],
+        "name": "QueensPlacement4kPlus3.binom_pos'",
+        "statement": "QueensPlacement4kPlus3.binom 4 2 = 6"
+      },
+      {
+        "axioms": [],
+        "bad_axioms": [],
+        "class": "affirmative",
+        "constants": [],
+        "name": "QueensPlacement4kPlus3.slopeCoeff_balanced_nonvacuous",
+        "statement": "∃ (x : Nat), True"
+      }
+    ],
+    "bridges": [],
+    "packet_sha256": "a67de72cc681dd0d757cb85ec3264f9f5ea6b2c22c74a1d6b9e3e528e931d928"
+  },
+  "target": "QueensPlacement4kPlus3",
+  "spec_file": "Challenge.lean",
+  "blind_spec_file": null,
+  "sanity_file": "QueensPlacement4kPlus3/Sanity.lean",
+  "source_doc": "/work/build/queens-placement-4k-plus-3/lean/sources/claims.md",
+  "source_files": 12,
+  "sources_sha256": "cf3a82770e7336ea40629b248d60633c719e9f5b808b7647e949b172234fd2ef",
+  "per_file_sha256": {
+    "QueensPlacement4kPlus3.lean": "8466187e97860a074fe65ef313c6be0cc544cfb0a09a9a23393538467771f7cc",
+    "QueensPlacement4kPlus3/Basic.lean": "95ba4c546d506ca1d99182c955c6d85267f5b56a0dc68ae60713addcb1e9e5d5",
+    "QueensPlacement4kPlus3/Box.lean": "9b8138774d1189a51d6ba2575b749e44293ec8d5ae013b4e22b63e57e52fa74f",
+    "QueensPlacement4kPlus3/Coeff.lean": "aaa685b3cd954da3afffb9593ea98443d0a7e73a76e81a61492f768791758657",
+    "QueensPlacement4kPlus3/Covers.lean": "7dc3d7d58e930e1da751c3a186fc489fde3a606d381508eca5e9faf72882e439",
+    "QueensPlacement4kPlus3/Defs.lean": "26ecac9c0dcf1d2a5eae317eb324e761bd007cb682e64a617fe63de2a9d24165",
+    "QueensPlacement4kPlus3/Lagrange.lean": "17d9b23247bec73aef0fd3ebe3c61dbdc9b21aed91dfa443dfc8f4a704ff6d07",
+    "QueensPlacement4kPlus3/Nullstellensatz.lean": "0dc2c5915bf7dd062b8ae70fec9d2c4c7136eccc0e6a39ab1ff13a794aff1f17",
+    "QueensPlacement4kPlus3/Placement.lean": "bb923c0947ea35548960c17df36a6c9664c460e9c0798908e4a8b652aa948ca0",
+    "QueensPlacement4kPlus3/Sanity.lean": "a2aee61e4960fe0565f30b3bcb81f5dc8e426a104065fe100a72565d312ac3c4",
+    "QueensPlacement4kPlus3/Tables.lean": "168f6b25ef19b9209c2cff9ff0b7a3c91356a1aac911e6a98e8d1f4081a35975",
+    "QueensPlacement4kPlus3/Verify.lean": "a21c049aa77a040799729dd1b026db496206454a0a545152f8e76abe000f47c7"
+  },
+  "per_file_code_signatures": {
+    "QueensPlacement4kPlus3.lean": {
+      "code_sha256": "da6308fb72c2f0c0a0afd6e30e8de5785aaef1a3b74937037d1dd63e01e25c1e",
+      "code_lines": 3,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Basic.lean": {
+      "code_sha256": "3014000d4d751668ce9125a8cec0c2333bc274af7037161bbd9ab33a095f4696",
+      "code_lines": 44,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Box.lean": {
+      "code_sha256": "57f1dcb33c8421756d040a669f2420b70bf0febbf8f293059b67f77b2d7bfa18",
+      "code_lines": 788,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "mod_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "mod_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ],
+        [
+          556,
+          false,
+          "mod_doc"
+        ],
+        [
+          630,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          736,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Coeff.lean": {
+      "code_sha256": "2193431fe364be662f6cc802adcfd95fc7076879ad807b35affb292ceff4dee3",
+      "code_lines": 210,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ],
+        [
+          146,
+          false,
+          "mod_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "mod_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Covers.lean": {
+      "code_sha256": "0a5d37592410708b625f99c831decd2aa6748c764f41cbf6ba639c3bae4fa618",
+      "code_lines": 401,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "mod_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "mod_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Defs.lean": {
+      "code_sha256": "d732fb16e068f4d9182a393600bf0aec26e4584630bdee7d842446b27ba8e1fb",
+      "code_lines": 63,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Lagrange.lean": {
+      "code_sha256": "4adf8ea018e69442bed0348cd3fc4af5d34192dfc9cf282100521d54be27fe60",
+      "code_lines": 222,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Nullstellensatz.lean": {
+      "code_sha256": "09cfa761465cb1209ede260d073fe540849b016d68b53689f975de289c537c23",
+      "code_lines": 263,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "mod_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "mod_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Placement.lean": {
+      "code_sha256": "20c2e74f643967e2856eecb5961c0948cc91872846aa6e7bea0fe6c761d660cf",
+      "code_lines": 706,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "mod_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "mod_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          316,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "decl_doc"
+        ],
+        [
+          435,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          520,
+          false,
+          "decl_doc"
+        ],
+        [
+          547,
+          false,
+          "mod_doc"
+        ],
+        [
+          551,
+          false,
+          "decl_doc"
+        ],
+        [
+          604,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Sanity.lean": {
+      "code_sha256": "112bb5374cfaafe6be70f5498e250a7c8a17fc25bcaf74f7f5002bd9cf3f84f3",
+      "code_lines": 135,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Tables.lean": {
+      "code_sha256": "7434be1d8162757ffb8b5d22667f0665ffee0233bb59e21237bbf0c22adbffd2",
+      "code_lines": 232,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "mod_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Verify.lean": {
+      "code_sha256": "4f33e5bd6c369babaaa43a03f97e3203f76b1cb5be36ea8b868c572f71ddf83d",
+      "code_lines": 18,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "1912d573105025f1e1b6fd3ba4241492d082f39765271aa81ea7cabf48a49ae2",
+    "lakefile.toml": "b28ad435ccf942f53d42d611359012903e62e440bcd5fa6b29376076d01a427d"
+  },
+  "allow_native_decide": false,
+  "fidelity_mode": true,
+  "audit": {
+    "ok": true,
+    "file": "audit.md"
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "QueensPlacement4kPlus3.corners_good",
+      "QueensPlacement4kPlus3.key_diag_pos",
+      "QueensPlacement4kPlus3.key_anti_neg",
+      "QueensPlacement4kPlus3.onBoard_pos",
+      "QueensPlacement4kPlus3.onBoard_neg",
+      "QueensPlacement4kPlus3.lineCount_pos",
+      "QueensPlacement4kPlus3.lineCount_neg",
+      "QueensPlacement4kPlus3.isGood_neg",
+      "QueensPlacement4kPlus3.isLonely_pos",
+      "QueensPlacement4kPlus3.isLonely_neg",
+      "QueensPlacement4kPlus3.intRange_pos",
+      "QueensPlacement4kPlus3.intRange_neg",
+      "QueensPlacement4kPlus3.boardRange_pos",
+      "QueensPlacement4kPlus3.boardRange_neg",
+      "QueensPlacement4kPlus3.interceptRange_pos",
+      "QueensPlacement4kPlus3.interceptRange_neg",
+      "QueensPlacement4kPlus3.definedLines_pos",
+      "QueensPlacement4kPlus3.definedLines_neg",
+      "QueensPlacement4kPlus3.singleLines_pos",
+      "QueensPlacement4kPlus3.singleLines_neg",
+      "QueensPlacement4kPlus3.definedSum_pos",
+      "QueensPlacement4kPlus3.definedSum_neg",
+      "QueensPlacement4kPlus3.freeCols_pos",
+      "QueensPlacement4kPlus3.freeCols_neg",
+      "QueensPlacement4kPlus3.freeRows_pos",
+      "QueensPlacement4kPlus3.freeRows_neg",
+      "QueensPlacement4kPlus3.gridPoints_pos",
+      "QueensPlacement4kPlus3.gridPoints_neg",
+      "QueensPlacement4kPlus3.boxBoundary_pos",
+      "QueensPlacement4kPlus3.boxBoundary_neg",
+      "QueensPlacement4kPlus3.binom_pos'",
+      "QueensPlacement4kPlus3.binom_neg",
+      "QueensPlacement4kPlus3.mulForm_pos",
+      "QueensPlacement4kPlus3.mulForm_neg",
+      "QueensPlacement4kPlus3.oneTable_pos",
+      "QueensPlacement4kPlus3.oneTable_neg",
+      "QueensPlacement4kPlus3.powForm_pos",
+      "QueensPlacement4kPlus3.powForm_neg",
+      "QueensPlacement4kPlus3.slopeCoeff_pos",
+      "QueensPlacement4kPlus3.slopeCoeff_neg",
+      "QueensPlacement4kPlus3.slot_pos",
+      "QueensPlacement4kPlus3.slot_neg",
+      "QueensPlacement4kPlus3.slopeCoeff_closed_forms_nonvacuous",
+      "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero_nonvacuous",
+      "QueensPlacement4kPlus3.slopeCoeff_balanced_nonvacuous",
+      "QueensPlacement4kPlus3.diag_top_mid_nonvacuous",
+      "QueensPlacement4kPlus3.diag_top_odd_nonvacuous",
+      "QueensPlacement4kPlus3.alon_no_cover_nonvacuous",
+      "QueensPlacement4kPlus3.punctured_grid_no_cover_nonvacuous",
+      "QueensPlacement4kPlus3.odd_extension_no_cover_nonvacuous",
+      "QueensPlacement4kPlus3.cover_unica_nonvacuous",
+      "QueensPlacement4kPlus3.diagonal_cover_box_nonvacuous",
+      "QueensPlacement4kPlus3.diagonal_cover_centre_sums_nonvacuous",
+      "QueensPlacement4kPlus3.good_placement_dichotomy_nonvacuous",
+      "QueensPlacement4kPlus3.good_placement_classification_nonvacuous",
+      "QueensPlacement4kPlus3.uncovered_grid_nonvacuous",
+      "QueensPlacement4kPlus3.nica_relations_nonvacuous",
+      "QueensPlacement4kPlus3.dir_ctorIdx_col",
+      "QueensPlacement4kPlus3.dir_ctorIdx_row_ne_zero",
+      "QueensPlacement4kPlus3.size_4k2_centred_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 16,
+    "positive_tests": 22,
+    "negative_tests": 22,
+    "errors": []
+  },
+  "blind_spec": null
+}

@@ -1,0 +1,30 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Oh-Schmitt-Wang Queens Placement on (4k+3)-Boards: All-k Lonely-Queen Exclusion and Exact (2k+1) Doubled-Line Structure via Closed-Form Nullstellensatz",
+  "description": "Pure core Lean 4 (zero Mathlib imports) formalization (queens-placement-4k-plus-3; zero sorry, zero native_decide, standard axioms only). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/queens-placement-4k-plus-3",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorics",
+    "Combinatorial Nullstellensatz",
+    "no-three-in-line problem"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/queens-placement-4k-plus-3",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+}
