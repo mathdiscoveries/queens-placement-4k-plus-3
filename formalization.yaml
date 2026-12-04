@@ -24,6 +24,17 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion write-up states and proves all 16 compared statements formalized here. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/queens-placement-4k-plus-3."
+  - title: "Repeatedly applying the Combinatorial Nullstellensatz for Zero-sum Grids to Martin Gardner's minimum no-3-in-a-line problem"
+    authors:
+      - "S. Oh"
+      - "J. R. Schmitt"
+      - "X. Wang"
+    id: "https://doi.org/10.1016/j.ejc.2024.104095"
+    type: paper
+    location: "Eur. J. Combin. 125 (2025), 104095"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Proven bound m_3(4k+1) >= 4k+2 (k >= 1), Table 1 values, and §4.2 obstruction sketch for 4k+3."
 
 related_formalizations: []
 

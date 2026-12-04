@@ -29,6 +29,11 @@
       "identifier": "https://mathdiscoveries.org/results/queens-placement-4k-plus-3",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "10.1016/j.ejc.2024.104095",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
