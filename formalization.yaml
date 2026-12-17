@@ -31,15 +31,99 @@ sources:
       - "X. Wang"
     id: "https://doi.org/10.1016/j.ejc.2024.104095"
     type: paper
-    location: "Eur. J. Combin. 125 (2025), 104095"
+    location: "Eur. J. Combin. 125 (2025), 104095 (arXiv:2401.03119)"
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Proven bound m_3(4k+1) >= 4k+2 (k >= 1), Table 1 values, and §4.2 obstruction sketch for 4k+3."
+  - title: "Combinatorial Nullstellensatz"
+    authors:
+      - "N. Alon"
+    id: "https://doi.org/10.1017/S0963548398003411"
+    type: paper
+    location: "Combin. Probab. Comput. 8 (1999), no. 1-2, 7-29"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full-text PDF read (Theorems 1.1-1.2, §§1-2). Classical Combinatorial Nullstellensatz non-vanishing monomial theorem over arbitrary grids."
+  - title: "A generalization of Combinatorial Nullstellensatz"
+    authors:
+      - "M. Lasoń"
+    id: "https://doi.org/10.37236/481"
+    type: paper
+    location: "Electron. J. Combin. 17 (2010), no. 1, #N32"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full-text PDF read (Theorem 1, §§1-2). Explicit weighted Lagrange grid formula underlying the zero-Mathlib Nullstellensatz layer."
+  - title: "Partitions of nonzero elements of a finite field into pairs"
+    authors:
+      - "R. N. Karasev"
+      - "F. V. Petrov"
+    id: "https://doi.org/10.1007/s11856-012-0020-5"
+    type: paper
+    location: "Israel J. Math. 192 (2012), no. 1, 143-156 (arXiv:1005.1177)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full-text PDF read (§1). Discrete Lagrange weight and explicit coefficient formula for multivariate polynomials on grids."
+  - title: "Martin Gardner's minimum no-3-in-a-line problem"
+    authors:
+      - "A. S. Cooper"
+      - "O. Pikhurko"
+      - "J. R. Schmitt"
+      - "G. S. Warrington"
+    id: "https://doi.org/10.4169/amer.math.monthly.121.03.213"
+    type: paper
+    location: "Amer. Math. Monthly 121 (2014), no. 3, 213-221 (arXiv:1206.5350)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full-text PDF read (§§1-4, Theorem 1). Proven lower bound m_3(n) >= n - [n = 3 mod 4] via Combinatorial Nullstellensatz."
+  - title: "Polynomials over structured grids"
+    authors:
+      - "B. Nica"
+    id: "https://doi.org/10.1017/S0963548322000232"
+    type: paper
+    location: "Combin. Probab. Comput. 32 (2023), no. 2, 284-298 (arXiv:2110.05616)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full-text PDF read (Theorem 1.2). Zero-sum and structured-grid extensions of Alon's Coefficient Theorem (excess degree 1)."
+  - title: "Geometric dominating sets—a minimum version of the no-three-in-line problem"
+    authors:
+      - "O. Aichholzer"
+      - "D. Eppstein"
+      - "E.-M. Hainzl"
+    id: "https://doi.org/10.1016/j.comgeo.2022.101913"
+    type: paper
+    location: "Comput. Geom. 108 (2023), 101913 (arXiv:2203.13170)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full-text PDF read (Introduction, Theorems 1-4). Related minimum no-3-in-a-line dominating variants in Euclidean grid geometry."
+  - title: "Lower general position sets in graphs"
+    authors:
+      - "G. Di Stefano"
+      - "S. Klavžar"
+      - "A. Krishnakumar"
+      - "J. Tuite"
+      - "I. G. Yero"
+    id: "https://doi.org/10.7151/dmgt.2542"
+    type: paper
+    location: "Discuss. Math. Graph Theory 45 (2025), no. 2 (arXiv:2306.09965)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full-text PDF read (§§1-7). Graph-theoretic lower general position generalization of Gardner's minimal placement problem."
+  - title: "The General Position Problem: A Survey"
+    authors:
+      - "Ullas Chandran S. V."
+      - "S. Klavžar"
+      - "J. Tuite"
+    id: "https://arxiv.org/abs/2501.19385"
+    type: paper
+    location: "arXiv:2501.19385v5 [math.CO] (2026)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Full-text PDF read (§5.4). 2026 survey recording the queens no-3-in-a-line class n = 3 mod 4 open at n - 1."
 
 related_formalizations: []
 
 status:
-  scope: "Pure core Lean 4 (zero Mathlib imports) formalization of all 16 compared theorems (zero sorry, zero native_decide, standard axioms only)."
+  scope: "Pure core Lean 4 (zero Mathlib imports) formalization of all 16 compared theorems: Solution.lean and the audited QueensPlacement4kPlus3 library contain zero sorry, zero native_decide, and standard axioms only, while Challenge.lean holds the intentional Palomar Comparator sorry placeholders."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -49,14 +133,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "cloud build VM"
-      prompting_notes: "Goal-directed mathematical discovery and statement-first pure-kernel Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical proof checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks); independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -64,8 +148,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated review)"
-  notes: "Checked via QueensPlacement4kPlus3/Verify.lean (zero sorry, zero native_decide, standard axioms only). Independent mechanical Lean checking and automated editorial review are performed through the Palomar submission pipeline. No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked locally via QueensPlacement4kPlus3/Verify.lean (Solution.lean and the audited library contain zero sorry, zero native_decide, and standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment recorded in QueensPlacement4kPlus3/fidelity.json documents the 16 formal Lean theorem statements mapped against their informal mathematical statements, together with hypothesis-satisfiability check references and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "QueensPlacement4kPlus3"

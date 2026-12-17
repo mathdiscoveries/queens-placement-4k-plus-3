@@ -29,12 +29,6 @@
     },
     {
       "kind": "def",
-      "name": "QueensPlacement4kPlus3.Dir.ctorIdx",
-      "type": "QueensPlacement4kPlus3.Dir → Nat",
-      "value": "fun (x : QueensPlacement4kPlus3.Dir) => QueensPlacement4kPlus3.Dir.casesOn x 0 1 2 3"
-    },
-    {
-      "kind": "def",
       "name": "QueensPlacement4kPlus3.Dir.key",
       "type": "QueensPlacement4kPlus3.Dir → QueensPlacement4kPlus3.Square → Int",
       "value": "fun (x : QueensPlacement4kPlus3.Dir) (x_1 : QueensPlacement4kPlus3.Square) =>\n  match x, x_1 with\n  | QueensPlacement4kPlus3.Dir.col, p => p.fst\n  | QueensPlacement4kPlus3.Dir.row, p => p.snd\n  | QueensPlacement4kPlus3.Dir.diag, p => p.fst - p.snd\n  | QueensPlacement4kPlus3.Dir.anti, p => p.fst + p.snd"
@@ -225,7 +219,7 @@
     }
   ],
   "footguns": [],
-  "kind": "ourotrix-fidelity-packet",
+  "kind": "fidelity-packet",
   "schema_version": 1,
   "spec_module": "Challenge",
   "theorems": [
