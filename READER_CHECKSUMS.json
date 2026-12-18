@@ -3,19 +3,51 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
   "files": [
     {
+      "path": "QueensPlacement4kPlus3/Sanity.lean",
+      "source_sha256": "d93a9d42c99d12a2dacde99984e5855035e8ed498918cdc4689fd49a7a7a6d5a",
+      "source_lines": 202,
+      "reader_sha256": "d93a9d42c99d12a2dacde99984e5855035e8ed498918cdc4689fd49a7a7a6d5a",
+      "reader_lines": 202,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a2aee61e4960fe0565f30b3bcb81f5dc8e426a104065fe100a72565d312ac3c4",
+      "dossier_code_sha256": "112bb5374cfaafe6be70f5498e250a7c8a17fc25bcaf74f7f5002bd9cf3f84f3",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "QueensPlacement4kPlus3/fidelity.json",
-      "source_sha256": "87645c77b544b35141520fac7e99cb47c9f00417bf5df04cdec968c60078dad9",
-      "source_lines": 399,
-      "reader_sha256": "0f4de48ac6fd1cb526d8e86c77d8ddac99827b79cf97ccbf6f511959a809f9ed",
-      "reader_lines": 338,
+      "source_sha256": "a518b4eeaadb8e5073085dc5bb83752b4f334d2f2b0da1d5b7803918f115b842",
+      "source_lines": 246,
+      "reader_sha256": "458331536c2ebd21d0566f150893c7b645d795e5068bdcef3032672d6949aa50",
+      "reader_lines": 231,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "QueensPlacement4kPlus3/receipt.json",
-      "source_sha256": "eef15a956bfb821b1f4e676040f15bf7dc7534fcc50f49982d59443c7727bacb",
-      "source_lines": 2566,
-      "reader_sha256": "f8c59cf44e58355f708afff7f4ae924a2bf23fb205cddcb1ea0962c3d334ca5d",
-      "reader_lines": 2438,
+      "source_sha256": "7acfc2dd8050930bdd5a574712f9833650e0127a0e5d0b68d0a20e29cdea0163",
+      "source_lines": 2811,
+      "reader_sha256": "a9b8461d2c64741df4cd59f09f9cc21a6f7671019825baebc4a6fb3db48f8680",
+      "reader_lines": 2439,
       "summary": "standalone reader metadata export"
     },
     {
@@ -28,7 +60,7 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "6e7e38d924c18cad673510a5d8120c438b1bd9bf2491238faae54d8064ff1d73",
+      "source_sha256": "5a5780bd7579a605fb114a5ae9e708b313c8ad4f39e3e7c01eba0179995fd197",
       "source_lines": 188,
       "reader_sha256": "3e6c0b0a0644bb28e5d99cda45b9c1d28add57c502343170ccd89f2e07e3818f",
       "reader_lines": 188,

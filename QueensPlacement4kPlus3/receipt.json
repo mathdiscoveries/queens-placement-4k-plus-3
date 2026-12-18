@@ -1,8 +1,7 @@
 {
   "status": "PASS",
   "verify_file": "QueensPlacement4kPlus3/Verify.lean",
-  "declarations_verified": 322,
-  "axioms_stdout_sha256": "ab270b24d797de4385bcd362a27b420a9309c3cb3d52baeb9eac03c43e70de43",
+  "print_axioms_statements": 322,
   "kernel_bound": true,
   "spec_footguns": [
     {
@@ -100,6 +99,1003 @@
     },
     "errors": []
   },
+  "target": "QueensPlacement4kPlus3",
+  "spec_file": "Challenge.lean",
+  "sanity_file": "QueensPlacement4kPlus3/Sanity.lean",
+  "source_files": 12,
+  "sources_sha256": "6a6120d3e8689f1799b99c5948dc260fd6e66d8974b8a9eeaa30eaf72ad35155",
+  "per_file_sha256": {
+    "QueensPlacement4kPlus3.lean": "8466187e97860a074fe65ef313c6be0cc544cfb0a09a9a23393538467771f7cc",
+    "QueensPlacement4kPlus3/Basic.lean": "95ba4c546d506ca1d99182c955c6d85267f5b56a0dc68ae60713addcb1e9e5d5",
+    "QueensPlacement4kPlus3/Box.lean": "9b8138774d1189a51d6ba2575b749e44293ec8d5ae013b4e22b63e57e52fa74f",
+    "QueensPlacement4kPlus3/Coeff.lean": "aaa685b3cd954da3afffb9593ea98443d0a7e73a76e81a61492f768791758657",
+    "QueensPlacement4kPlus3/Covers.lean": "7dc3d7d58e930e1da751c3a186fc489fde3a606d381508eca5e9faf72882e439",
+    "QueensPlacement4kPlus3/Defs.lean": "26ecac9c0dcf1d2a5eae317eb324e761bd007cb682e64a617fe63de2a9d24165",
+    "QueensPlacement4kPlus3/Lagrange.lean": "17d9b23247bec73aef0fd3ebe3c61dbdc9b21aed91dfa443dfc8f4a704ff6d07",
+    "QueensPlacement4kPlus3/Nullstellensatz.lean": "0dc2c5915bf7dd062b8ae70fec9d2c4c7136eccc0e6a39ab1ff13a794aff1f17",
+    "QueensPlacement4kPlus3/Placement.lean": "bb923c0947ea35548960c17df36a6c9664c460e9c0798908e4a8b652aa948ca0",
+    "QueensPlacement4kPlus3/Sanity.lean": "d93a9d42c99d12a2dacde99984e5855035e8ed498918cdc4689fd49a7a7a6d5a",
+    "QueensPlacement4kPlus3/Tables.lean": "168f6b25ef19b9209c2cff9ff0b7a3c91356a1aac911e6a98e8d1f4081a35975",
+    "QueensPlacement4kPlus3/Verify.lean": "35cef6f0b320aa898f23f27eb06c864fa8271cc27ced4eaecacb3f9a0829cbd6"
+  },
+  "inputs_sha256": {
+    "QueensPlacement4kPlus3/Verify.lean": "35cef6f0b320aa898f23f27eb06c864fa8271cc27ced4eaecacb3f9a0829cbd6",
+    "QueensPlacement4kPlus3.lean": "8466187e97860a074fe65ef313c6be0cc544cfb0a09a9a23393538467771f7cc",
+    "QueensPlacement4kPlus3/Basic.lean": "95ba4c546d506ca1d99182c955c6d85267f5b56a0dc68ae60713addcb1e9e5d5",
+    "QueensPlacement4kPlus3/Box.lean": "9b8138774d1189a51d6ba2575b749e44293ec8d5ae013b4e22b63e57e52fa74f",
+    "QueensPlacement4kPlus3/Coeff.lean": "aaa685b3cd954da3afffb9593ea98443d0a7e73a76e81a61492f768791758657",
+    "QueensPlacement4kPlus3/Covers.lean": "7dc3d7d58e930e1da751c3a186fc489fde3a606d381508eca5e9faf72882e439",
+    "QueensPlacement4kPlus3/Defs.lean": "26ecac9c0dcf1d2a5eae317eb324e761bd007cb682e64a617fe63de2a9d24165",
+    "QueensPlacement4kPlus3/Lagrange.lean": "17d9b23247bec73aef0fd3ebe3c61dbdc9b21aed91dfa443dfc8f4a704ff6d07",
+    "QueensPlacement4kPlus3/Nullstellensatz.lean": "0dc2c5915bf7dd062b8ae70fec9d2c4c7136eccc0e6a39ab1ff13a794aff1f17",
+    "QueensPlacement4kPlus3/Placement.lean": "bb923c0947ea35548960c17df36a6c9664c460e9c0798908e4a8b652aa948ca0",
+    "QueensPlacement4kPlus3/Sanity.lean": "d93a9d42c99d12a2dacde99984e5855035e8ed498918cdc4689fd49a7a7a6d5a",
+    "QueensPlacement4kPlus3/Tables.lean": "168f6b25ef19b9209c2cff9ff0b7a3c91356a1aac911e6a98e8d1f4081a35975",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "1912d573105025f1e1b6fd3ba4241492d082f39765271aa81ea7cabf48a49ae2"
+  },
+  "per_file_code_signatures": {
+    "QueensPlacement4kPlus3.lean": {
+      "code_sha256": "da6308fb72c2f0c0a0afd6e30e8de5785aaef1a3b74937037d1dd63e01e25c1e",
+      "code_lines": 3,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Basic.lean": {
+      "code_sha256": "3014000d4d751668ce9125a8cec0c2333bc274af7037161bbd9ab33a095f4696",
+      "code_lines": 44,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Box.lean": {
+      "code_sha256": "57f1dcb33c8421756d040a669f2420b70bf0febbf8f293059b67f77b2d7bfa18",
+      "code_lines": 788,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          83,
+          false,
+          "decl_doc"
+        ],
+        [
+          153,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "mod_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          277,
+          false,
+          "decl_doc"
+        ],
+        [
+          301,
+          false,
+          "decl_doc"
+        ],
+        [
+          302,
+          false,
+          "decl_doc"
+        ],
+        [
+          303,
+          false,
+          "decl_doc"
+        ],
+        [
+          304,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "mod_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          339,
+          false,
+          "decl_doc"
+        ],
+        [
+          414,
+          false,
+          "mod_doc"
+        ],
+        [
+          414,
+          false,
+          "decl_doc"
+        ],
+        [
+          422,
+          false,
+          "decl_doc"
+        ],
+        [
+          444,
+          false,
+          "decl_doc"
+        ],
+        [
+          480,
+          false,
+          "decl_doc"
+        ],
+        [
+          485,
+          false,
+          "decl_doc"
+        ],
+        [
+          556,
+          false,
+          "mod_doc"
+        ],
+        [
+          630,
+          false,
+          "decl_doc"
+        ],
+        [
+          708,
+          false,
+          "decl_doc"
+        ],
+        [
+          736,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Coeff.lean": {
+      "code_sha256": "2193431fe364be662f6cc802adcfd95fc7076879ad807b35affb292ceff4dee3",
+      "code_lines": 210,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          38,
+          false,
+          "mod_doc"
+        ],
+        [
+          146,
+          false,
+          "mod_doc"
+        ],
+        [
+          160,
+          false,
+          "decl_doc"
+        ],
+        [
+          194,
+          false,
+          "mod_doc"
+        ],
+        [
+          201,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Covers.lean": {
+      "code_sha256": "0a5d37592410708b625f99c831decd2aa6748c764f41cbf6ba639c3bae4fa618",
+      "code_lines": 401,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "mod_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          91,
+          false,
+          "decl_doc"
+        ],
+        [
+          114,
+          false,
+          "mod_doc"
+        ],
+        [
+          114,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "mod_doc"
+        ],
+        [
+          144,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "mod_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          311,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Defs.lean": {
+      "code_sha256": "d732fb16e068f4d9182a393600bf0aec26e4584630bdee7d842446b27ba8e1fb",
+      "code_lines": 63,
+      "doc_slots": [
+        [
+          1,
+          false,
+          "mod_doc"
+        ],
+        [
+          3,
+          false,
+          "decl_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          18,
+          false,
+          "decl_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          23,
+          false,
+          "decl_doc"
+        ],
+        [
+          25,
+          false,
+          "decl_doc"
+        ],
+        [
+          28,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          38,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          44,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Lagrange.lean": {
+      "code_sha256": "4adf8ea018e69442bed0348cd3fc4af5d34192dfc9cf282100521d54be27fe60",
+      "code_lines": 222,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          60,
+          false,
+          "decl_doc"
+        ],
+        [
+          74,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "mod_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ],
+        [
+          151,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Nullstellensatz.lean": {
+      "code_sha256": "09cfa761465cb1209ede260d073fe540849b016d68b53689f975de289c537c23",
+      "code_lines": 263,
+      "doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          30,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          84,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "mod_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          101,
+          false,
+          "decl_doc"
+        ],
+        [
+          108,
+          false,
+          "decl_doc"
+        ],
+        [
+          111,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          137,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ],
+        [
+          250,
+          false,
+          "mod_doc"
+        ],
+        [
+          250,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Placement.lean": {
+      "code_sha256": "20c2e74f643967e2856eecb5961c0948cc91872846aa6e7bea0fe6c761d660cf",
+      "code_lines": 706,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          24,
+          false,
+          "decl_doc"
+        ],
+        [
+          39,
+          false,
+          "mod_doc"
+        ],
+        [
+          39,
+          false,
+          "decl_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          73,
+          false,
+          "decl_doc"
+        ],
+        [
+          92,
+          false,
+          "mod_doc"
+        ],
+        [
+          92,
+          false,
+          "decl_doc"
+        ],
+        [
+          94,
+          false,
+          "decl_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          158,
+          false,
+          "decl_doc"
+        ],
+        [
+          181,
+          false,
+          "mod_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          300,
+          false,
+          "decl_doc"
+        ],
+        [
+          316,
+          false,
+          "decl_doc"
+        ],
+        [
+          356,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          429,
+          false,
+          "decl_doc"
+        ],
+        [
+          435,
+          false,
+          "decl_doc"
+        ],
+        [
+          463,
+          false,
+          "decl_doc"
+        ],
+        [
+          520,
+          false,
+          "decl_doc"
+        ],
+        [
+          547,
+          false,
+          "mod_doc"
+        ],
+        [
+          551,
+          false,
+          "decl_doc"
+        ],
+        [
+          604,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Sanity.lean": {
+      "code_sha256": "112bb5374cfaafe6be70f5498e250a7c8a17fc25bcaf74f7f5002bd9cf3f84f3",
+      "code_lines": 135,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "mod_doc"
+        ],
+        [
+          77,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Tables.lean": {
+      "code_sha256": "7434be1d8162757ffb8b5d22667f0665ffee0233bb59e21237bbf0c22adbffd2",
+      "code_lines": 232,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ],
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "mod_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          97,
+          false,
+          "decl_doc"
+        ],
+        [
+          104,
+          false,
+          "decl_doc"
+        ],
+        [
+          132,
+          false,
+          "mod_doc"
+        ],
+        [
+          132,
+          false,
+          "decl_doc"
+        ],
+        [
+          156,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    },
+    "QueensPlacement4kPlus3/Verify.lean": {
+      "code_sha256": "97d8680a16692ab9b748af89407ceacc4120ee3e3b732961b631081abb401af8",
+      "code_lines": 324,
+      "doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ],
+      "has_guard_msgs": false,
+      "unclosed_comment": false,
+      "unclosed_string": false
+    }
+  },
+  "config_sha256": {
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "lake-manifest.json": "1912d573105025f1e1b6fd3ba4241492d082f39765271aa81ea7cabf48a49ae2",
+    "lakefile.toml": "b28ad435ccf942f53d42d611359012903e62e440bcd5fa6b29376076d01a427d"
+  },
+  "allow_native_decide": false,
+  "audit": {
+    "ok": true
+  },
+  "sanity": {
+    "ok": true,
+    "file": "Sanity.lean",
+    "spec_file": "Challenge.lean",
+    "theorems": [
+      "QueensPlacement4kPlus3.corners_good",
+      "QueensPlacement4kPlus3.key_diag_pos",
+      "QueensPlacement4kPlus3.key_anti_neg",
+      "QueensPlacement4kPlus3.onBoard_pos",
+      "QueensPlacement4kPlus3.onBoard_neg",
+      "QueensPlacement4kPlus3.lineCount_pos",
+      "QueensPlacement4kPlus3.lineCount_neg",
+      "QueensPlacement4kPlus3.isGood_neg",
+      "QueensPlacement4kPlus3.isLonely_pos",
+      "QueensPlacement4kPlus3.isLonely_neg",
+      "QueensPlacement4kPlus3.intRange_pos",
+      "QueensPlacement4kPlus3.intRange_neg",
+      "QueensPlacement4kPlus3.boardRange_pos",
+      "QueensPlacement4kPlus3.boardRange_neg",
+      "QueensPlacement4kPlus3.interceptRange_pos",
+      "QueensPlacement4kPlus3.interceptRange_neg",
+      "QueensPlacement4kPlus3.definedLines_pos",
+      "QueensPlacement4kPlus3.definedLines_neg",
+      "QueensPlacement4kPlus3.singleLines_pos",
+      "QueensPlacement4kPlus3.singleLines_neg",
+      "QueensPlacement4kPlus3.definedSum_pos",
+      "QueensPlacement4kPlus3.definedSum_neg",
+      "QueensPlacement4kPlus3.freeCols_pos",
+      "QueensPlacement4kPlus3.freeCols_neg",
+      "QueensPlacement4kPlus3.freeRows_pos",
+      "QueensPlacement4kPlus3.freeRows_neg",
+      "QueensPlacement4kPlus3.gridPoints_pos",
+      "QueensPlacement4kPlus3.gridPoints_neg",
+      "QueensPlacement4kPlus3.boxBoundary_pos",
+      "QueensPlacement4kPlus3.boxBoundary_neg",
+      "QueensPlacement4kPlus3.binom_pos'",
+      "QueensPlacement4kPlus3.binom_neg",
+      "QueensPlacement4kPlus3.mulForm_pos",
+      "QueensPlacement4kPlus3.mulForm_neg",
+      "QueensPlacement4kPlus3.oneTable_pos",
+      "QueensPlacement4kPlus3.oneTable_neg",
+      "QueensPlacement4kPlus3.powForm_pos",
+      "QueensPlacement4kPlus3.powForm_neg",
+      "QueensPlacement4kPlus3.slopeCoeff_pos",
+      "QueensPlacement4kPlus3.slopeCoeff_neg",
+      "QueensPlacement4kPlus3.slot_pos",
+      "QueensPlacement4kPlus3.slot_neg",
+      "QueensPlacement4kPlus3.slopeCoeff_closed_forms_nonvacuous",
+      "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero_nonvacuous",
+      "QueensPlacement4kPlus3.slopeCoeff_balanced_nonvacuous",
+      "QueensPlacement4kPlus3.diag_top_mid_nonvacuous",
+      "QueensPlacement4kPlus3.diag_top_odd_nonvacuous",
+      "QueensPlacement4kPlus3.alon_no_cover_nonvacuous",
+      "QueensPlacement4kPlus3.punctured_grid_no_cover_nonvacuous",
+      "QueensPlacement4kPlus3.odd_extension_no_cover_nonvacuous",
+      "QueensPlacement4kPlus3.cover_unica_nonvacuous",
+      "QueensPlacement4kPlus3.diagonal_cover_box_nonvacuous",
+      "QueensPlacement4kPlus3.diagonal_cover_centre_sums_nonvacuous",
+      "QueensPlacement4kPlus3.good_placement_dichotomy_nonvacuous",
+      "QueensPlacement4kPlus3.good_placement_classification_nonvacuous",
+      "QueensPlacement4kPlus3.uncovered_grid_nonvacuous",
+      "QueensPlacement4kPlus3.nica_relations_nonvacuous",
+      "QueensPlacement4kPlus3.dir_ctorIdx_col",
+      "QueensPlacement4kPlus3.dir_ctorIdx_row_ne_zero",
+      "QueensPlacement4kPlus3.size_4k2_centred_nonvacuous"
+    ],
+    "nonvacuous_witnesses": 16,
+    "positive_tests": 22,
+    "negative_tests": 22,
+    "errors": []
+  },
+  "declarations_verified": 322,
+  "axioms_stdout_sha256": "ab270b24d797de4385bcd362a27b420a9309c3cb3d52baeb9eac03c43e70de43",
   "kernel_audit": {
     "ok": true,
     "theorem_types": {
@@ -1439,1000 +2435,5 @@
         "statement": "∃ (x : Nat), True"
       }
     ]
-  },
-  "target": "QueensPlacement4kPlus3",
-  "spec_file": "Challenge.lean",
-  "sanity_file": "QueensPlacement4kPlus3/Sanity.lean",
-  "source_files": 12,
-  "sources_sha256": "ae60319d662be67456808cfe6b8172dcefddc3bf0293128a84ac004e573598b2",
-  "per_file_sha256": {
-    "QueensPlacement4kPlus3.lean": "8466187e97860a074fe65ef313c6be0cc544cfb0a09a9a23393538467771f7cc",
-    "QueensPlacement4kPlus3/Basic.lean": "95ba4c546d506ca1d99182c955c6d85267f5b56a0dc68ae60713addcb1e9e5d5",
-    "QueensPlacement4kPlus3/Box.lean": "9b8138774d1189a51d6ba2575b749e44293ec8d5ae013b4e22b63e57e52fa74f",
-    "QueensPlacement4kPlus3/Coeff.lean": "aaa685b3cd954da3afffb9593ea98443d0a7e73a76e81a61492f768791758657",
-    "QueensPlacement4kPlus3/Covers.lean": "7dc3d7d58e930e1da751c3a186fc489fde3a606d381508eca5e9faf72882e439",
-    "QueensPlacement4kPlus3/Defs.lean": "26ecac9c0dcf1d2a5eae317eb324e761bd007cb682e64a617fe63de2a9d24165",
-    "QueensPlacement4kPlus3/Lagrange.lean": "17d9b23247bec73aef0fd3ebe3c61dbdc9b21aed91dfa443dfc8f4a704ff6d07",
-    "QueensPlacement4kPlus3/Nullstellensatz.lean": "0dc2c5915bf7dd062b8ae70fec9d2c4c7136eccc0e6a39ab1ff13a794aff1f17",
-    "QueensPlacement4kPlus3/Placement.lean": "bb923c0947ea35548960c17df36a6c9664c460e9c0798908e4a8b652aa948ca0",
-    "QueensPlacement4kPlus3/Sanity.lean": "a2aee61e4960fe0565f30b3bcb81f5dc8e426a104065fe100a72565d312ac3c4",
-    "QueensPlacement4kPlus3/Tables.lean": "168f6b25ef19b9209c2cff9ff0b7a3c91356a1aac911e6a98e8d1f4081a35975",
-    "QueensPlacement4kPlus3/Verify.lean": "35cef6f0b320aa898f23f27eb06c864fa8271cc27ced4eaecacb3f9a0829cbd6"
-  },
-  "inputs_sha256": {
-    "QueensPlacement4kPlus3/Verify.lean": "35cef6f0b320aa898f23f27eb06c864fa8271cc27ced4eaecacb3f9a0829cbd6",
-    "QueensPlacement4kPlus3.lean": "8466187e97860a074fe65ef313c6be0cc544cfb0a09a9a23393538467771f7cc",
-    "QueensPlacement4kPlus3/Basic.lean": "95ba4c546d506ca1d99182c955c6d85267f5b56a0dc68ae60713addcb1e9e5d5",
-    "QueensPlacement4kPlus3/Box.lean": "9b8138774d1189a51d6ba2575b749e44293ec8d5ae013b4e22b63e57e52fa74f",
-    "QueensPlacement4kPlus3/Coeff.lean": "aaa685b3cd954da3afffb9593ea98443d0a7e73a76e81a61492f768791758657",
-    "QueensPlacement4kPlus3/Covers.lean": "7dc3d7d58e930e1da751c3a186fc489fde3a606d381508eca5e9faf72882e439",
-    "QueensPlacement4kPlus3/Defs.lean": "26ecac9c0dcf1d2a5eae317eb324e761bd007cb682e64a617fe63de2a9d24165",
-    "QueensPlacement4kPlus3/Lagrange.lean": "17d9b23247bec73aef0fd3ebe3c61dbdc9b21aed91dfa443dfc8f4a704ff6d07",
-    "QueensPlacement4kPlus3/Nullstellensatz.lean": "0dc2c5915bf7dd062b8ae70fec9d2c4c7136eccc0e6a39ab1ff13a794aff1f17",
-    "QueensPlacement4kPlus3/Placement.lean": "bb923c0947ea35548960c17df36a6c9664c460e9c0798908e4a8b652aa948ca0",
-    "QueensPlacement4kPlus3/Sanity.lean": "a2aee61e4960fe0565f30b3bcb81f5dc8e426a104065fe100a72565d312ac3c4",
-    "QueensPlacement4kPlus3/Tables.lean": "168f6b25ef19b9209c2cff9ff0b7a3c91356a1aac911e6a98e8d1f4081a35975",
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "1912d573105025f1e1b6fd3ba4241492d082f39765271aa81ea7cabf48a49ae2"
-  },
-  "per_file_code_signatures": {
-    "QueensPlacement4kPlus3.lean": {
-      "code_sha256": "da6308fb72c2f0c0a0afd6e30e8de5785aaef1a3b74937037d1dd63e01e25c1e",
-      "code_lines": 3,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Basic.lean": {
-      "code_sha256": "3014000d4d751668ce9125a8cec0c2333bc274af7037161bbd9ab33a095f4696",
-      "code_lines": 44,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          35,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Box.lean": {
-      "code_sha256": "57f1dcb33c8421756d040a669f2420b70bf0febbf8f293059b67f77b2d7bfa18",
-      "code_lines": 788,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          31,
-          false,
-          "decl_doc"
-        ],
-        [
-          83,
-          false,
-          "decl_doc"
-        ],
-        [
-          153,
-          false,
-          "decl_doc"
-        ],
-        [
-          217,
-          false,
-          "mod_doc"
-        ],
-        [
-          276,
-          false,
-          "mod_doc"
-        ],
-        [
-          276,
-          false,
-          "decl_doc"
-        ],
-        [
-          277,
-          false,
-          "decl_doc"
-        ],
-        [
-          301,
-          false,
-          "decl_doc"
-        ],
-        [
-          302,
-          false,
-          "decl_doc"
-        ],
-        [
-          303,
-          false,
-          "decl_doc"
-        ],
-        [
-          304,
-          false,
-          "decl_doc"
-        ],
-        [
-          323,
-          false,
-          "mod_doc"
-        ],
-        [
-          323,
-          false,
-          "decl_doc"
-        ],
-        [
-          339,
-          false,
-          "decl_doc"
-        ],
-        [
-          414,
-          false,
-          "mod_doc"
-        ],
-        [
-          414,
-          false,
-          "decl_doc"
-        ],
-        [
-          422,
-          false,
-          "decl_doc"
-        ],
-        [
-          444,
-          false,
-          "decl_doc"
-        ],
-        [
-          480,
-          false,
-          "decl_doc"
-        ],
-        [
-          485,
-          false,
-          "decl_doc"
-        ],
-        [
-          556,
-          false,
-          "mod_doc"
-        ],
-        [
-          630,
-          false,
-          "decl_doc"
-        ],
-        [
-          708,
-          false,
-          "decl_doc"
-        ],
-        [
-          736,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Coeff.lean": {
-      "code_sha256": "2193431fe364be662f6cc802adcfd95fc7076879ad807b35affb292ceff4dee3",
-      "code_lines": 210,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          14,
-          false,
-          "mod_doc"
-        ],
-        [
-          38,
-          false,
-          "mod_doc"
-        ],
-        [
-          146,
-          false,
-          "mod_doc"
-        ],
-        [
-          160,
-          false,
-          "decl_doc"
-        ],
-        [
-          194,
-          false,
-          "mod_doc"
-        ],
-        [
-          201,
-          false,
-          "decl_doc"
-        ],
-        [
-          204,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Covers.lean": {
-      "code_sha256": "0a5d37592410708b625f99c831decd2aa6748c764f41cbf6ba639c3bae4fa618",
-      "code_lines": 401,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          59,
-          false,
-          "mod_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          91,
-          false,
-          "decl_doc"
-        ],
-        [
-          114,
-          false,
-          "mod_doc"
-        ],
-        [
-          114,
-          false,
-          "decl_doc"
-        ],
-        [
-          142,
-          false,
-          "mod_doc"
-        ],
-        [
-          144,
-          false,
-          "decl_doc"
-        ],
-        [
-          173,
-          false,
-          "decl_doc"
-        ],
-        [
-          190,
-          false,
-          "mod_doc"
-        ],
-        [
-          255,
-          false,
-          "decl_doc"
-        ],
-        [
-          311,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Defs.lean": {
-      "code_sha256": "d732fb16e068f4d9182a393600bf0aec26e4584630bdee7d842446b27ba8e1fb",
-      "code_lines": 63,
-      "doc_slots": [
-        [
-          1,
-          false,
-          "mod_doc"
-        ],
-        [
-          3,
-          false,
-          "decl_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          10,
-          false,
-          "decl_doc"
-        ],
-        [
-          15,
-          false,
-          "decl_doc"
-        ],
-        [
-          18,
-          false,
-          "decl_doc"
-        ],
-        [
-          20,
-          false,
-          "decl_doc"
-        ],
-        [
-          23,
-          false,
-          "decl_doc"
-        ],
-        [
-          25,
-          false,
-          "decl_doc"
-        ],
-        [
-          28,
-          false,
-          "decl_doc"
-        ],
-        [
-          29,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          32,
-          false,
-          "decl_doc"
-        ],
-        [
-          34,
-          false,
-          "decl_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          38,
-          false,
-          "decl_doc"
-        ],
-        [
-          40,
-          false,
-          "decl_doc"
-        ],
-        [
-          42,
-          false,
-          "decl_doc"
-        ],
-        [
-          44,
-          false,
-          "decl_doc"
-        ],
-        [
-          48,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "decl_doc"
-        ],
-        [
-          56,
-          false,
-          "decl_doc"
-        ],
-        [
-          59,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Lagrange.lean": {
-      "code_sha256": "4adf8ea018e69442bed0348cd3fc4af5d34192dfc9cf282100521d54be27fe60",
-      "code_lines": 222,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "decl_doc"
-        ],
-        [
-          43,
-          false,
-          "decl_doc"
-        ],
-        [
-          60,
-          false,
-          "decl_doc"
-        ],
-        [
-          74,
-          false,
-          "decl_doc"
-        ],
-        [
-          78,
-          false,
-          "mod_doc"
-        ],
-        [
-          78,
-          false,
-          "decl_doc"
-        ],
-        [
-          105,
-          false,
-          "decl_doc"
-        ],
-        [
-          106,
-          false,
-          "decl_doc"
-        ],
-        [
-          133,
-          false,
-          "decl_doc"
-        ],
-        [
-          151,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Nullstellensatz.lean": {
-      "code_sha256": "09cfa761465cb1209ede260d073fe540849b016d68b53689f975de289c537c23",
-      "code_lines": 263,
-      "doc_slots": [
-        [
-          3,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "mod_doc"
-        ],
-        [
-          5,
-          false,
-          "decl_doc"
-        ],
-        [
-          30,
-          false,
-          "decl_doc"
-        ],
-        [
-          71,
-          false,
-          "decl_doc"
-        ],
-        [
-          84,
-          false,
-          "decl_doc"
-        ],
-        [
-          96,
-          false,
-          "mod_doc"
-        ],
-        [
-          96,
-          false,
-          "decl_doc"
-        ],
-        [
-          101,
-          false,
-          "decl_doc"
-        ],
-        [
-          108,
-          false,
-          "decl_doc"
-        ],
-        [
-          111,
-          false,
-          "decl_doc"
-        ],
-        [
-          112,
-          false,
-          "decl_doc"
-        ],
-        [
-          115,
-          false,
-          "decl_doc"
-        ],
-        [
-          137,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ],
-        [
-          209,
-          false,
-          "decl_doc"
-        ],
-        [
-          250,
-          false,
-          "mod_doc"
-        ],
-        [
-          250,
-          false,
-          "decl_doc"
-        ],
-        [
-          254,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Placement.lean": {
-      "code_sha256": "20c2e74f643967e2856eecb5961c0948cc91872846aa6e7bea0fe6c761d660cf",
-      "code_lines": 706,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          8,
-          false,
-          "decl_doc"
-        ],
-        [
-          24,
-          false,
-          "decl_doc"
-        ],
-        [
-          39,
-          false,
-          "mod_doc"
-        ],
-        [
-          39,
-          false,
-          "decl_doc"
-        ],
-        [
-          54,
-          false,
-          "decl_doc"
-        ],
-        [
-          61,
-          false,
-          "decl_doc"
-        ],
-        [
-          73,
-          false,
-          "decl_doc"
-        ],
-        [
-          92,
-          false,
-          "mod_doc"
-        ],
-        [
-          92,
-          false,
-          "decl_doc"
-        ],
-        [
-          94,
-          false,
-          "decl_doc"
-        ],
-        [
-          123,
-          false,
-          "decl_doc"
-        ],
-        [
-          158,
-          false,
-          "decl_doc"
-        ],
-        [
-          181,
-          false,
-          "mod_doc"
-        ],
-        [
-          218,
-          false,
-          "decl_doc"
-        ],
-        [
-          300,
-          false,
-          "decl_doc"
-        ],
-        [
-          316,
-          false,
-          "decl_doc"
-        ],
-        [
-          356,
-          false,
-          "decl_doc"
-        ],
-        [
-          366,
-          false,
-          "decl_doc"
-        ],
-        [
-          429,
-          false,
-          "decl_doc"
-        ],
-        [
-          435,
-          false,
-          "decl_doc"
-        ],
-        [
-          463,
-          false,
-          "decl_doc"
-        ],
-        [
-          520,
-          false,
-          "decl_doc"
-        ],
-        [
-          547,
-          false,
-          "mod_doc"
-        ],
-        [
-          551,
-          false,
-          "decl_doc"
-        ],
-        [
-          604,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Sanity.lean": {
-      "code_sha256": "112bb5374cfaafe6be70f5498e250a7c8a17fc25bcaf74f7f5002bd9cf3f84f3",
-      "code_lines": 135,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          26,
-          false,
-          "mod_doc"
-        ],
-        [
-          77,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Tables.lean": {
-      "code_sha256": "7434be1d8162757ffb8b5d22667f0665ffee0233bb59e21237bbf0c22adbffd2",
-      "code_lines": 232,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ],
-        [
-          4,
-          false,
-          "mod_doc"
-        ],
-        [
-          36,
-          false,
-          "decl_doc"
-        ],
-        [
-          49,
-          false,
-          "decl_doc"
-        ],
-        [
-          53,
-          false,
-          "mod_doc"
-        ],
-        [
-          90,
-          false,
-          "decl_doc"
-        ],
-        [
-          97,
-          false,
-          "decl_doc"
-        ],
-        [
-          104,
-          false,
-          "decl_doc"
-        ],
-        [
-          132,
-          false,
-          "mod_doc"
-        ],
-        [
-          132,
-          false,
-          "decl_doc"
-        ],
-        [
-          156,
-          false,
-          "decl_doc"
-        ],
-        [
-          170,
-          false,
-          "decl_doc"
-        ],
-        [
-          184,
-          false,
-          "decl_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    },
-    "QueensPlacement4kPlus3/Verify.lean": {
-      "code_sha256": "97d8680a16692ab9b748af89407ceacc4120ee3e3b732961b631081abb401af8",
-      "code_lines": 324,
-      "doc_slots": [
-        [
-          2,
-          false,
-          "mod_doc"
-        ]
-      ],
-      "has_guard_msgs": false,
-      "unclosed_comment": false,
-      "unclosed_string": false
-    }
-  },
-  "config_sha256": {
-    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "lake-manifest.json": "1912d573105025f1e1b6fd3ba4241492d082f39765271aa81ea7cabf48a49ae2",
-    "lakefile.toml": "b28ad435ccf942f53d42d611359012903e62e440bcd5fa6b29376076d01a427d"
-  },
-  "allow_native_decide": false,
-  "audit": {
-    "ok": true
-  },
-  "sanity": {
-    "ok": true,
-    "file": "Sanity.lean",
-    "spec_file": "Challenge.lean",
-    "theorems": [
-      "QueensPlacement4kPlus3.corners_good",
-      "QueensPlacement4kPlus3.key_diag_pos",
-      "QueensPlacement4kPlus3.key_anti_neg",
-      "QueensPlacement4kPlus3.onBoard_pos",
-      "QueensPlacement4kPlus3.onBoard_neg",
-      "QueensPlacement4kPlus3.lineCount_pos",
-      "QueensPlacement4kPlus3.lineCount_neg",
-      "QueensPlacement4kPlus3.isGood_neg",
-      "QueensPlacement4kPlus3.isLonely_pos",
-      "QueensPlacement4kPlus3.isLonely_neg",
-      "QueensPlacement4kPlus3.intRange_pos",
-      "QueensPlacement4kPlus3.intRange_neg",
-      "QueensPlacement4kPlus3.boardRange_pos",
-      "QueensPlacement4kPlus3.boardRange_neg",
-      "QueensPlacement4kPlus3.interceptRange_pos",
-      "QueensPlacement4kPlus3.interceptRange_neg",
-      "QueensPlacement4kPlus3.definedLines_pos",
-      "QueensPlacement4kPlus3.definedLines_neg",
-      "QueensPlacement4kPlus3.singleLines_pos",
-      "QueensPlacement4kPlus3.singleLines_neg",
-      "QueensPlacement4kPlus3.definedSum_pos",
-      "QueensPlacement4kPlus3.definedSum_neg",
-      "QueensPlacement4kPlus3.freeCols_pos",
-      "QueensPlacement4kPlus3.freeCols_neg",
-      "QueensPlacement4kPlus3.freeRows_pos",
-      "QueensPlacement4kPlus3.freeRows_neg",
-      "QueensPlacement4kPlus3.gridPoints_pos",
-      "QueensPlacement4kPlus3.gridPoints_neg",
-      "QueensPlacement4kPlus3.boxBoundary_pos",
-      "QueensPlacement4kPlus3.boxBoundary_neg",
-      "QueensPlacement4kPlus3.binom_pos'",
-      "QueensPlacement4kPlus3.binom_neg",
-      "QueensPlacement4kPlus3.mulForm_pos",
-      "QueensPlacement4kPlus3.mulForm_neg",
-      "QueensPlacement4kPlus3.oneTable_pos",
-      "QueensPlacement4kPlus3.oneTable_neg",
-      "QueensPlacement4kPlus3.powForm_pos",
-      "QueensPlacement4kPlus3.powForm_neg",
-      "QueensPlacement4kPlus3.slopeCoeff_pos",
-      "QueensPlacement4kPlus3.slopeCoeff_neg",
-      "QueensPlacement4kPlus3.slot_pos",
-      "QueensPlacement4kPlus3.slot_neg",
-      "QueensPlacement4kPlus3.slopeCoeff_closed_forms_nonvacuous",
-      "QueensPlacement4kPlus3.slopeCoeff_arrangement_ne_zero_nonvacuous",
-      "QueensPlacement4kPlus3.slopeCoeff_balanced_nonvacuous",
-      "QueensPlacement4kPlus3.diag_top_mid_nonvacuous",
-      "QueensPlacement4kPlus3.diag_top_odd_nonvacuous",
-      "QueensPlacement4kPlus3.alon_no_cover_nonvacuous",
-      "QueensPlacement4kPlus3.punctured_grid_no_cover_nonvacuous",
-      "QueensPlacement4kPlus3.odd_extension_no_cover_nonvacuous",
-      "QueensPlacement4kPlus3.cover_unica_nonvacuous",
-      "QueensPlacement4kPlus3.diagonal_cover_box_nonvacuous",
-      "QueensPlacement4kPlus3.diagonal_cover_centre_sums_nonvacuous",
-      "QueensPlacement4kPlus3.good_placement_dichotomy_nonvacuous",
-      "QueensPlacement4kPlus3.good_placement_classification_nonvacuous",
-      "QueensPlacement4kPlus3.uncovered_grid_nonvacuous",
-      "QueensPlacement4kPlus3.nica_relations_nonvacuous",
-      "QueensPlacement4kPlus3.dir_ctorIdx_col",
-      "QueensPlacement4kPlus3.dir_ctorIdx_row_ne_zero",
-      "QueensPlacement4kPlus3.size_4k2_centred_nonvacuous"
-    ],
-    "nonvacuous_witnesses": 16,
-    "positive_tests": 22,
-    "negative_tests": 22,
-    "errors": []
   }
 }

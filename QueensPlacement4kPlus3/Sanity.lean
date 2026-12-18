@@ -10,7 +10,7 @@ public import QueensPlacement4kPlus3.Basic
 /-!
 # Sanity checks
 
-Positive and negative tests of every definition of `Challenge.lean`, and a non-vacuity witness for
+Positive and negative tests of every definition of `Challenge.lean`, and a hypothesis-satisfiability witness for
 every theorem: an instance of all of its hypotheses. The placement theorems are witnessed by the
 four corner queens of the `3 × 3` board (`k = 0`), a good placement of `4 = 4k + 4` queens; the grid
 theorems by the `2 × 2` grid `{0, 1}²` covered by the diagonal `x - y = 0` and the antidiagonal
@@ -122,7 +122,7 @@ theorem slopeCoeff_neg : slopeCoeff 1 1 1 1 2 2 ≠ 1 := by decide
 theorem slot_pos : slot Dir.col Dir.row Dir.col = 2 := by decide
 theorem slot_neg : slot Dir.col Dir.row Dir.row ≠ 2 := by decide
 
-/-! ### Non-vacuity witnesses -/
+/-! ### Hypothesis-satisfiability witnesses -/
 
 theorem slopeCoeff_closed_forms_nonvacuous : ∃ _ : Nat, True := ⟨0, trivial⟩
 
