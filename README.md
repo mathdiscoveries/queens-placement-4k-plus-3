@@ -15,6 +15,8 @@ lake build
 
 `Challenge.lean` holds the intentional Palomar Comparator `sorry` placeholders for the 16 compared theorem statements, while `Solution.lean` and the audited library (`QueensPlacement4kPlus3/`) contain zero `sorry`, zero `native_decide`, and standard axioms only (`propext`, `Quot.sound`, `Classical.choice`). Palomar Comparator checks `Solution.lean` against `Challenge.lean` after submission.
 
+In `QueensPlacement4kPlus3/Sanity.lean`, the nonvacuity witnesses for the five placement theorems (`good_placement_dichotomy`, `good_placement_classification`, `uncovered_grid`, `nica_relations`, and `size_4k2_centred`) all use the four-corner good placement `corners_good` on the `3 x 3` board (`k = 0`, `|Q| = 4 = 4k + 4`); they establish satisfiability of the explicit `IsGood k Q` premise only (satisfying the large-placement alternative `4k + 3 < Q.length` in the first four theorems and bypassing `Q.length = 4k + 2` in `size_4k2_centred`) and do not supply an example in the advertised small-size cases `|Q| <= 4k + 3` or `|Q| = 4k + 2`.
+
 ## Prior Work and Antecedents
 
 - **S. Oh, J. R. Schmitt, and X. Wang**, *"Repeatedly applying the Combinatorial Nullstellensatz for Zero-sum Grids to Martin Gardner's minimum no-3-in-a-line problem"* (`https://doi.org/10.1016/j.ejc.2024.104095`, `https://arxiv.org/abs/2401.03119`, *Eur. J. Combin.* 125 (2025), 104095) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Proven bound `m_3(4k+1) >= 4k+2` (`k >= 1`), Table 1 values, and §4.2 obstruction sketch for `4k+3`.
