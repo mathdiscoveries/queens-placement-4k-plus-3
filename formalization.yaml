@@ -119,6 +119,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Full-text PDF read (§5.4). 2026 survey recording the queens no-3-in-a-line class n = 3 mod 4 open at n - 1."
+  - title: "Refinements of Combinatorial Nullstellensatz via polynomial supports"
+    authors:
+      - "Wei Cao"
+    id: "https://doi.org/10.1016/j.dam.2026.01.025"
+    type: paper
+    location: "Discrete Appl. Math. 385 (2026), 62-64"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background on the tool: replaces the nullity of Nica by the support of the polynomial to refine the Combinatorial Nullstellensatz. It cites Nica and the paper of Oh, Schmitt and Wang. Nothing here uses it. Not opened: the full text is not open access. Its abstract and zbMATH record announce refinements of the Combinatorial Nullstellensatz and nothing on queens placements or on boards of size 4k+3, so it is not taken to contain the results here. Whether the text mentions queens placements was not checked."
 
 related_formalizations: []
 
