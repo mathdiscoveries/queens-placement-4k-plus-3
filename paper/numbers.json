@@ -2925,8 +2925,8 @@
   "schema": "paper-numbers-v1",
   "tables": {
     "tbl_coeff_orbits": "$(2,1,1,0)$ & $-\\mathcal{E}(k)$ & -1 & 2 & -6 \\\\\n$(2,1,0,1)$ & $\\mathcal{E}(k)$ & 1 & -2 & 6 \\\\\n$(2,0,1,1)$ & $\\mathcal{F}(k)$ & -1 & 3 & -10 \\\\\n$(1,2,1,0)$ & $\\mathcal{E}(k)$ & 1 & -2 & 6 \\\\\n$(1,2,0,1)$ & $\\mathcal{E}(k)$ & 1 & -2 & 6 \\\\\n$(0,2,1,1)$ & $\\mathcal{G}(k)$ & 1 & -3 & 10 \\\\\n$(1,1,2,0)$ & $-2\\mathcal{E}(k)$ & -2 & 4 & -12 \\\\\n$(1,0,2,1)$ & $\\mathcal{F}(k)$ & -1 & 3 & -10 \\\\\n$(0,1,2,1)$ & $-\\mathcal{G}(k)$ & -1 & 3 & -10 \\\\\n$(1,1,0,2)$ & $2\\mathcal{E}(k)$ & 2 & -4 & 12 \\\\\n$(1,0,1,2)$ & $\\mathcal{F}(k)$ & -1 & 3 & -10 \\\\\n$(0,1,1,2)$ & $\\mathcal{G}(k)$ & 1 & -3 & 10 \\\\\n\\midrule\n$(1,1,1,1)$ & $0$ & 0 & 0 & 0 \\\\",
-    "tbl_residual_cases": "Unbalanced $\\exists d_0: a_{d_0} \\le 2k$ & $q \\le 4k{+}3$ & Alon $2k+(2,1,1,0)$ & Eliminated ($\\forall k \\ge 0$) & \\texttt{alon\\_\\allowbreak no\\_\\allowbreak cover} \\\\\nBalanced $H_1$ ($q'=1$ lonely) & $q = 4k{+}3$ & Punctured $(2k{+}2)^2$ grid & Eliminated ($\\forall k \\ge 0$) & \\texttt{punctured\\_\\allowbreak grid\\_\\allowbreak no\\_\\allowbreak cover} \\\\\nBalanced $H_{0p}$ ($q'=0$, all $2$-queen) & $q = 4k{+}2$ & Centred $[-b,b]^2$, $0 \\in G \\cap D$ & Open for $k \\ge 7$ ($n \\ge 31$) & \\texttt{size\\_\\allowbreak 4k2\\_\\allowbreak centred} \\\\\nBalanced $H_{0u}$ ($q'=0$, one $1$-queen/dir) & $q = 4k{+}3$ & Square box, Nica sums, $|U \\cap Q| \\le 1$ & Open for $k \\ge 7$ ($n \\ge 31$) & \\texttt{good\\_\\allowbreak placement\\_\\allowbreak classification}, \\texttt{uncovered\\_\\allowbreak grid}, \\texttt{nica\\_\\allowbreak relations}, \\texttt{diagonal\\_\\allowbreak cover\\_\\allowbreak box} \\\\",
-    "tbl_small_boards": "$k=0$ ($3 \\times 3$) & 512 sub.\\ / 9 pairs & 5 (1 centred) & 23 total (5 of size 4) & $m_3(3)=4$ (exhaustive) \\\\\n$k=1$ ($7 \\times 7$) & 1225 grid pairs & 70 (6 centred) & 57,540 tested; 0 hits & $m_3(7)=8$ (exhaustive;~\\cite{oh2025}) \\\\\n$k=2$ ($11 \\times 11$) & Upstream SAT logs ($n{=}11$) & Nica + box rigid & 2 UNSAT flags ($H_{0p}, H_1$) & $m_3(11)=12$ (\\cite{oh2025,oeisA219760}) \\\\"
+    "tbl_residual_cases": "Unbalanced $\\exists d_0: a_{d_0} \\le 2k$ & $q \\le 4k{+}3$ & Alon $2k+(2,1,1,0)$ & Eliminated ($\\forall k \\ge 0$) & \\texttt{alon\\_\\allowbreak no\\_\\allowbreak cover} \\\\\nBalanced $H_1$ ($q'=1$ lonely) & $q = 4k{+}3$ & Punctured $(2k{+}2)^2$ grid & Eliminated ($\\forall k \\ge 0$) & \\texttt{punctured\\_\\allowbreak grid\\_\\allowbreak no\\_\\allowbreak cover} \\\\\nBalanced $H_{0p}$ ($q'=0$, all $2$-queen) & $q = 4k{+}2$ & Centred $[-b,b]^2$, $0 \\in G \\cap D$ & Open for general $k$ & \\texttt{size\\_\\allowbreak 4k2\\_\\allowbreak centred} \\\\\nBalanced $H_{0u}$ ($q'=0$, one $1$-queen/dir) & $q = 4k{+}3$ & Square box, Nica sums, $|U \\cap Q| \\le 1$ & Open for general $k$ & \\texttt{good\\_\\allowbreak placement\\_\\allowbreak classification}, \\texttt{uncovered\\_\\allowbreak grid}, \\texttt{nica\\_\\allowbreak relations}, \\texttt{diagonal\\_\\allowbreak cover\\_\\allowbreak box} \\\\",
+    "tbl_small_boards": "$k=0$ ($3 \\times 3$) & 512 sub.\\ / 9 pairs & 5 (1 centred) & 23 total (5 of size 4) & $m_3(3)=4$ (exhaustive) \\\\\n$k=1$ ($7 \\times 7$) & 1225 grid pairs & 70 (6 centred) & 57,540 tests; 0 hits & $m_3(7)=8$ (exhaustive;~\\cite{oh2025}) \\\\\n$k=2$ ($11 \\times 11$) & Upstream SAT logs ($n{=}11$) & Nica + box rigid & 2 UNSAT flags ($H_{0p}, H_1$ by run notes) & $m_3(11)=12$ (\\cite{cooper2014,oeisA219760}) \\\\"
   },
   "values": {
     "arrangements_count": {
@@ -3040,7 +3040,7 @@
     "k1_candidates_tested": {
       "auxiliary": false,
       "key": "k1_candidates_tested",
-      "note": "Structural H_0p / H_0u queen sets tested across all 70 covers on B_7",
+      "note": "Tests of structural H_0p / H_0u queen sets across all 70 covers on B_7, repeats included",
       "ratio": null,
       "raw": "57540",
       "tex": "57{,}540",
@@ -3058,7 +3058,7 @@
     "k1_diag_covers": {
       "auxiliary": false,
       "key": "k1_diag_covers",
-      "note": "Total 4x4 diagonal covers inside B_7",
+      "note": "Total 4x4 diagonal covers inside B_7, overlaps allowed",
       "ratio": null,
       "raw": "70",
       "tex": "70",
@@ -3141,9 +3141,9 @@
       "key": "lean_impl_modules",
       "note": "Lean implementation modules in verified closure",
       "ratio": null,
-      "raw": "10",
-      "tex": "10",
-      "word": "ten"
+      "raw": "9",
+      "tex": "9",
+      "word": "nine"
     },
     "lean_main_count": {
       "auxiliary": false,

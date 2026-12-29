@@ -1,4 +1,4 @@
-"""Generate Figure 2: Alon closed-form orbits vs balanced zero & punctured-grid Lagrange mechanism."""
+"""Generate Figure 1: Alon closed-form orbits vs balanced zero & punctured-grid Lagrange mechanism."""
 
 from math import comb
 from pathlib import Path

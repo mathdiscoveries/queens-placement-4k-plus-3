@@ -6,65 +6,6 @@ from matplotlib.patches import FancyBboxPatch
 import numpy as np
 
 
-def draw_panel_a(ax) -> None:
-    ax.set_xlim(0, 10)
-    ax.set_ylim(0, 10)
-    ax.axis("off")
-    ax.set_title("(a) Exact all-$k$ case reduction on $B_{4k+3}$", fontsize=10.5, fontweight="bold", color="#1B365D", pad=8)
-
-    def box(x, y, w, h, text, fc, ec, tc="#111111", fw="normal", fs=8.3):
-        p = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.18,rounding_size=0.25",
-                           facecolor=fc, edgecolor=ec, linewidth=1.3)
-        ax.add_patch(p)
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center",
-                fontsize=fs, fontweight=fw, color=tc, linespacing=1.22)
-
-    # Root
-    box(1.1, 7.9, 7.8, 1.45,
-        "Good placement $Q$ on $[-(2k{+}1),\\,2k{+}1]^2$\nwith $|Q| \\le 4k+3$ and $q'$ lonely queens",
-        "#EDF2F8", "#1B365D", tc="#1B365D", fw="bold", fs=8.6)
-
-    # Arrows from root
-    ax.annotate("", xy=(2.1, 6.9), xytext=(3.6, 7.85),
-                arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.2))
-    ax.annotate("", xy=(5.0, 6.9), xytext=(5.0, 7.85),
-                arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.2))
-    ax.annotate("", xy=(7.9, 6.9), xytext=(6.4, 7.85),
-                arrowprops=dict(arrowstyle="-|>", color="#1B365D", lw=1.4))
-
-    # Left: unbalanced
-    box(0.2, 4.35, 3.3, 2.35,
-        "Unbalanced slopes\n$\\min_d a_d \\le 2k$\n\\emph{Alon $(2,1,1,0)$ step}\n$\\mathbf{Eliminated\\;(\\forall k \\ge 0)}$",
-        "#FDECEC", "#B22222", tc="#7F1D1D", fs=8.0)
-
-    # Middle: H1 lonely queen
-    box(3.8, 4.35, 2.55, 2.35,
-        "Balanced $H_1$\n$a_d = 2k{+}1,\\; q' = 1$\n\\emph{Punctured $(2k{+}2)^2$}\n$\\mathbf{Eliminated\\;(\\forall k \\ge 0)}$",
-        "#FDECEC", "#B22222", tc="#7F1D1D", fs=8.0)
-
-    # Right: Residual q'=0
-    box(6.65, 4.35, 3.15, 2.35,
-        "Sole residual $q' = 0$\nAll $4$ slopes balanced:\n$a_d = 2k+1$",
-        "#E8F4F2", "#0F766E", tc="#0F4C46", fw="bold", fs=8.1)
-
-    ax.annotate("", xy=(6.4, 2.75), xytext=(7.6, 4.3),
-                arrowprops=dict(arrowstyle="-|>", color="#0F766E", lw=1.2))
-    ax.annotate("", xy=(8.65, 2.75), xytext=(8.4, 4.3),
-                arrowprops=dict(arrowstyle="-|>", color="#0F766E", lw=1.2))
-
-    # Subboxes H_0p, H_0u
-    box(4.75, 0.45, 2.65, 2.15,
-        "$H_{0p}: |Q| = 4k+2$\nCentred $[-b, b]^2$\n$0 \\in G \\cap D$ (open)",
-        "#F3F7FA", "#1B365D", tc="#1B365D", fs=7.9)
-    box(7.65, 0.45, 2.25, 2.15,
-        "$H_{0u}: |Q| = 4k+3$\nSquare box, Nica,\n$|U \\cap Q| \\le 1$ (open)",
-        "#F3F7FA", "#1B365D", tc="#1B365D", fs=7.9)
-
-    ax.text(2.3, 1.35, "Note: $H_{0p}, H_{0u}$ proved\nempty for $k=0,1$;\n$H_{0u}$ open for $k \\ge 2$.",
-            ha="center", va="center", fontsize=7.6, color="#475569",
-            bbox=dict(boxstyle="round,pad=0.3", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.8))
-
-
 def draw_panel_b(ax) -> None:
     ax.set_xlim(-3.7, 3.7)
     ax.set_ylim(-3.7, 3.7)
@@ -119,7 +60,7 @@ def draw_panel_b(ax) -> None:
     ax.tick_params(labelsize=8, length=2)
     ax.set_xlabel("Column $x$", fontsize=8.5, labelpad=2)
     ax.set_ylabel("Row $y$", fontsize=8.5, labelpad=2)
-    ax.legend(loc="center", fontsize=6.9, framealpha=0.94, edgecolor="#CBD5E1",
+    ax.legend(loc="upper center", bbox_to_anchor=(0.46, -0.16), fontsize=6.9, framealpha=0.94, edgecolor="#CBD5E1",
               ncol=2, handlelength=1.4, columnspacing=0.8)
 
 
@@ -155,10 +96,10 @@ def draw_panel_c(ax) -> None:
     ax.annotate("$n{=}3$\nexh.", xy=(3, 1.09), xytext=(4.3, 1.85),
                 fontsize=7.2, ha="center", color="#7F1D1D",
                 arrowprops=dict(arrowstyle="-|>", color="#7F1D1D", lw=0.9))
-    ax.annotate("$n{=}7$\nSAT", xy=(7, 1.09), xytext=(7.2, 1.85),
+    ax.annotate("$n{=}7$\nexh.", xy=(7, 1.09), xytext=(7.2, 1.85),
                 fontsize=7.2, ha="center", color="#7F1D1D",
                 arrowprops=dict(arrowstyle="-|>", color="#7F1D1D", lw=0.9))
-    ax.annotate("$n{=}11$\nSAT", xy=(11, 0.90), xytext=(11.0, 0.35),
+    ax.annotate("$n{=}11$\nCPSW search", xy=(11, 0.90), xytext=(11.0, 0.22),
                 fontsize=7.2, ha="center", color="#7F1D1D",
                 arrowprops=dict(arrowstyle="-|>", color="#7F1D1D", lw=0.9))
 
@@ -183,9 +124,9 @@ def main() -> None:
         "mathtext.fontset": "stix",
     })
 
-    fig, axes = plt.subplots(1, 3, figsize=(11.4, 3.15), gridspec_kw={"width_ratios": [1.22, 0.90, 1.12]})
+    fig, axes = plt.subplots(1, 3, figsize=(11.4, 3.08), gridspec_kw={"width_ratios": [1.22, 0.90, 1.12]})
     ax = axes[0]
-    ax.set_xlim(0, 10)
+    ax.set_xlim(-0.12, 10.12)
     ax.set_ylim(0, 10)
     ax.axis("off")
     ax.set_title("(a) All-$k$ case reduction on $B_{4k+3}$", fontsize=10.2, fontweight="bold", color="#1B365D", pad=8)
@@ -212,18 +153,18 @@ def main() -> None:
         "#FDECEC", "#B22222", tc="#7F1D1D", fs=7.1)
     box(6.72, 4.35, 3.18, 2.35,
         "Sole residual $q' = 0$\nAll 4 slopes balanced\n$a_d = 2k+1$",
-        "#E8F4F2", "#0F766E", tc="#0F4C46", fw="bold", fs=7.4)
+        "#E8F4F2", "#0F766E", tc="#0F4C46", fw="bold", fs=6.9)
 
     ax.annotate("", xy=(5.80, 2.65), xytext=(7.6, 4.25), arrowprops=dict(arrowstyle="-|>", color="#0F766E", lw=1.2))
     ax.annotate("", xy=(8.65, 2.65), xytext=(8.5, 4.25), arrowprops=dict(arrowstyle="-|>", color="#0F766E", lw=1.2))
 
     box(4.45, 0.35, 2.55, 2.15,
-        "$H_{0p}: |Q| = 4k+2$\nCentred $[-b, b]^2$\n$0 \\in G \\cap D$ ($n \\geq 31$)",
+        "$H_{0p}: |Q| = 4k+2$\nCentred $[-b, b]^2$\n$0 \\in G \\cap D$",
         "#F3F7FA", "#1B365D", tc="#1B365D", fs=7.1)
     box(7.32, 0.35, 2.58, 2.15,
-        "$H_{0u}: |Q| = 4k+3$\nSquare $U$, Nica sums\n$|U \\cap Q| \\leq 1$ ($n \\geq 31$)",
-        "#F3F7FA", "#1B365D", tc="#1B365D", fs=7.1)
-    ax.text(2.10, 1.35, "Exact $m_3 = n+1$ ($n \\leq 27$)\nsettles both cases ($k \\leq 6$);\nopen for general $k$ ($n \\geq 31$).",
+        "$H_{0u}: |Q| = 4k+3$\nSquare $U$, Nica sums\n$|U \\cap Q| \\leq 1$",
+        "#F3F7FA", "#1B365D", tc="#1B365D", fs=6.7)
+    ax.text(2.10, 1.35, "Exact $m_3 = n+1$ ($n \\leq 27$)\nsettles both cases ($k \\leq 6$);\nopen for general $k$.",
             ha="center", va="center", fontsize=6.9, color="#475569",
             bbox=dict(boxstyle="round,pad=0.32", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.8))
 

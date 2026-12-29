@@ -129,7 +129,9 @@ def main() -> None:
     impl_hashes = rcpt.get("per_file_sha256", {})
     impl_modules = [
         k for k in impl_hashes
-        if k.startswith("QueensPlacement4kPlus3/") and k != "QueensPlacement4kPlus3/Sanity.lean"
+        if k.startswith("QueensPlacement4kPlus3/")
+        # Sanity.lean holds tests and witnesses, Verify.lean only prints axioms
+        and k not in ("QueensPlacement4kPlus3/Sanity.lean", "QueensPlacement4kPlus3/Verify.lean")
     ]
 
     em.check("lean_compared_eq_16", len(compared) == 16)
@@ -138,7 +140,7 @@ def main() -> None:
     em.check("lean_standard_axioms_only", found_axioms == expected_axioms, ", ".join(sorted(found_axioms)))
     em.check("lean_receipt_pass", rcpt.get("status") == "PASS" and int(rcpt.get("declarations_verified", -1)) >= len(ax_map) and len(ax_map) >= len(compared))
     em.check("lean_zero_native_decide", (not rcpt.get("allow_native_decide", True)) and "Lean.ofReduceBool" not in found_axioms and "Lean.trustCompiler" not in found_axioms)
-    em.check("lean_impl_module_count", len(impl_modules) == 10)
+    em.check("lean_impl_module_count", len(impl_modules) == 9)
 
     em.emit("lean_compared", len(compared), note="Palomar-compared theorems proved in Lean 4")
     em.emit("lean_main_count", len(main_theorems), note="Main compared theorems")
@@ -340,8 +342,7 @@ def main() -> None:
                 if len(req_d) <= 3:
                     em.check("b7_cover_uses_all_3_anti", len(req_d) == 3)
                     b7_covers.append((u_c, u_r, g_set, tuple(req_d)))
-            # Also check punctured-grid obstruction exhaustively on square/non-square symmetric examples?
-            # Check on first 200 pairs that leaving out ANY 1 point with 3+3 lines never skips only 1 point
+            # The punctured grid (Theorem 5) is not tested here.
     # Verify ALL box/Nica/centre theorems on every single one of the 70 B_7 covers
     b7_centred = 0
     for u_c, u_r, g_set, d_set in b7_covers:
@@ -413,9 +414,9 @@ def main() -> None:
     em.emit("k0_diag_covers", len(b3_covers), note="2x2 diagonal covers inside B_3")
     em.emit("k0_diag_centred", len(b3_centred_covers), note="Centred 2x2 diagonal covers inside B_3")
     em.emit("k1_grid_pairs", comb(len(b7_vals), 4) ** 2, note="Total 4x4 (Uc, Ur) pairs tested on B_7")
-    em.emit("k1_diag_covers", len(b7_covers), note="Total 4x4 diagonal covers inside B_7")
+    em.emit("k1_diag_covers", len(b7_covers), note="Total 4x4 diagonal covers inside B_7, overlaps allowed")
     em.emit("k1_centred_covers", b7_centred, note="Zero-sum centred 4x4 diagonal covers inside B_7")
-    em.emit("k1_candidates_tested", b7_candidates, note="Structural H_0p / H_0u queen sets tested across all 70 covers on B_7")
+    em.emit("k1_candidates_tested", b7_candidates, note="Tests of structural H_0p / H_0u queen sets across all 70 covers on B_7, repeats included")
     em.emit("k1_good_hits", b7_good_found, note="Residual good placements of size <= 7 found on B_7")
 
     # ------------------------------------------------------------------
@@ -425,14 +426,21 @@ def main() -> None:
     drat11 = (in_dir / "drat_n11.txt").read_text(encoding="utf-8")
     n7_unsat = drat7.count("s UNSATISFIABLE")
     n11_unsat = drat11.count("s UNSATISFIABLE")
+    # The logs name no case; the names are read from the run notes.
+    run_notes = " ".join((in_dir / "sat_cases.txt").read_text(encoding="utf-8").split())
+    case_tex = {"h0p": "H_{0p}", "h1": "H_1", "h0u": "H_{0u}"}
+    cases = {n: re.search(rf"n = {n}: ((?:h\w+,? )+)UNSAT", run_notes)[1].replace(",", "").split() for n in (7, 11)}
+    if (len(cases[7]), len(cases[11])) != (n7_unsat, n11_unsat):
+        raise ValueError(f"run notes name {cases}, logs hold {n7_unsat} and {n11_unsat} UNSAT flags")
+    n11_cases = ", ".join(case_tex[c] for c in cases[11])
     em.emit("drat_n7_unsat", n7_unsat, note="Logged upstream UNSAT summary flag count at n=7 (unarchived solver runs)")
     em.emit("drat_n11_unsat", n11_unsat, note="Logged upstream UNSAT summary flag count at n=11 (unarchived solver runs)")
 
     # Emit structural small-board summary table (purely from compute.py!)
     small_rows = "\n".join([
         rf"$k=0$ ($3 \times 3$) & {1 << len(b3)} sub.\ / 9 pairs & {len(b3_covers)} ({len(b3_centred_covers)} centred) & {b3_total} total ({b3_size4} of size 4) & $m_3(3)=4$ (exhaustive) \\",
-        rf"$k=1$ ($7 \times 7$) & {comb(len(b7_vals), 4)**2} grid pairs & {len(b7_covers)} ({b7_centred} centred) & {b7_candidates:,} tested; 0 hits & $m_3(7)=8$ (exhaustive;~\cite{{oh2025}}) \\",
-        rf"$k=2$ ($11 \times 11$) & Upstream SAT logs ($n{{=}}11$) & Nica + box rigid & {n11_unsat} UNSAT flags ($H_{{0p}}, H_1$) & $m_3(11)=12$ (\cite{{oh2025,oeisA219760}}) \\",
+        rf"$k=1$ ($7 \times 7$) & {comb(len(b7_vals), 4)**2} grid pairs & {len(b7_covers)} ({b7_centred} centred) & {b7_candidates:,} tests; 0 hits & $m_3(7)=8$ (exhaustive;~\cite{{oh2025}}) \\",
+        rf"$k=2$ ($11 \times 11$) & Upstream SAT logs ($n{{=}}11$) & Nica + box rigid & {n11_unsat} UNSAT flags (${n11_cases}$ by run notes) & $m_3(11)=12$ (\cite{{cooper2014,oeisA219760}}) \\",
     ])
     em.emit_table("tbl_small_boards", small_rows)
 
@@ -440,8 +448,8 @@ def main() -> None:
     res_rows = "\n".join([
         r"Unbalanced $\exists d_0: a_{d_0} \le 2k$ & $q \le 4k{+}3$ & Alon $2k+(2,1,1,0)$ & Eliminated ($\forall k \ge 0$) & \texttt{alon\_\allowbreak no\_\allowbreak cover} \\",
         r"Balanced $H_1$ ($q'=1$ lonely) & $q = 4k{+}3$ & Punctured $(2k{+}2)^2$ grid & Eliminated ($\forall k \ge 0$) & \texttt{punctured\_\allowbreak grid\_\allowbreak no\_\allowbreak cover} \\",
-        r"Balanced $H_{0p}$ ($q'=0$, all $2$-queen) & $q = 4k{+}2$ & Centred $[-b,b]^2$, $0 \in G \cap D$ & Open for $k \ge 7$ ($n \ge 31$) & \texttt{size\_\allowbreak 4k2\_\allowbreak centred} \\",
-        r"Balanced $H_{0u}$ ($q'=0$, one $1$-queen/dir) & $q = 4k{+}3$ & Square box, Nica sums, $|U \cap Q| \le 1$ & Open for $k \ge 7$ ($n \ge 31$) & \texttt{good\_\allowbreak placement\_\allowbreak classification}, \texttt{uncovered\_\allowbreak grid}, \texttt{nica\_\allowbreak relations}, \texttt{diagonal\_\allowbreak cover\_\allowbreak box} \\",
+        r"Balanced $H_{0p}$ ($q'=0$, all $2$-queen) & $q = 4k{+}2$ & Centred $[-b,b]^2$, $0 \in G \cap D$ & Open for general $k$ & \texttt{size\_\allowbreak 4k2\_\allowbreak centred} \\",
+        r"Balanced $H_{0u}$ ($q'=0$, one $1$-queen/dir) & $q = 4k{+}3$ & Square box, Nica sums, $|U \cap Q| \le 1$ & Open for general $k$ & \texttt{good\_\allowbreak placement\_\allowbreak classification}, \texttt{uncovered\_\allowbreak grid}, \texttt{nica\_\allowbreak relations}, \texttt{diagonal\_\allowbreak cover\_\allowbreak box} \\",
     ])
     em.emit_table("tbl_residual_cases", res_rows)
 
@@ -452,13 +460,12 @@ def main() -> None:
     # M1: Balanced (2k+1)^4 coefficient vanishes (cannot apply Alon directly)
     em.check("mut1_balanced_deg_zero", slope_coeff(1, 1, 1, 1, 2, 2) == 0 and slope_coeff(3, 3, 3, 3, 6, 6) == 0)
     mut_pass += 1
-    # M2: Punctured (2k+2)^2 grid CAN be covered by 2k+2 diagonals + 2k+1 antidiagonals (1 extra line breaks contradiction)
-    u0 = [-1, 1]
-    extra_g = [-2, 0] # 2 diagonals cover (-1,1) [g=-2], (-1,-1),(1,1) [g=0], and 1 anti d=0 covers (1,-1) -> whole 2x2 covered!
-    em.check("mut2_extra_line_breaks_punctured", all((x - y in extra_g or x + y in [0]) for x in u0 for y in u0))
+    # M2 (k=0 only): with one diagonal more than Theorem 5 allows (2k+2 diagonals, 2k+1 antidiagonals), the
+    # lines cover every point of {0, 1} x {0, 2} except (1, 2), so the theorem's conclusion fails
+    uncovered = [(x, y) for x in [0, 1] for y in [0, 2] if x - y not in [0, -2] and x + y not in [1]]
+    em.check("mut2_extra_line_breaks_punctured", uncovered == [(1, 2)])
     mut_pass += 1
-    # M3: Odd-shifted 3x1 vs 4x2 grid: diagonal count 2k+1 covers odd-shifted? Wait: (2k+3)x(2k+1) fails, whereas removing 1 col -> (2k+2)x(2k+1) CAN be covered!
-    # At k=0: 3x1 (odd extension: 2k+3=3, 2k+1=1) CANNOT be covered by 1 diag + 1 anti, while 2x1 CAN!
+    # M3 (k=0 only): the 3x1 grid (odd extension) cannot be covered by 1 diag + 1 anti, the 2x1 grid can
     s3 = [-1, 0, 1]
     s1 = [0]
     em.check(
@@ -473,7 +480,7 @@ def main() -> None:
         all(any(x - y not in [g] and x + y not in [d] for x in [-1, 1] for y in [0, 1]) for g in range(-3, 4) for d in range(-3, 4)),
     )
     mut_pass += 1
-    # M5: Odd-size q=4k+3 cover need NOT be centred (non-zero sum cover exists for k=1 on [-3,3])
+    # M5: a cover alone need not be centred (k=1 on [-3,3]); no queen placement is tested here
     off_centre = [c for c in b7_covers if sum(c[0]) != 0 or sum(c[1]) != 0]
     em.check("mut5_off_centre_cover_exists_when_non4k2", len(off_centre) > 0)
     mut_pass += 1

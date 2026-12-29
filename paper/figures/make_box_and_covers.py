@@ -1,4 +1,4 @@
-"""Generate Figure 3: Square bounding-box obstruction and exact B_7 (k=1) 4x4 cover taxonomy."""
+"""Generate Figure 2: Square bounding-box obstruction and all diagonal covers of 4x4 grids in B_7 (k=1)."""
 
 from itertools import combinations
 from pathlib import Path
@@ -58,9 +58,9 @@ def main() -> None:
     for x in xs:
         ax1.scatter([x], [ys[0]], s=72, facecolor="#F59E0B", edgecolor="#1B365D", lw=1.3, zorder=5)
         ax1.scatter([x], [ys[-1]], s=72, facecolor="#F59E0B", edgecolor="#1B365D", lw=1.3, zorder=5)
-        # Illustrate steep slope +1 lines from bottom failing to reach top row
+        # Illustrate slope +1 lines from the bottom row and slope -1 lines from the top row that miss the opposite row
         ax1.plot([x - 0.18, x + 0.65], [ys[0] - 0.18, ys[0] + 0.65], color="#0F766E", lw=1.2, alpha=0.7, zorder=3)
-        ax1.plot([x - 0.65, x + 0.18], [ys[-1] - 0.65, ys[-1] + 0.18], color="#C0392B", lw=1.2, ls="--", alpha=0.7, zorder=3)
+        ax1.plot([x - 0.18, x + 0.65], [ys[-1] + 0.18, ys[-1] - 0.65], color="#C0392B", lw=1.2, ls="--", alpha=0.7, zorder=3)
 
     ax1.text(xs[0] - 0.25, ys[0], "$a'$", ha="right", va="center", fontsize=8.5, color="#1B365D", fontweight="bold")
     ax1.text(xs[0] - 0.25, ys[-1], "$b'$", ha="right", va="center", fontsize=8.5, color="#1B365D", fontweight="bold")
@@ -77,7 +77,7 @@ def main() -> None:
              ha="center", va="center", fontsize=8.0, fontweight="bold", color="#1B365D",
              bbox=dict(boxstyle="round,pad=0.35", facecolor="#EDF2F8", edgecolor="#1B365D", lw=1.0))
 
-    # Right panel: Exact B_7 (k=1) 70 diagonal covers grouped by box side span (b - a)
+    # Right panel: all 70 diagonal covers in B_7 (k=1), overlaps allowed, grouped by box side span (b - a)
     spans = compute_b7_span_breakdown()
     span_keys = sorted(spans.keys())
     off_vals = [spans[s][0] for s in span_keys]
@@ -96,7 +96,7 @@ def main() -> None:
             ax2.text(x_pos[i], off_vals[i] + cen_vals[i] / 2, f"{cen_vals[i]}", ha="center", va="center",
                      fontsize=7.5, color="#FFFFFF", fontweight="bold")
 
-    ax2.set_title("(b) All 70 exact $4 \\times 4$ diagonal covers on $B_7$ ($0$ queen hits)",
+    ax2.set_title("(b) All 70 diagonal covers of $4 \\times 4$ grids in $B_7$ ($0$ queen hits)",
                   fontsize=10.1, fontweight="bold", color="#1B365D", pad=8)
     ax2.set_xticks(x_pos)
     ax2.set_xticklabels([f"Span {s}" for s in span_keys], fontsize=8.5)
@@ -105,7 +105,7 @@ def main() -> None:
     ax2.grid(axis="y", color="#E2E8F0", lw=0.65)
     ax2.legend(loc="upper right", fontsize=7.4, framealpha=0.96, edgecolor="#CBD5E1")
 
-    ax2.text(0.49, 0.56, "Across all 70 covers:\n100% square, corner & Nica;\n57,540 candidates tested,\n0 good placements of size $\\leq 7$.",
+    ax2.text(0.49, 0.56, "Across all 70 covers:\n100% square, corner & Nica;\n57,540 candidate tests,\n0 good placements of size $\\leq 7$.",
              transform=ax2.transAxes, fontsize=7.4, color="#0F4C46",
              bbox=dict(boxstyle="round,pad=0.35", facecolor="#E8F4F2", edgecolor="#0F766E", lw=0.9))
 
