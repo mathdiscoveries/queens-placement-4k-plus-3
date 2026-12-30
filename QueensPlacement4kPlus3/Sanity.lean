@@ -12,9 +12,10 @@ public import QueensPlacement4kPlus3.Basic
 
 Positive and negative tests of every definition of `Challenge.lean`, and a hypothesis-satisfiability witness for
 every theorem: an instance of all of its hypotheses. The placement theorems are witnessed by the
-four corner queens of the `3 × 3` board (`k = 0`), a good placement of `4 = 4k + 4` queens; the grid
-theorems by the `2 × 2` grid `{0, 1}²` covered by the diagonal `x - y = 0` and the antidiagonal
-`x + y = 1`.
+four corner queens of the `3 × 3` board (`k = 0`), a good placement of `4 = 4k + 4` queens; the
+punctured-grid, cover, box and centre-sum theorems by the `2 × 2` grid `{0, 1}²` covered by the
+diagonal `x - y = 0` and the antidiagonal `x + y = 1`. The odd-extension witness uses
+`[0, 1, 2] × [0]` and the Alon witness uses the empty line list.
 
 Generated and checked by AI systems.
 -/

@@ -41,18 +41,18 @@ sources:
     id: "https://doi.org/10.1017/S0963548398003411"
     type: paper
     location: "Combin. Probab. Comput. 8 (1999), no. 1-2, 7-29"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Full-text PDF read (Theorems 1.1-1.2, §§1-2). Classical Combinatorial Nullstellensatz non-vanishing monomial theorem over arbitrary grids."
+    note: "Full-text PDF read (Theorems 1.1-1.2, §§1-2). Adapts Alon's Combinatorial Nullstellensatz (Theorem 1.2): `phi_exact` (`QueensPlacement4kPlus3/Nullstellensatz.lean`) proves the coefficient form specialized to products of lines in the four queens directions with integer intercepts on duplicate-free integer grids (using rational Lagrange weights and node peeling, rather than Alon's general polynomial proof), and `alon_exact`, `alon_no_cover` (C06), and `odd_extension_no_cover` (C08) (`QueensPlacement4kPlus3/Covers.lean`) apply it to line covers of grids."
   - title: "A generalization of Combinatorial Nullstellensatz"
     authors:
       - "M. Lasoń"
     id: "https://doi.org/10.37236/481"
     type: paper
     location: "Electron. J. Combin. 17 (2010), no. 1, #N32"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Full-text PDF read (Theorem 1, §§1-2). Explicit weighted Lagrange grid formula underlying the zero-Mathlib Nullstellensatz layer."
+    note: "Full-text PDF read (Theorem 1, §§1-2). Adapts Lasoń's explicit weighted Lagrange grid coefficient formula (Theorem 1) to products of lines in the four queens directions with integer intercepts on duplicate-free integer grids (using rational Lagrange weights and node peeling) in `wt` and `mom_spec` (`QueensPlacement4kPlus3/Lagrange.lean`) and `phi`, `phi_exact`, and the excess-degree-1 extension `phi_first` (`QueensPlacement4kPlus3/Nullstellensatz.lean`), which underlie `alon_no_cover` (C06), `punctured_grid_no_cover` (C07), `odd_extension_no_cover` (C08), and `cover_unica` (C09)."
   - title: "Partitions of nonzero elements of a finite field into pairs"
     authors:
       - "R. N. Karasev"
@@ -60,9 +60,9 @@ sources:
     id: "https://doi.org/10.1007/s11856-012-0020-5"
     type: paper
     location: "Israel J. Math. 192 (2012), no. 1, 143-156 (arXiv:1005.1177)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Full-text PDF read (§1). Discrete Lagrange weight and explicit coefficient formula for multivariate polynomials on grids."
+    note: "Full-text PDF read (§1). Adapts the §1 discrete Lagrange-weight grid coefficient formula to products of lines in the four queens directions with integer intercepts on duplicate-free integer grids (using rational Lagrange weights and node peeling) in `wt` and `mom_spec` (`QueensPlacement4kPlus3/Lagrange.lean`) and `phi`, `phi_exact`, and the excess-degree-1 extension `phi_first` (`QueensPlacement4kPlus3/Nullstellensatz.lean`), which underlie `alon_no_cover` (C06), `punctured_grid_no_cover` (C07), `odd_extension_no_cover` (C08), and `cover_unica` (C09)."
   - title: "Martin Gardner's minimum no-3-in-a-line problem"
     authors:
       - "A. S. Cooper"
@@ -72,18 +72,18 @@ sources:
     id: "https://doi.org/10.4169/amer.math.monthly.121.03.213"
     type: paper
     location: "Amer. Math. Monthly 121 (2014), no. 3, 213-221 (arXiv:1206.5350)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Full-text PDF read (§§1-4, Theorem 1). Proven lower bound m_3(n) >= n - [n = 3 mod 4] via Combinatorial Nullstellensatz."
+    note: "Full-text PDF read (§§1-4, Theorem 1). Theorem 1 proves `m_3(n) >= n - [n = 3 mod 4]` via Combinatorial Nullstellensatz (in particular `m_3(4k + 3) >= 4k + 2` for `k >= 0`); `good_placement_classification` (C13) reproves the `n = 4k + 3` lower bound `|Q| >= 4k + 2` via closed-form Combinatorial Nullstellensatz coefficients and adds exact line-count structure when `|Q| in {4k + 2, 4k + 3}`, while `good_placement_dichotomy` (C12) adds lonely-queen exclusion and `2k + 1` defined lines per direction whenever `|Q| <= 4k + 3`."
   - title: "Polynomials over structured grids"
     authors:
       - "B. Nica"
     id: "https://doi.org/10.1017/S0963548322000232"
     type: paper
     location: "Combin. Probab. Comput. 32 (2023), no. 2, 284-298 (arXiv:2110.05616)"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Full-text PDF read (Theorem 1.2). Zero-sum and structured-grid extensions of Alon's Coefficient Theorem (excess degree 1)."
+    note: "Full-text PDF read (Theorem 1.2). Adapts Nica's excess-degree-1 extension of Alon's Coefficient Theorem (Theorem 1.2) to products of `t1 + t2 + 1` lines in the four queens directions with integer intercepts on duplicate-free integer grids (using rational Lagrange weights and node peeling) in `phi_first` (`QueensPlacement4kPlus3/Nullstellensatz.lean`), and applies it to prove the first-order intercept-sum relations `cover_unica` (C09, `QueensPlacement4kPlus3/Covers.lean`) and `nica_relations` (C15, `QueensPlacement4kPlus3/Placement.lean`)."
   - title: "Geometric dominating sets—a minimum version of the no-three-in-line problem"
     authors:
       - "O. Aichholzer"
@@ -118,7 +118,7 @@ sources:
     location: "arXiv:2501.19385v5 [math.CO] (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Full-text PDF read (§5.4). 2026 survey recording the queens no-3-in-a-line class n = 3 mod 4 open at n - 1."
+    note: "Full-text PDF read (§5.2). Survey giving the lower bound n - 1 for the queens no-3-in-a-line class n = 3 mod 4."
   - title: "Refinements of Combinatorial Nullstellensatz via polynomial supports"
     authors:
       - "Wei Cao"
