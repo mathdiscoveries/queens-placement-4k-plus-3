@@ -10,10 +10,15 @@ import QueensPlacement4kPlus3
 /-!
 # Axiom audit
 
-`#print axioms` for every public theorem across the import closure of
-`QueensPlacement4kPlus3` (all 16 compared theorems of `Challenge.lean` plus all
-supporting library and sanity theorems). Each may depend only on `propext`,
+`#print axioms` for each declaration explicitly listed below. All of them are proved
+declarations of the imported library `QueensPlacement4kPlus3`. The first 16 queries inspect
+the library's proofs of the 16 compared theorems, and the other 306 inspect supporting
+library and sanity theorems. Each of these proofs may depend only on `propext`,
 `Classical.choice` and `Quot.sound`.
+
+`Challenge.lean` is not imported here, and no query inspects it. It states the same 16
+compared theorems under the same names, as 16 specification placeholders whose proofs are
+`sorry`.
 
 Generated and checked by AI systems.
 -/

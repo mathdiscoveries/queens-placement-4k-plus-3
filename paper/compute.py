@@ -86,7 +86,7 @@ def is_good_placement(q_pts: list[tuple[int, int]] | tuple[tuple[int, int], ...]
 
 
 def parse_axioms_out(text: str) -> dict[str, list[str]]:
-    """Parse Lean Verify.lean `#print axioms` blocks (including multiline lists)."""
+    """Parse Lean `#print axioms` output for names without apostrophes, including multiline lists. Full coverage requires accepting primes and checking names against Verify.lean."""
     blocks: dict[str, list[str]] = {}
     pat = re.compile(
         r"^'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",

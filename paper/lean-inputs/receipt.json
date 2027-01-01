@@ -103,9 +103,9 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "QueensPlacement4kPlus3/Sanity.lean",
   "source_files": 12,
-  "sources_sha256": "e68a671b18c9fe8ea37c95d5e337574badd9d2a76bf075ec784b9743ee199a03",
+  "sources_sha256": "720de6bc4d6d520b2c6ea3b88eed9412ad2dfa1140a8e09b9cabe185eb287c70",
   "per_file_sha256": {
-    "QueensPlacement4kPlus3.lean": "8466187e97860a074fe65ef313c6be0cc544cfb0a09a9a23393538467771f7cc",
+    "QueensPlacement4kPlus3.lean": "c838f03d0ee411f3aea1425811f042f5818d418d9cff889bfbde58c35810e2cd",
     "QueensPlacement4kPlus3/Basic.lean": "95ba4c546d506ca1d99182c955c6d85267f5b56a0dc68ae60713addcb1e9e5d5",
     "QueensPlacement4kPlus3/Box.lean": "9b8138774d1189a51d6ba2575b749e44293ec8d5ae013b4e22b63e57e52fa74f",
     "QueensPlacement4kPlus3/Coeff.lean": "aaa685b3cd954da3afffb9593ea98443d0a7e73a76e81a61492f768791758657",
@@ -116,11 +116,11 @@
     "QueensPlacement4kPlus3/Placement.lean": "bb923c0947ea35548960c17df36a6c9664c460e9c0798908e4a8b652aa948ca0",
     "QueensPlacement4kPlus3/Sanity.lean": "9cc4b0d5028dd632c845d9f4d3bf6f7c3c41d4cdb6d293b7ca027a3026cf2bcf",
     "QueensPlacement4kPlus3/Tables.lean": "168f6b25ef19b9209c2cff9ff0b7a3c91356a1aac911e6a98e8d1f4081a35975",
-    "QueensPlacement4kPlus3/Verify.lean": "35cef6f0b320aa898f23f27eb06c864fa8271cc27ced4eaecacb3f9a0829cbd6"
+    "QueensPlacement4kPlus3/Verify.lean": "8a8bc8f20391c05b4c23e9056fc14cf111064ca593a74e21dcea8f67790b3b7c"
   },
   "inputs_sha256": {
-    "QueensPlacement4kPlus3/Verify.lean": "35cef6f0b320aa898f23f27eb06c864fa8271cc27ced4eaecacb3f9a0829cbd6",
-    "QueensPlacement4kPlus3.lean": "8466187e97860a074fe65ef313c6be0cc544cfb0a09a9a23393538467771f7cc",
+    "QueensPlacement4kPlus3/Verify.lean": "8a8bc8f20391c05b4c23e9056fc14cf111064ca593a74e21dcea8f67790b3b7c",
+    "QueensPlacement4kPlus3.lean": "c838f03d0ee411f3aea1425811f042f5818d418d9cff889bfbde58c35810e2cd",
     "QueensPlacement4kPlus3/Basic.lean": "95ba4c546d506ca1d99182c955c6d85267f5b56a0dc68ae60713addcb1e9e5d5",
     "QueensPlacement4kPlus3/Box.lean": "9b8138774d1189a51d6ba2575b749e44293ec8d5ae013b4e22b63e57e52fa74f",
     "QueensPlacement4kPlus3/Coeff.lean": "aaa685b3cd954da3afffb9593ea98443d0a7e73a76e81a61492f768791758657",

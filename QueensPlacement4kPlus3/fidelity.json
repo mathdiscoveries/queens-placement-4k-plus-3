@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "QueensPlacement4kPlus3",
   "discipline": "pure-math",
-  "sources_sha256": "e68a671b18c9fe8ea37c95d5e337574badd9d2a76bf075ec784b9743ee199a03",
+  "sources_sha256": "720de6bc4d6d520b2c6ea3b88eed9412ad2dfa1140a8e09b9cabe185eb287c70",
   "scope": {
     "axiom_reports": 322,
     "compared_theorems": 16,
@@ -258,5 +258,6 @@
   ],
   "verdict": "PASS",
   "blocking_reds": 0,
-  "external_hypotheses": []
+  "external_hypotheses": [],
+  "shipped_source_files": 12
 }

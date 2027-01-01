@@ -11,6 +11,23 @@
       "summary": "standalone reader metadata export"
     },
     {
+      "path": "QueensPlacement4kPlus3.lean",
+      "source_sha256": "c838f03d0ee411f3aea1425811f042f5818d418d9cff889bfbde58c35810e2cd",
+      "source_lines": 20,
+      "reader_sha256": "c838f03d0ee411f3aea1425811f042f5818d418d9cff889bfbde58c35810e2cd",
+      "reader_lines": 20,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "8466187e97860a074fe65ef313c6be0cc544cfb0a09a9a23393538467771f7cc",
+      "dossier_code_sha256": "da6308fb72c2f0c0a0afd6e30e8de5785aaef1a3b74937037d1dd63e01e25c1e",
+      "dossier_doc_slots": [
+        [
+          3,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "QueensPlacement4kPlus3/Sanity.lean",
       "source_sha256": "9cc4b0d5028dd632c845d9f4d3bf6f7c3c41d4cdb6d293b7ca027a3026cf2bcf",
       "source_lines": 203,
@@ -47,18 +64,35 @@
       ]
     },
     {
+      "path": "QueensPlacement4kPlus3/Verify.lean",
+      "source_sha256": "8a8bc8f20391c05b4c23e9056fc14cf111064ca593a74e21dcea8f67790b3b7c",
+      "source_lines": 350,
+      "reader_sha256": "8a8bc8f20391c05b4c23e9056fc14cf111064ca593a74e21dcea8f67790b3b7c",
+      "reader_lines": 350,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "35cef6f0b320aa898f23f27eb06c864fa8271cc27ced4eaecacb3f9a0829cbd6",
+      "dossier_code_sha256": "97d8680a16692ab9b748af89407ceacc4120ee3e3b732961b631081abb401af8",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "QueensPlacement4kPlus3/fidelity.json",
       "source_sha256": "7a1a8a9c341479a39599c179d6f41868fd39836f647ba2ba96c348957552a587",
       "source_lines": 280,
-      "reader_sha256": "8a459f401437975506ccee8921160530019cf8cef64c62ed177c272fa31b127f",
-      "reader_lines": 262,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "17f7d47420f65d7b27f637d93e886054a5dfd0044e262bc861a90549fc4ce97d",
+      "reader_lines": 263,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "QueensPlacement4kPlus3/receipt.json",
-      "source_sha256": "27b8aee062ab7ea3395693034ccb8ffb73966dc5ad9652a66c84d34424936f84",
-      "source_lines": 2832,
-      "reader_sha256": "1175a5f719246e091695fb39aeda669f3ce4e637a17920bc92c50638484bb52a",
+      "source_sha256": "7f9e55d021a735296f026b1466c14c27ed07298b3483054199cee993ab707c13",
+      "source_lines": 2834,
+      "reader_sha256": "6f6c06f476f727d9cbd89e58cdd97bb07737c51a2986bc79aaa8ee5ba43c7f68",
       "reader_lines": 2439,
       "summary": "standalone reader metadata export"
     },

@@ -14,7 +14,7 @@ public import QueensPlacement4kPlus3.Sanity
 Root of the proved pure-kernel Lean 4 library (zero Mathlib imports). The frozen
 statement specification `Challenge.lean` is built on its own and compared against
 `Solution.lean` via `comparator.json`; `QueensPlacement4kPlus3/Verify.lean` prints the
-axiom footprint of every compared theorem.
+axiom footprint of this library's proof of every compared theorem.
 
 Generated and checked by AI systems.
 -/
