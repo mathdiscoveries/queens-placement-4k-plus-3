@@ -90,7 +90,7 @@
     },
     {
       "path": "QueensPlacement4kPlus3/receipt.json",
-      "source_sha256": "7f9e55d021a735296f026b1466c14c27ed07298b3483054199cee993ab707c13",
+      "source_sha256": "fb571ad51f1dd48640c6738cdb12d98e7b641a664909d2a6989bbfec9ccbff84",
       "source_lines": 2834,
       "reader_sha256": "6f6c06f476f727d9cbd89e58cdd97bb07737c51a2986bc79aaa8ee5ba43c7f68",
       "reader_lines": 2439,
@@ -98,17 +98,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "c2bdefb1938c370b1bd43621890bb208f773c38ef9a1cddb57412086f6def2e6",
+      "source_sha256": "9cce88b09d4d473eb85b2e5e5064279a2e25e837451eff13dd89a1699df3ea83",
       "source_lines": 35,
-      "reader_sha256": "194f8c093ea4461d141a2e1686fce8972759ea1ce84ec170faab2374d3996384",
+      "reader_sha256": "092c389d4dfd05a60078f45fccde5c22064b1236dae61a8a59aa30ce58933fa4",
       "reader_lines": 37,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "9d9e81b8790f2d42278ea10c8cd1be99c828c0fe142a473eeadef21bcbad25a8",
+      "source_sha256": "fdf14a8968e482649be35130fd19bd49d1da7e5eb674a0368df3664ffca2a5cf",
       "source_lines": 197,
-      "reader_sha256": "bbb468be990c5db1a1d43895b0aef2edc8ea505d5eb043e880176af1cf5fee75",
+      "reader_sha256": "fbcb456c9f897d3878297eed9c8f822cf00ed187951aa100da025f3a2d51760f",
       "reader_lines": 197,
       "summary": "standalone reader metadata export"
     }

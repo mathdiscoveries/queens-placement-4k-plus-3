@@ -15,7 +15,7 @@ classification:
   msc2020: ["05B30", "05B40", "05A10"]
 
 sources:
-  - title: "Oh-Schmitt-Wang Queens Placement on (4k+3)-Boards: All-k Lonely-Queen Exclusion and Exact (2k+1) Doubled-Line Structure via Closed-Form Nullstellensatz"
+  - title: "Gardner's Minimum No-Three-in-a-Line Problem on (4k+3)-Boards: All-k Lonely-Queen Exclusion and Exact (2k+1) Doubled-Line Structure via Closed-Form Nullstellensatz"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24735677"
@@ -52,7 +52,7 @@ sources:
     location: "Electron. J. Combin. 17 (2010), no. 1, #N32"
     relationship: adapts
     author_endorsement: not-contacted
-    note: "Full-text PDF read (Theorem 1, §§1-2). Adapts Lasoń's explicit weighted Lagrange grid coefficient formula (Theorem 1) to products of lines in the four queens directions with integer intercepts on duplicate-free integer grids (using rational Lagrange weights and node peeling) in `wt` and `mom_spec` (`QueensPlacement4kPlus3/Lagrange.lean`) and `phi`, `phi_exact`, and the excess-degree-1 extension `phi_first` (`QueensPlacement4kPlus3/Nullstellensatz.lean`), which underlie `alon_no_cover` (C06), `punctured_grid_no_cover` (C07), `odd_extension_no_cover` (C08), and `cover_unica` (C09)."
+    note: "Full-text PDF read. Adapts Lasoń's explicit weighted Lagrange grid coefficient formula (Theorem 3, Section 3, by the numbering of arXiv:1302.4647) to products of lines in the four queens directions with integer intercepts on duplicate-free integer grids (using rational Lagrange weights and node peeling) in `wt` and `mom_spec` (`QueensPlacement4kPlus3/Lagrange.lean`) and `phi`, `phi_exact`, and the excess-degree-1 extension `phi_first` (`QueensPlacement4kPlus3/Nullstellensatz.lean`), which underlie `alon_no_cover` (C06), `punctured_grid_no_cover` (C07), `odd_extension_no_cover` (C08), and `cover_unica` (C09)."
   - title: "Partitions of nonzero elements of a finite field into pairs"
     authors:
       - "R. N. Karasev"
@@ -62,7 +62,7 @@ sources:
     location: "Israel J. Math. 192 (2012), no. 1, 143-156 (arXiv:1005.1177)"
     relationship: adapts
     author_endorsement: not-contacted
-    note: "Full-text PDF read (§1). Adapts the §1 discrete Lagrange-weight grid coefficient formula to products of lines in the four queens directions with integer intercepts on duplicate-free integer grids (using rational Lagrange weights and node peeling) in `wt` and `mom_spec` (`QueensPlacement4kPlus3/Lagrange.lean`) and `phi`, `phi_exact`, and the excess-degree-1 extension `phi_first` (`QueensPlacement4kPlus3/Nullstellensatz.lean`), which underlie `alon_no_cover` (C06), `punctured_grid_no_cover` (C07), `odd_extension_no_cover` (C08), and `cover_unica` (C09)."
+    note: "Full-text PDF read. Adapts the §2 discrete Lagrange-weight grid coefficient formula (formula (1) in Theorem 4, by the numbering of arXiv:1005.1177) to products of lines in the four queens directions with integer intercepts on duplicate-free integer grids (using rational Lagrange weights and node peeling) in `wt` and `mom_spec` (`QueensPlacement4kPlus3/Lagrange.lean`) and `phi`, `phi_exact`, and the excess-degree-1 extension `phi_first` (`QueensPlacement4kPlus3/Nullstellensatz.lean`), which underlie `alon_no_cover` (C06), `punctured_grid_no_cover` (C07), `odd_extension_no_cover` (C08), and `cover_unica` (C09)."
   - title: "Martin Gardner's minimum no-3-in-a-line problem"
     authors:
       - "A. S. Cooper"
@@ -118,7 +118,7 @@ sources:
     location: "arXiv:2501.19385v5 [math.CO] (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Full-text PDF read (§5.2). Survey giving the lower bound n - 1 for the queens no-3-in-a-line class n = 3 mod 4."
+    note: "Full-text PDF read (§5.2). Survey, for context only: it reports the lower bound n - 1 for the queens no-3-in-a-line class n = 3 mod 4, which was proved by Cooper, Pikhurko, Schmitt and Warrington (Theorem 1 of their paper)."
   - title: "Refinements of Combinatorial Nullstellensatz via polynomial supports"
     authors:
       - "Wei Cao"
@@ -166,7 +166,7 @@ alignment:
     - name: "slopeCoeff_closed_forms"
       informal: "Closed-form coefficient of `x^(4k+2) y^(4k+2)` in `x^bV y^bH (x - y)^bP (x + y)^bM` for all twelve arrangements of `2k + (2, 1, 1, 0)`."
     - name: "slopeCoeff_arrangement_ne_zero"
-      informal: "Non-vanishing of the `x^(4k+2) y^(4k+2)` coefficient for every `(2, 1, 1, 0)` arrangement of the four directions."
+      informal: "Non-vanishing of the coefficient of `x^(4k+2) y^(4k+2)` in `x^bV y^bH (x - y)^bP (x + y)^bM` whenever `(bV, bH, bP, bM)` is an arrangement of `2k + (2, 1, 1, 0)`."
     - name: "slopeCoeff_balanced"
       informal: "Vanishing of the `x^(4k+2) y^(4k+2)` coefficient for the balanced direction counts `(2k + 1, 2k + 1, 2k + 1, 2k + 1)`."
     - name: "diag_top_mid"
@@ -182,9 +182,9 @@ alignment:
     - name: "cover_unica"
       informal: "First-order Nica relations for any cover of a `(2k+2) x (2k+2)` grid `Uc x Ur` by `2k + 1` diagonals `G` and `2k + 1` antidiagonals `D`: `(k+1)(Sum G + Sum D) = (2k+1) Sum Uc` and `(k+1)(Sum D - Sum G) = (2k+1) Sum Ur`."
     - name: "diagonal_cover_box"
-      informal: "Companion (iii) bounding-box theorem: any diagonal cover of a `(2k+2) x (2k+2)` grid has a square bounding box `[a, b] x [a', b']`, contains both corner lines `a - a'` and `a + b'`, meets the boundary twice per line, and covers every boundary grid point once."
+      informal: "Companion (iii) bounding-box theorem: any cover of a `(2k+2) x (2k+2)` integer grid `Uc x Ur` by `2k + 1` diagonals and `2k + 1` antidiagonals has a square bounding box `[a, b] x [a', b']`, contains both corner lines `x - y = a - a'` and `x + y = a + b'`, has exactly two boundary grid points on each of its lines, and covers every boundary grid point exactly once."
     - name: "diagonal_cover_centre_sums"
-      informal: "Companion (iii) centre-sum identities: `Sum Uc = (k+1)(a+b)`, `Sum Ur = (k+1)(a'+b')`, and the `2k` interior columns and rows sum to `k(b - a)` and `k(b' - a')` from `a` and `a'`."
+      informal: "Companion (iii) centre-sum identities: if `2k + 1` diagonals and `2k + 1` antidiagonals cover a `(2k+2) x (2k+2)` integer grid `Uc x Ur` with bounding box `[a, b] x [a', b']`, then `Sum Uc = (k+1)(a+b)`, `Sum Ur = (k+1)(a'+b')`, and the `2k` interior columns and rows, measured from `a` and `a'`, sum to `k(b - a)` and `k(b' - a')`."
     - name: "good_placement_dichotomy"
       informal: "Main theorem parts (i)-(ii): every good placement of at most `4k + 3` queens on the `(4k+3) x (4k+3)` board has no lonely queen and exactly `2k + 1` defined lines in each of the four directions."
     - name: "good_placement_classification"
